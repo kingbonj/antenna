@@ -1,0 +1,17 @@
+# Release binaries are GitHub release assets.
+*.apk
+*.aab
+*.idsig
+
+# Signing material and local signing configuration.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pk8
+*.key
+*.pem
+local.properties
+keystore.properties
+signing.properties
+.env
