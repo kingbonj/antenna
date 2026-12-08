@@ -298,6 +298,8 @@ public class FragmentPlayerSmall extends Fragment {
     private void showPlayerMenu(@NonNull final DataRadioStation currentStation, final boolean stationIsInFavourites) {
         final PopupMenu dropDownMenu = new PopupMenu(getContext(), buttonMore);
         dropDownMenu.getMenuInflater().inflate(R.menu.menu_player, dropDownMenu.getMenu());
+        dropDownMenu.getMenu().findItem(R.id.action_download_current)
+                .setVisible(OfflineAudioActions.canDownload(currentStation));
         dropDownMenu.getMenu().findItem(R.id.action_edit_private_station)
                 .setVisible(stationIsInFavourites && currentStation.isPrivateStation());
         if (currentStation.isOnDemandAudio()) {
@@ -307,7 +309,9 @@ public class FragmentPlayerSmall extends Fragment {
         }
         dropDownMenu.setOnMenuItemClickListener(menuItem -> {
             int itemId = menuItem.getItemId();
-            if (itemId == R.id.action_edit_station_artwork) {
+            if (itemId == R.id.action_download_current) {
+                OfflineAudioActions.enqueue(requireActivity(), currentStation);
+            } else if (itemId == R.id.action_edit_station_artwork) {
                 StationArtworkDialog.open(requireActivity(), currentStation);
             } else if (itemId == R.id.action_edit_private_station) {
                 StationEditorDialog.open(requireActivity(), currentStation);

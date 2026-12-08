@@ -165,6 +165,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     }
 
     private SearchView mSearchView;
+    private boolean toolbarCanDownload;
 
     private AppBarLayout appBarLayout;
 
@@ -754,9 +755,20 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menu.findItem(R.id.action_add_station).setVisible(searchingFavorites || stations);
         menu.findItem(R.id.action_browser_prototype).setVisible(BuildConfig.WEB_PLAYER_PROTOTYPE);
 
+        toolbarCanDownload = OfflineAudioActions.canDownload(AudioOutputs.currentStation(this));
+        menu.findItem(R.id.action_download_current).setVisible(toolbarCanDownload);
+        if (toolbarCanDownload && video) {
+            // Leave room for the download, section, view and output icons while search is expanded.
+            float density = getResources().getDisplayMetrics().density;
+            int searchWidthDp = Math.max(96, getResources().getConfiguration().screenWidthDp - 224);
+            mSearchView.setMaxWidth(Math.round(searchWidthDp * density));
+        }
+
         RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
 
-        if (current instanceof PodcastFragment) {
+        if (current instanceof OfflineAudioFragment) {
+            myToolbar.setTitle(R.string.offline_audio_title);
+        } else if (current instanceof PodcastFragment) {
             menuItemSleepTimer.setVisible(true);
             myToolbar.setTitle(R.string.podcasts);
         } else if (current instanceof YouTubeFragment) {
@@ -802,8 +814,15 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         int itemId = menuItem.getItemId();
         Fragment current = mFragmentManager.findFragmentById(R.id.containerView);
+        if (itemId == R.id.action_download_current) {
+            OfflineAudioActions.enqueue(this, AudioOutputs.currentStation(this));
+            return true;
+        }
         if (current instanceof YouTubeFragment yt) {
-            if (itemId == R.id.offlineTracks) { yt.showOffline(); return true; }
+            if (itemId == R.id.offlineTracks) {
+                openPage(new OfflineAudioFragment());
+                return true;
+            }
             if (itemId == R.id.page_video || itemId == R.id.page_music) {
                 yt.selectMusicMode(itemId == R.id.page_music);
                 return true;
@@ -1112,10 +1131,14 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         filter.addAction(ACTION_HIDE_LOADING);
         filter.addAction(ACTION_SHOW_LOADING);
         filter.addAction(PlayerService.PLAYER_SERVICE_STATE_CHANGE);
+        filter.addAction(PlayerService.PLAYER_SERVICE_META_UPDATE);
+        filter.addAction(PlayerService.PLAYER_SERVICE_BOUND);
         filter.addAction(PlayerService.PLAYER_SERVICE_METERED_CONNECTION);
         broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
+                boolean canDownload = OfflineAudioActions.canDownload(AudioOutputs.currentStation(ActivityMain.this));
+                if (toolbarCanDownload != canDownload) invalidateOptionsMenu();
                 if (intent.getAction().equals(ACTION_HIDE_LOADING)) {
                     hideLoadingIcon();
                 } else if (intent.getAction().equals(ACTION_SHOW_LOADING)) {

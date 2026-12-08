@@ -56,9 +56,12 @@ class YouTubeDownloadService : JobService() {
                 require(length > 0)
                 val identity = listOf(url.queryParameter("itag"), url.queryParameter("lmt"), length).joinToString("/")
                 if (format != identity || output.length() > length) {
-                    output.delete()
-                    format = identity
-                    getSharedPreferences("youtube_formats", MODE_PRIVATE).edit().putString(params.jobId.toString(), format).commit()
+                    store.updateJob(station, params.jobId) {
+                        output.delete()
+                        format = identity
+                        getSharedPreferences("youtube_formats", MODE_PRIVATE).edit()
+                            .putString(params.jobId.toString(), identity).commit()
+                    }
                 }
                 while (output.length() < length) {
                     currentCoroutineContext().ensureActive()
@@ -76,12 +79,16 @@ class YouTubeDownloadService : JobService() {
                         }
                         if (!source.exhausted()) throw IOException("Unexpected range length")
                         currentCoroutineContext().ensureActive()
-                        output.outputStreamAppend(buffer.readByteArray())
+                        store.updateJob(station, params.jobId) {
+                            output.outputStreamAppend(buffer.readByteArray())
+                        }
                     }
                 }
                 currentCoroutineContext().ensureActive()
-                if (!output.renameTo(result)) throw IOException("Cannot commit audio")
-                getSharedPreferences("youtube_formats", MODE_PRIVATE).edit().remove(params.jobId.toString()).apply()
+                store.updateJob(station, params.jobId) {
+                    if (!output.renameTo(result)) throw IOException("Cannot commit audio")
+                    getSharedPreferences("youtube_formats", MODE_PRIVATE).edit().remove(params.jobId.toString()).apply()
+                }
                 return
             } catch (e: IOException) {
                 if (attempt == 3) throw e

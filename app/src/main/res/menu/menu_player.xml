@@ -7,6 +7,11 @@
         android:icon="@drawable/ic_share_24dp"
         android:title="@string/playback_share" />
     <item
+        android:id="@id/action_download_current"
+        android:icon="@drawable/ic_download_mode"
+        android:title="@string/offline_audio_save"
+        android:visible="false" />
+    <item
         android:id="@+id/action_edit_station_artwork"
         android:icon="@drawable/ic_photo_24dp"
         android:title="@string/station_artwork_edit" />

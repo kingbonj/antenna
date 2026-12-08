@@ -82,7 +82,7 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         heading = view.findViewById(R.id.youtubeShelfTitle)
         action = view.findViewById(R.id.youtubeShelfAction)
         access = YouTubeLibraryAccess(this)
-        adapter = AudioResults(::playResult, ::download) { shelf ->
+        adapter = AudioResults(::playResult, { OfflineAudioActions.enqueue(requireActivity(), it) }) { shelf ->
             path.add(shelf)
             refreshSearch()
         }
@@ -255,16 +255,6 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         }
     }
 
-    private fun download(item: DataRadioStation) {
-        val store = OfflineYouTube(requireContext())
-        viewLifecycleOwner.lifecycleScope.launch {
-            val result = withContext(Dispatchers.IO) { runCatching { store.download(item) } }
-            android.widget.Toast.makeText(requireContext(),
-                if (result.isSuccess) "Added to offline audio" else "Could not save audio. Live streams cannot be downloaded.",
-                android.widget.Toast.LENGTH_LONG).show()
-        }
-    }
-
     fun isMusicMode() = music
 
     fun selectMusicMode(selected: Boolean) {
@@ -273,32 +263,6 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         path.clear()
         refreshSearch()
         requireActivity().invalidateOptionsMenu()
-    }
-
-    fun showOffline() {
-        val store = OfflineYouTube(requireContext())
-        val entries = store.entries()
-        val dialog = androidx.appcompat.app.AlertDialog.Builder(requireContext()).setTitle("Offline audio")
-        if (entries.isEmpty()) dialog.setMessage("Use the options beside a track to save its audio.")
-        else dialog.setItems(entries.map {
-            val label = when (store.status(it)) {
-                android.app.DownloadManager.STATUS_SUCCESSFUL -> "Downloaded"
-                android.app.DownloadManager.STATUS_FAILED -> "Failed"
-                else -> "Downloading"
-            }
-            it.station.Name + " - " + label
-        }.toTypedArray()) { _, index ->
-            val entry = entries[index]
-            val options = androidx.appcompat.app.AlertDialog.Builder(requireContext()).setTitle(entry.station.Name)
-                .setNegativeButton("Remove") { _, _ -> store.remove(entry) }
-            if (store.localUri(entry.station) != null) options.setPositiveButton("Play") { _, _ ->
-                val completed = entries.map { it.station }.filter { store.localUri(it) != null }
-                val queue = StationSaveManager.playbackSnapshot(requireContext(), completed)
-                AudioOutputs.selectPhone(requireContext(), entry.station.forQueue(queue))
-            }
-            options.show()
-        }
-        dialog.setNeutralButton(android.R.string.cancel, null).show()
     }
 
     private fun playResult(source: DataRadioStation) = play(source.forQueue(queue))
@@ -357,7 +321,7 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
             holder.share.setOnClickListener {
                 android.widget.PopupMenu(context, holder.share).apply {
                     menu.add("Share").setOnMenuItemClickListener { StationActions.share(context, item); true }
-                    menu.add("Save audio offline").setOnMenuItemClickListener { download(item); true }
+                    menu.add(R.string.offline_audio_save).setOnMenuItemClickListener { download(item); true }
                 }.show()
             }
         }

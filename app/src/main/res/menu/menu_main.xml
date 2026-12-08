@@ -10,6 +10,13 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/action_download_current"
+        android:title="@string/offline_audio_save"
+        android:icon="@drawable/ic_download_mode"
+        android:visible="false"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/action_station_filters"
         android:title="@string/station_discovery_filters"
         android:icon="@drawable/ic_station_filter_24dp"

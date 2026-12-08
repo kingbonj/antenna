@@ -160,25 +160,40 @@
             android:contentDescription="@string/description_btn_skip_to_next"
             android:scaleType="fitXY"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/buttonFavorite"
+            app:layout_constraintEnd_toStartOf="@+id/playerItemAction"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toEndOf="@+id/buttonPlay"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_skip_next_circle" />
 
-        <ImageButton
-            android:id="@+id/buttonFavorite"
+        <FrameLayout
+            android:id="@+id/playerItemAction"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/action_favorite"
-            android:scaleType="fitXY"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/buttonPictureInPicture"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/buttonNext"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_star_24dp" />
+            app:layout_constraintStart_toEndOf="@id/buttonNext"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageButton
+                android:id="@+id/buttonFavorite"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_favorite"
+                android:scaleType="fitXY"
+                app:srcCompat="@drawable/ic_star_24dp" />
+
+            <ImageButton
+                android:id="@+id/buttonDownloadAudio"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/offline_audio_save"
+                android:visibility="gone"
+                app:srcCompat="@drawable/ic_download_mode"
+                app:tint="?attr/colorAccent" />
+        </FrameLayout>
 
         <ImageButton
             android:id="@+id/buttonPictureInPicture"
@@ -189,7 +204,7 @@
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/buttonFavorite"
+            app:layout_constraintStart_toEndOf="@id/playerItemAction"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_picture_in_picture_24dp"
             app:tint="?attr/colorAccent"

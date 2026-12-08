@@ -8,4 +8,19 @@
     <string name="youtube_search_failed">Couldn’t search YouTube. Try again.</string>
     <string name="youtube_audio_unavailable">YouTube audio is unavailable for this item.</string>
     <string name="youtube_share_item">Share %1$s</string>
+    <string name="offline_audio_save">Save audio offline</string>
+    <string name="offline_audio_queued">Added to Offline audio.</string>
+    <string name="offline_audio_already_queued">This audio is already downloading.</string>
+    <string name="offline_audio_already_saved">This audio is already saved offline.</string>
+    <string name="offline_audio_queue_failed">Couldn’t start the audio download.</string>
+    <string name="offline_audio_remove_failed">Couldn’t remove the download.</string>
+    <string name="offline_audio_empty">No saved audio yet. Use the download icon while listening to YouTube or YouTube Music.</string>
+    <string name="offline_audio_waiting">Preparing download…</string>
+    <string name="offline_audio_percent">Downloading %1$d%%</string>
+    <string name="offline_audio_saved">Downloaded</string>
+    <string name="offline_audio_failed">Download failed</string>
+    <string name="offline_audio_retry">Retry download</string>
+    <string name="offline_audio_remove">Remove download</string>
+    <string name="offline_audio_cancel">Cancel download</string>
+    <string name="offline_audio_options">Options for %1$s</string>
 </resources>

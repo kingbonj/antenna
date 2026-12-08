@@ -63,6 +63,7 @@ public class FragmentPlayerFull extends Fragment {
     private ImageButton btnPrev;
     private ImageButton btnNext;
     private ImageButton btnFavourite;
+    private View downloadButton;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle state) {
@@ -114,6 +115,9 @@ public class FragmentPlayerFull extends Fragment {
         btnPrev = view.findViewById(R.id.buttonPrev);
         btnNext = view.findViewById(R.id.buttonNext);
         btnFavourite = view.findViewById(R.id.buttonFavorite);
+        downloadButton = view.findViewById(R.id.buttonDownloadAudio);
+        downloadButton.setOnClickListener(button -> OfflineAudioActions.enqueue(requireActivity(),
+                AudioOutputs.currentStation(requireContext())));
 
         View pictureInPicture = view.findViewById(R.id.buttonPictureInPicture);
         pictureInPicture.setVisibility(PictureInPicturePlayer.isSupported(requireContext()) ? View.VISIBLE : View.GONE);
@@ -235,7 +239,11 @@ public class FragmentPlayerFull extends Fragment {
         btnNext.setEnabled(canSkip);
         StationArtwork.bind(artwork, station, 288);
         updatePlaybackButtons(AudioOutputs.isPlaying());
+        boolean canDownload = OfflineAudioActions.canDownload(station);
         btnFavourite.setVisibility(episodeActive ? View.GONE : View.VISIBLE);
+        downloadButton.setVisibility(canDownload ? View.VISIBLE : View.GONE);
+        requireView().findViewById(R.id.playerItemAction).setVisibility(
+                !episodeActive || canDownload ? View.VISIBLE : View.GONE);
         if (!episodeActive) updateFavouriteButton();
         updateEpisodeTimeline();
     }
