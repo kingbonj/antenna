@@ -43,7 +43,8 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable {
 
     void onStationClick(DataRadioStation theStation) {
         RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
-        Utils.showPlaySelection(radioDroidApp, theStation, getActivity().getSupportFragmentManager());
+        StationSaveManager queue = StationSaveManager.playbackSnapshot(requireContext(), historyManager.getList());
+        Utils.showPlaySelection(radioDroidApp, theStation.forQueue(queue), getParentFragmentManager());
 
         RefreshListGui();
         rvStations.smoothScrollToPosition(0);

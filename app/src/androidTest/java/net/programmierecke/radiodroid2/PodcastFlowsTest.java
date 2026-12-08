@@ -101,6 +101,7 @@ public class PodcastFlowsTest {
         String showTitle = "Podcast test " + token.substring(0, 6);
         String episodeTitle = "Offline test " + token.substring(0, 6);
         String episodePage = feedUrl + "/episode";
+        String secondTitle = "Second offline test " + token.substring(0, 6);
         String videoTitle = "Video-only episode";
         PodcastLibrary library = new PodcastLibrary(app);
         CustomTestRunner runner = (CustomTestRunner) InstrumentationRegistry.getInstrumentation();
@@ -110,11 +111,15 @@ public class PodcastFlowsTest {
             String audio = publisher.url("/episode.wav").toString();
             publisher.enqueue(new MockResponse().setHeader("Content-Type", "audio/wav")
                     .setBody(new Buffer().write(testAudio())));
+            publisher.enqueue(new MockResponse().setHeader("Content-Type", "audio/wav")
+                    .setBody(new Buffer().write(testAudio())));
             runner.setCustomRequestDispatcher(path -> !feedPath.equals(path) ? null
                     : new MockResponse().setHeader("Content-Type", "application/rss+xml")
                     .setBody("<rss version='2.0'><channel><title>" + showTitle + "</title>"
                             + "<item><guid>episode-audio</guid><title>" + episodeTitle + "</title>"
                             + "<link>" + episodePage + "</link>"
+                            + "<enclosure url='" + audio + "' type='audio/wav'/></item>"
+                            + "<item><guid>episode-b</guid><title>" + secondTitle + "</title>"
                             + "<enclosure url='" + audio + "' type='audio/wav'/></item>"
                             + "<item><title>" + videoTitle + "</title>"
                             + "<enclosure url='" + feedUrl + "/video.mp4' type='video/mp4'/></item>"
@@ -134,7 +139,13 @@ public class PodcastFlowsTest {
             find(By.desc(app.getString(R.string.podcast_row_actions, episodeTitle))).click();
             find(label(R.string.podcast_download)).click();
             find(label(R.string.podcast_downloaded));
-            assertEquals("/episode.wav", publisher.takeRequest().getPath());
+            assertEquals("/episode.wav", publisher.takeRequest(10, TimeUnit.SECONDS).getPath());
+            find(By.desc(app.getString(R.string.podcast_row_actions, secondTitle))).click();
+            find(label(R.string.podcast_download)).click();
+            assertEquals("/episode.wav", publisher.takeRequest(10, TimeUnit.SECONDS).getPath());
+            assertEventually("Both episodes downloaded", () -> library.downloads().stream()
+                    .filter(item -> item.getEpisode().getShow().getFeedUrl().equals(feedUrl))
+                    .filter(item -> library.localUri(item.getEpisode().station()) != null).count() == 2);
 
             find(label(R.string.podcast_unsubscribe)).click();
             find(label(R.string.podcast_subscribe));
@@ -145,6 +156,20 @@ public class PodcastFlowsTest {
             find(By.text(episodeTitle)).click();
 
             awaitPlayingEpisode();
+            ui.executeShellCommand("input keyevent KEYCODE_MEDIA_NEXT");
+            assertEventually("Media Next changes the episode", () ->
+                    secondTitle.equals(PlayerServiceUtil.getCurrentStation().Name)
+                            && PlayerServiceUtil.getPlayerState() == PlayState.Playing);
+            ui.executeShellCommand("input keyevent KEYCODE_MEDIA_NEXT");
+            assertEventually("Media Next wraps to the first episode", () ->
+                    episodeTitle.equals(PlayerServiceUtil.getCurrentStation().Name)
+                            && PlayerServiceUtil.getPlayerState() == PlayState.Playing);
+            onMain(() -> PlayerServiceUtil.seekEpisode(10_000));
+            assertEventually("Episode is past its introduction", () -> PlayerServiceUtil.getEpisodePosition() >= 10_000);
+            ui.executeShellCommand("input keyevent KEYCODE_MEDIA_PREVIOUS");
+            assertEventually("Media Previous wraps instead of restarting the current episode", () ->
+                    secondTitle.equals(PlayerServiceUtil.getCurrentStation().Name)
+                            && PlayerServiceUtil.getPlayerState() == PlayState.Playing);
             find(By.desc(app.getString(R.string.podcast_row_actions, episodeTitle))).click();
             find(label(R.string.playback_share)).click();
             find(By.text(episodePage));

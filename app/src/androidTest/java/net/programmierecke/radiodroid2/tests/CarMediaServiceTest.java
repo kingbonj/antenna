@@ -1,11 +1,15 @@
 package net.programmierecke.radiodroid2.tests;
 
+import android.content.ComponentName;
 import android.media.browse.MediaBrowser;
 import android.media.session.MediaController;
 import android.media.session.PlaybackState;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.view.KeyEvent;
 
+import androidx.media3.common.Player;
+import androidx.media3.session.SessionToken;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -15,6 +19,7 @@ import androidx.test.runner.lifecycle.Stage;
 import net.programmierecke.radiodroid2.ActivityMain;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
+import net.programmierecke.radiodroid2.service.PlayerService;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.tests.utils.TestUtils;
@@ -28,6 +33,9 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+
+import com.google.common.util.concurrent.ListenableFuture;
 
 import static net.programmierecke.radiodroid2.tests.MediaLibraryPlaybackTest.awaitForegroundService;
 import static net.programmierecke.radiodroid2.tests.MediaLibraryPlaybackTest.awaitPlayback;
@@ -87,8 +95,42 @@ public class CarMediaServiceTest {
             queryExtras.putString(MediaStore.EXTRA_MEDIA_TITLE, second.Name);
             controls.playFromSearch("play the station", queryExtras);
             awaitPlayback(controller, PlaybackState.STATE_PLAYING, second.Name);
+            assertTrue((controller.getPlaybackState().getActions() & PlaybackState.ACTION_SKIP_TO_NEXT) != 0);
+            assertTrue((controller.getPlaybackState().getActions() & PlaybackState.ACTION_SKIP_TO_PREVIOUS) != 0);
+            assertEquals(2, controller.getQueue().size());
             controls.skipToNext();
             awaitPlayback(controller, PlaybackState.STATE_PLAYING, first.Name);
+            controls.skipToPrevious();
+            awaitPlayback(controller, PlaybackState.STATE_PLAYING, second.Name);
+
+            controller.dispatchMediaButtonEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_NEXT));
+            controller.dispatchMediaButtonEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_NEXT));
+            awaitPlayback(controller, PlaybackState.STATE_PLAYING, first.Name);
+            controller.dispatchMediaButtonEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+            controller.dispatchMediaButtonEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+            awaitPlayback(controller, PlaybackState.STATE_PLAYING, second.Name);
+
+            AtomicReference<ListenableFuture<androidx.media3.session.MediaController>> future = new AtomicReference<>();
+            onMain(() -> future.set(new androidx.media3.session.MediaController.Builder(app,
+                    new SessionToken(app, new ComponentName(app, PlayerService.class))).buildAsync()));
+            try {
+                androidx.media3.session.MediaController modern = future.get().get(10, TimeUnit.SECONDS);
+                onMain(() -> {
+                    assertEquals(2, modern.getMediaItemCount());
+                    assertTrue(modern.isCommandAvailable(Player.COMMAND_SEEK_TO_NEXT));
+                    assertTrue(modern.hasNextMediaItem());
+                    modern.seekToNext();
+                });
+                awaitPlayback(controller, PlaybackState.STATE_PLAYING, first.Name);
+                onMain(() -> {
+                    assertTrue(modern.isCommandAvailable(Player.COMMAND_SEEK_TO_PREVIOUS));
+                    assertTrue(modern.hasPreviousMediaItem());
+                    modern.seekToPrevious();
+                });
+                awaitPlayback(controller, PlaybackState.STATE_PLAYING, second.Name);
+            } finally {
+                onMain(() -> androidx.media3.session.MediaController.releaseFuture(future.get()));
+            }
 
             controls.playFromSearch(second.Name + " on Antenna", null);
             awaitPlayback(controller, PlaybackState.STATE_PLAYING, second.Name);

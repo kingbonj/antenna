@@ -292,7 +292,9 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
             val options = androidx.appcompat.app.AlertDialog.Builder(requireContext()).setTitle(entry.station.Name)
                 .setNegativeButton("Remove") { _, _ -> store.remove(entry) }
             if (store.localUri(entry.station) != null) options.setPositiveButton("Play") { _, _ ->
-                AudioOutputs.selectPhone(requireContext(), entry.station)
+                val completed = entries.map { it.station }.filter { store.localUri(it) != null }
+                val queue = StationSaveManager.playbackSnapshot(requireContext(), completed)
+                AudioOutputs.selectPhone(requireContext(), entry.station.forQueue(queue))
             }
             options.show()
         }

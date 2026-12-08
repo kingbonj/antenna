@@ -29,6 +29,8 @@ import kotlinx.coroutines.withContext
 import net.programmierecke.radiodroid2.ActivityMain
 import net.programmierecke.radiodroid2.R
 import net.programmierecke.radiodroid2.RadioDroidApp
+import net.programmierecke.radiodroid2.StationSaveManager
+import net.programmierecke.radiodroid2.station.DataRadioStation
 import net.programmierecke.radiodroid2.ToolbarSearch
 import net.programmierecke.radiodroid2.Utils
 import net.programmierecke.radiodroid2.players.selector.AudioOutputs
@@ -48,6 +50,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
     private lateinit var subscribe: TextView
     private lateinit var feedHeader: View
     private lateinit var rows: RowAdapter
+    private var episodeQueue: StationSaveManager? = null
     private var pane = Pane.SUBSCRIPTIONS
     private var results = emptyList<PodcastShow>()
     private var query = ""
@@ -190,6 +193,8 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
                 empty = R.string.podcast_no_downloads
             }
         }
+        val episodes = items.mapNotNull { it.station }
+        episodeQueue = if (episodes.isEmpty()) null else StationSaveManager.playbackSnapshot(requireContext(), episodes)
         rows.replace(items)
         status.setText(empty)
         status.isVisible = items.isEmpty() && !loading.isVisible
@@ -301,11 +306,12 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
                 changeDownload { library.removeDownload(download) }
             })
         }
+        val episodeStation = episode.station()
         return Row(episode.title, subtitle, open = {
-            val station = episode.station()
+            val station = episodeStation.forQueue(episodeQueue)
             if (library.localUri(station) != null) AudioOutputs.selectPhone(requireContext(), station)
             else Utils.showPlaySelection(requireActivity().application as RadioDroidApp, station, parentFragmentManager)
-        }, actions = actions, image = episode.show.imageUrl)
+        }, actions = actions, image = episode.show.imageUrl, station = episodeStation)
     }
 
     private fun changeDownload(change: () -> Unit) {
@@ -371,7 +377,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
 
     private data class Action(val title: Int, val run: () -> Unit)
     private data class Row(val title: String, val subtitle: String, val open: () -> Unit,
-                           val actions: List<Action>, val image: String)
+                           val actions: List<Action>, val image: String, val station: DataRadioStation? = null)
 
     private class RowAdapter : RecyclerView.Adapter<RowHolder>() {
         private var rows = emptyList<Row>()

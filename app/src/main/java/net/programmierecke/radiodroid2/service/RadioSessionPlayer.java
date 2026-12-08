@@ -19,6 +19,7 @@ import net.programmierecke.radiodroid2.players.dlna.DlnaRenderer;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -52,8 +53,11 @@ final class RadioSessionPlayer extends SimpleBasePlayer {
                 COMMAND_GET_CURRENT_MEDIA_ITEM, COMMAND_GET_METADATA, COMMAND_GET_TIMELINE,
                 COMMAND_GET_AUDIO_ATTRIBUTES,
                 COMMAND_RELEASE);
-        if (station != null && station.queue != null && playState != PlayState.Idle) {
-            commands.addAll(COMMAND_SEEK_TO_NEXT_MEDIA_ITEM, COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM);
+        List<DataRadioStation> queue = station == null ? Collections.emptyList()
+                : station.queue == null ? Collections.singletonList(station) : station.queue.getPlaybackQueue(station);
+        if (queue.size() > 1 && playState != PlayState.Idle) {
+            commands.addAll(COMMAND_SEEK_TO_NEXT, COMMAND_SEEK_TO_PREVIOUS,
+                    COMMAND_SEEK_TO_NEXT_MEDIA_ITEM, COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM);
         }
         long episodeDuration = playState == PlayState.Idle ? 0 : service.getEpisodeDuration();
         if (episodeDuration > 0) commands.add(COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM);
@@ -117,7 +121,23 @@ final class RadioSessionPlayer extends SimpleBasePlayer {
             entry.setIsSeekable(true).setDurationUs(episodeDuration * 1000);
             state.setContentPositionMs(service.getEpisodePosition());
         }
-        return state.setPlaylist(Collections.singletonList(entry.build()))
+        List<MediaItemData> playlist = new ArrayList<>(queue.size());
+        int currentIndex = 0;
+        for (DataRadioStation queued : queue) {
+            if (queued == station) {
+                currentIndex = playlist.size();
+                playlist.add(entry.build());
+            } else {
+                MediaItem queuedItem = browser.stationItem(queued);
+                playlist.add(new MediaItemData.Builder(queuedItem.mediaId)
+                        .setMediaItem(queuedItem)
+                        .setMediaMetadata(queuedItem.mediaMetadata)
+                        .setIsDynamic(!queued.isOnDemandAudio())
+                        .build());
+            }
+        }
+        return state.setPlaylist(playlist).setCurrentMediaItemIndex(currentIndex)
+                .setRepeatMode(playlist.size() > 1 ? REPEAT_MODE_ALL : REPEAT_MODE_OFF)
                 .setAudioAttributes(new AudioAttributes.Builder()
                         .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
                         .setUsage(service.isAlarmPlayback() ? C.USAGE_ALARM : C.USAGE_MEDIA)
@@ -159,9 +179,9 @@ final class RadioSessionPlayer extends SimpleBasePlayer {
 
     @Override
     protected ListenableFuture<?> handleSeek(int mediaItemIndex, long positionMs, int seekCommand) {
-        if (seekCommand == COMMAND_SEEK_TO_NEXT_MEDIA_ITEM) {
+        if (seekCommand == COMMAND_SEEK_TO_NEXT || seekCommand == COMMAND_SEEK_TO_NEXT_MEDIA_ITEM) {
             service.next();
-        } else if (seekCommand == COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM) {
+        } else if (seekCommand == COMMAND_SEEK_TO_PREVIOUS || seekCommand == COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM) {
             service.previous();
         } else if (seekCommand == COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM && positionMs != C.TIME_UNSET) {
             service.seekEpisode(positionMs);

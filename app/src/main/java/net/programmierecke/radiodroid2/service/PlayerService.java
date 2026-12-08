@@ -853,7 +853,7 @@ public class PlayerService extends MediaLibraryService
                     (station, type) -> {
                         DataRadioStation first = original.queue.getById(candidates.iterator().next());
                         if (first == null) return;
-                        setStation(first);
+                        setStation(first.forQueue(original.queue));
                         warnAboutMeteredConnection(type);
                     });
         }

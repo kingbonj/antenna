@@ -26,6 +26,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
+import net.programmierecke.radiodroid2.StationSaveManager;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.StationArtwork;
@@ -218,8 +219,14 @@ final class RadioDroidBrowser implements MediaLibrarySession.Callback {
             case FAVORITES:
                 return station.forQueue(app.getFavouriteManager());
             case HISTORY:
-                return station.forQueue(app.getHistoryManager());
+                return station.forQueue(StationSaveManager.playbackSnapshot(app, app.getHistoryManager().getList()));
             default:
+                if (app.getFavouriteManager().has(station.StationUuid)) {
+                    return station.forQueue(app.getFavouriteManager());
+                }
+                if (app.getHistoryManager().has(station.StationUuid)) {
+                    return station.forQueue(StationSaveManager.playbackSnapshot(app, app.getHistoryManager().getList()));
+                }
                 return station;
         }
     }

@@ -228,8 +228,9 @@ public class FragmentPlayerFull extends Fragment {
         share.setEnabled(station != null);
         output.setText(getString(R.string.now_playing_output, AudioOutputs.activeName(requireContext())));
         btnPlay.setEnabled(station != null);
-        boolean canSkip = station != null && (!episodeActive || station.queue != null)
-                && (!AudioOutputs.isMpd() || AudioOutputs.canSkipMpd());
+        boolean canSkip = AudioOutputs.isMpd() ? AudioOutputs.canSkipMpd()
+                : station != null && station.queue != null
+                && !station.queue.getSkipCandidates(station.StationUuid, 1).isEmpty();
         btnPrev.setEnabled(canSkip);
         btnNext.setEnabled(canSkip);
         StationArtwork.bind(artwork, station, 288);

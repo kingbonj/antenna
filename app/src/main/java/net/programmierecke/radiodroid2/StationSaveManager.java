@@ -74,6 +74,26 @@ public class StationSaveManager extends Observable {
         return snapshot;
     }
 
+    public List<DataRadioStation> getPlaybackQueue(DataRadioStation current) {
+        Map<String, DataRadioStation> sourceEntries = new LinkedHashMap<>();
+        if (snapshotSource != null) {
+            for (DataRadioStation station : snapshotSource.getList()) {
+                sourceEntries.putIfAbsent(station.StationUuid, station);
+            }
+        }
+        Map<String, DataRadioStation> queue = new LinkedHashMap<>();
+        for (DataRadioStation entry : listStations) {
+            String id = entry.StationUuid;
+            if (id == null) continue;
+            DataRadioStation playable = id.equals(current.StationUuid) ? current
+                    : snapshotSource == null ? entry : sourceEntries.get(id);
+            if (playable != null) queue.putIfAbsent(id, playable);
+        }
+        List<DataRadioStation> items = new ArrayList<>(queue.values());
+        if (!queue.containsKey(current.StationUuid)) items.add(0, current);
+        return items;
+    }
+
     public List<String> getSkipCandidates(String currentId, int direction) {
         List<DataRadioStation> stations = new ArrayList<>(listStations);
         int currentIndex = direction > 0 ? -1 : 0;
