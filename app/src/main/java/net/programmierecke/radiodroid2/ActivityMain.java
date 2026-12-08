@@ -727,6 +727,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menuItemLoad.setVisible(false);
         menuItemListView.setVisible(false);
         menuItemIconsView.setVisible(false);
+        if (current instanceof MediaView media) {
+            menuItemIconsView.setVisible(!media.coversEnabled());
+            menuItemListView.setVisible(media.coversEnabled());
+        }
         menuItemAddAlarm.setVisible(false);
         menu.findItem(R.id.action_station_filters).setVisible(stations && ((FragmentTabs) current).usesFilterMenu());
         menu.findItem(R.id.nav_item_history).setVisible(searchingFavorites || stations);
@@ -853,6 +857,11 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                         .setNegativeButton(this.getString(R.string.no), null)
                         .show();
             }
+            return true;
+        }
+        if ((itemId == R.id.action_list_view || itemId == R.id.action_icons_view)
+                && mFragmentManager.findFragmentById(R.id.containerView) instanceof MediaView media) {
+            media.setCovers(itemId == R.id.action_icons_view);
             return true;
         }
         if (itemId == R.id.action_list_view) {

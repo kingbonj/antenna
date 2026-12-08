@@ -101,7 +101,7 @@ public class RadioPlayer implements PlayerWrapper.PlayListener {
             if (requestedStation != station) return;
             sourceStation = station;
             if (station.isYouTube() && currentPlayer instanceof ExoPlayerWrapper) {
-                if (stationURL.startsWith("content://")) {
+                if (stationURL.startsWith("content://") || stationURL.startsWith("file://")) {
                     ((ExoPlayerWrapper) currentPlayer).playOnDemandAudio(mainContext, station.StationUuid, Uri.parse(stationURL), false);
                     return;
                 }

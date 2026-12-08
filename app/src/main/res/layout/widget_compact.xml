@@ -12,8 +12,8 @@
 
     <android.widget.ImageView
         android:id="@+id/widget_artwork"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
         android:contentDescription="@string/widget_open_app"
         android:scaleType="centerCrop"
         android:src="@mipmap/ic_launcher" />

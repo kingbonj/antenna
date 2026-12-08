@@ -36,7 +36,7 @@ import net.programmierecke.radiodroid2.sharing.PlaybackShare
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.util.concurrent.TimeUnit
 
-class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch {
+class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net.programmierecke.radiodroid2.MediaView {
     private enum class Pane { SUBSCRIPTIONS, DOWNLOADS }
 
     private lateinit var library: PodcastLibrary
@@ -77,6 +77,25 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch {
         }
     }
 
+    override fun coversEnabled() = androidx.preference.PreferenceManager
+        .getDefaultSharedPreferences(requireContext()).getBoolean("podcast_cover", true)
+
+    override fun setCovers(enabled: Boolean) {
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext())
+            .edit().putBoolean("podcast_cover", enabled).apply()
+        applyView(enabled)
+        requireActivity().invalidateOptionsMenu()
+    }
+
+    private fun applyView(cover: Boolean) {
+        val adapter = list.adapter
+        list.adapter = null
+        list.recycledViewPool.clear()
+        list.layoutManager = if (cover) androidx.recyclerview.widget.GridLayoutManager(requireContext(),
+            (resources.configuration.screenWidthDp / 156).coerceAtLeast(2)) else LinearLayoutManager(requireContext())
+        list.adapter = adapter
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         list = view.findViewById(R.id.podcastList)
         status = view.findViewById(R.id.podcastStatus)
@@ -86,24 +105,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch {
         feedHeader = view.findViewById(R.id.podcastFeedHeader)
         rows = RowAdapter()
         list.adapter = rows
-        val preferences = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext())
-        val toggle = view.findViewById<android.widget.Button>(R.id.mediaViewToggle)
-        fun applyView() {
-            val cover = preferences.getBoolean("podcast_cover", true)
-            list.layoutManager = if (cover) androidx.recyclerview.widget.GridLayoutManager(requireContext(),
-                (resources.configuration.screenWidthDp / 156).coerceAtLeast(2)) else LinearLayoutManager(requireContext())
-            val currentAdapter = list.adapter
-            list.adapter = null
-            list.recycledViewPool.clear()
-            list.adapter = currentAdapter
-            list.adapter?.notifyDataSetChanged()
-            toggle.text = if (cover) "Details view" else "Cover view"
-        }
-        toggle.setOnClickListener {
-            preferences.edit().putBoolean("podcast_cover", !preferences.getBoolean("podcast_cover", true)).apply()
-            applyView()
-        }
-        applyView()
+        applyView(coversEnabled())
         list.addItemDecoration(DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL))
 
         tabs = view.findViewById(R.id.podcastTabs)

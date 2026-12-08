@@ -28,7 +28,7 @@ import net.programmierecke.radiodroid2.station.StationActions
 import net.programmierecke.radiodroid2.station.StationArtwork
 import net.programmierecke.radiodroid2.youtube.YouTubeAudio
 
-class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch {
+class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.programmierecke.radiodroid2.MediaView {
     private lateinit var loading: View
     private lateinit var status: TextView
     private lateinit var list: RecyclerView
@@ -56,6 +56,25 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch {
         state.putString("query", query)
     }
 
+    override fun coversEnabled() = androidx.preference.PreferenceManager
+        .getDefaultSharedPreferences(requireContext()).getBoolean("youtube_audio_cover", true)
+
+    override fun setCovers(enabled: Boolean) {
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext())
+            .edit().putBoolean("youtube_audio_cover", enabled).apply()
+        applyView(enabled)
+        requireActivity().invalidateOptionsMenu()
+    }
+
+    private fun applyView(cover: Boolean) {
+        val adapter = list.adapter
+        list.adapter = null
+        list.recycledViewPool.clear()
+        list.layoutManager = if (cover) androidx.recyclerview.widget.GridLayoutManager(requireContext(),
+            (resources.configuration.screenWidthDp / 156).coerceAtLeast(2)) else LinearLayoutManager(requireContext())
+        list.adapter = adapter
+    }
+
     override fun onViewCreated(view: View, state: Bundle?) {
         loading = view.findViewById(R.id.youtubeLoading)
         status = view.findViewById(R.id.youtubeStatus)
@@ -68,24 +87,7 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch {
             path.add(shelf)
             refreshSearch()
         }
-        val preferences = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext())
-        val toggle = view.findViewById<android.widget.Button>(R.id.mediaViewToggle)
-        fun applyView() {
-            val cover = preferences.getBoolean("youtube_audio_cover", true)
-            list.layoutManager = if (cover) androidx.recyclerview.widget.GridLayoutManager(requireContext(),
-                (resources.configuration.screenWidthDp / 156).coerceAtLeast(2)) else LinearLayoutManager(requireContext())
-            val currentAdapter = list.adapter
-            list.adapter = null
-            list.recycledViewPool.clear()
-            list.adapter = currentAdapter
-            list.adapter?.notifyDataSetChanged()
-            toggle.text = if (cover) "Details view" else "Cover view"
-        }
-        toggle.setOnClickListener {
-            preferences.edit().putBoolean("youtube_audio_cover", !preferences.getBoolean("youtube_audio_cover", true)).apply()
-            applyView()
-        }
-        applyView()
+        applyView(coversEnabled())
         list.adapter = adapter
         val modes = view.findViewById<TabLayout>(R.id.youtubeModes)
         modes.addTab(modes.newTab().setText(R.string.nav_item_youtube))
@@ -330,7 +332,12 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch {
             if (entry is Shelf) {
                 holder.title.text = entry.title
                 holder.artist.isVisible = false
-                holder.artwork.isVisible = false
+                holder.artwork.isVisible = true
+                val picasso = com.squareup.picasso.Picasso.get()
+                picasso.cancelRequest(holder.artwork)
+                val fallback = if (entry.kind == "likes") R.drawable.ic_view_icons_24dp else R.drawable.ic_view_list_24dp
+                holder.artwork.setImageResource(fallback)
+                entry.artwork?.let { picasso.load(it).fit().centerInside().placeholder(fallback).into(holder.artwork) }
                 holder.itemView.setOnClickListener { open(entry) }
                 return
             }
@@ -339,7 +346,7 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch {
             holder.title.text = item.Name
             holder.artist.text = item.State
             holder.artist.isVisible = !item.State.isNullOrBlank()
-            StationArtwork.bind(holder.artwork, item, 52)
+            StationArtwork.bind(holder.artwork, item, if (holder.artwork.layoutParams.width == ViewGroup.LayoutParams.MATCH_PARENT) 180 else 52)
             holder.itemView.setOnClickListener { play(item) }
             val context = holder.share.context
             holder.share.contentDescription = context.getString(R.string.youtube_share_item, item.Name)

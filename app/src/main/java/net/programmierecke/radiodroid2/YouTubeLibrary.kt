@@ -10,7 +10,7 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 internal sealed interface LibraryEntry
-internal data class Shelf(val kind: String, val title: String, val id: String = "") : LibraryEntry
+internal data class Shelf(val kind: String, val title: String, val id: String = "", val artwork: String? = null) : LibraryEntry
 internal data class LibraryTrack(val station: DataRadioStation) : LibraryEntry
 internal data class LibraryPage(val entries: List<LibraryEntry>, val next: String?)
 internal class LibraryFailure(val messageId: Int, val expired: Boolean = false) : IOException()
@@ -40,12 +40,16 @@ internal class YouTubeLibrary(private val http: OkHttpClient = OkHttpClient.Buil
                 val item = items.getJSONObject(index)
                 val snippet = item.getJSONObject("snippet")
                 val title = snippet.getString("title")
+                val thumbnails = snippet.optJSONObject("thumbnails")
+                val artwork = listOf("high", "medium", "default").firstNotNullOfOrNull {
+                    thumbnails?.optJSONObject(it)?.optString("url")?.takeIf { url -> url.startsWith("https://") }
+                }
                 val resource = snippet.optJSONObject("resourceId")
                 when (shelf.kind) {
                     "subscriptions" -> resource?.optString("channelId")?.takeIf { it.isNotEmpty() }?.let {
-                        add(Shelf("channel", title, it))
+                        add(Shelf("channel", title, it, artwork))
                     }
-                    "playlists" -> add(Shelf("playlist", title, item.getString("id")))
+                    "playlists" -> add(Shelf("playlist", title, item.getString("id"), artwork))
                     else -> {
                         if (item.optJSONObject("status")?.optString("privacyStatus") == "private") continue
                         if (music && shelf.kind == "likes" && snippet.optString("categoryId") != "10") continue
@@ -54,7 +58,7 @@ internal class YouTubeLibrary(private val http: OkHttpClient = OkHttpClient.Buil
                         val station = YouTubeAudio.fromLink("https://$host/watch?v=$id") ?: continue
                         station.Name = title
                         station.State = snippet.optString("videoOwnerChannelTitle", snippet.optString("channelTitle"))
-                        station.IconUrl = snippet.optJSONObject("thumbnails")?.optJSONObject("default")?.optString("url")
+                        station.IconUrl = artwork
                         add(LibraryTrack(station))
                     }
                 }

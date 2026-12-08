@@ -3,7 +3,11 @@ package net.programmierecke.radiodroid2
 import android.app.DownloadManager
 import android.content.Context
 import android.net.Uri
-import android.os.Environment
+import android.app.job.JobInfo
+import android.app.job.JobScheduler
+import android.content.ComponentName
+import android.os.PersistableBundle
+import java.io.File
 import net.programmierecke.radiodroid2.station.DataRadioStation
 import net.programmierecke.radiodroid2.youtube.YouTubeAudio
 import org.json.JSONObject
@@ -23,32 +27,58 @@ class OfflineYouTube(context: Context) {
 
     fun localUri(station: DataRadioStation): Uri? {
         val record = prefs.getString(station.StationUuid, null) ?: return null
-        return manager.getUriForDownloadedFile(JSONObject(record).getLong("id"))
+        val data = JSONObject(record)
+        if (data.has("job")) return completed(data.getInt("job")).takeIf { it.isFile }?.let(Uri::fromFile)
+        return manager.getUriForDownloadedFile(data.getLong("id"))
     }
 
+    internal fun completed(job: Int) = File(app.filesDir, "youtube-audio/$job.audio")
+    internal fun partial(job: Int) = File(app.filesDir, "youtube-audio/$job.part")
+
     fun download(station: DataRadioStation) {
-        val url = YouTubeAudio.resolvePlayableUrl(station, false) ?: error("Audio unavailable")
         synchronized(OfflineYouTube::class.java) {
-            if (prefs.contains(station.StationUuid)) return
-            val request = DownloadManager.Request(Uri.parse(url)).setTitle(station.Name)
-                .setDestinationInExternalFilesDir(app, Environment.DIRECTORY_MUSIC, java.util.UUID.randomUUID().toString())
-                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            val id = manager.enqueue(request)
-            val record = JSONObject().put("id", id).put("title", station.Name).put("url", station.StreamUrl)
-            if (!prefs.edit().putString(station.StationUuid, record.toString()).commit()) {
-                manager.remove(id)
-                error("Could not save download")
+            val old = entries().find { it.station.StationUuid == station.StationUuid }
+            if (old != null) {
+                if (status(old) != DownloadManager.STATUS_FAILED) return
+                remove(old)
+            }
+            val job = java.util.concurrent.ThreadLocalRandom.current().nextInt(100000, Int.MAX_VALUE)
+            val args = PersistableBundle().apply { putString("url", station.StreamUrl) }
+            val request = JobInfo.Builder(job, ComponentName(app, YouTubeDownloadService::class.java))
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setExtras(args).setPersisted(true).build()
+            val record = JSONObject().put("id", job).put("job", job).put("title", station.Name).put("url", station.StreamUrl)
+            check(prefs.edit().putString(station.StationUuid, record.toString()).commit())
+            if (app.getSystemService(JobScheduler::class.java).schedule(request) != JobScheduler.RESULT_SUCCESS) {
+                prefs.edit().remove(station.StationUuid).apply()
+                error("Cannot schedule audio download")
             }
         }
     }
 
-    fun status(entry: Entry): Int = manager.query(DownloadManager.Query().setFilterById(entry.id))?.use {
-        if (it.moveToFirst()) it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
-        else DownloadManager.STATUS_FAILED
-    } ?: DownloadManager.STATUS_FAILED
+    fun status(entry: Entry): Int {
+        val json = JSONObject(prefs.getString(entry.station.StationUuid, null) ?: return DownloadManager.STATUS_FAILED)
+        if (json.has("job")) {
+            val id = json.getInt("job")
+            return when {
+                completed(id).isFile -> DownloadManager.STATUS_SUCCESSFUL
+                app.getSystemService(JobScheduler::class.java).getPendingJob(id) != null -> DownloadManager.STATUS_RUNNING
+                else -> DownloadManager.STATUS_FAILED
+            }
+        }
+        return manager.query(DownloadManager.Query().setFilterById(entry.id))?.use {
+            if (it.moveToFirst()) it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+            else DownloadManager.STATUS_FAILED
+        } ?: DownloadManager.STATUS_FAILED
+    }
 
     fun remove(entry: Entry) {
-        manager.remove(entry.id)
+        val json = JSONObject(prefs.getString(entry.station.StationUuid, null) ?: return)
+        if (json.has("job")) {
+            val id = json.getInt("job")
+            app.getSystemService(JobScheduler::class.java).cancel(id)
+            partial(id).delete()
+            completed(id).delete()
+        } else manager.remove(entry.id)
         prefs.edit().remove(entry.station.StationUuid).apply()
     }
 }
