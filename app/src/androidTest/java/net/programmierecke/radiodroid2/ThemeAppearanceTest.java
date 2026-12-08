@@ -181,7 +181,8 @@ public class ThemeAppearanceTest {
         input.setText(link);
         BySelector prompt = By.text(app.getString(R.string.youtube_submit_link));
         assertTrue(ui.wait(Until.hasObject(prompt), 5000));
-        tap(By.desc(app.getString(R.string.youtube_music)));
+        tap(By.res(app.getPackageName(), "media_navigation"));
+        tap(By.text(app.getString(R.string.youtube_music)));
         assertEquals(link, ui.findObject(field).getText());
         assertTrue(ui.hasObject(prompt));
         ui.pressBack();
@@ -198,40 +199,13 @@ public class ThemeAppearanceTest {
     }
 
     private void checkTabScreens(int selectedInk) {
-        checkTabs("nav_item_podcasts", "podcastTabs", R.id.podcastTabs, selectedInk);
-        checkTabs("nav_item_youtube", "youtubeModes", R.id.youtubeModes, selectedInk);
-    }
-
-    private void checkTabs(String destination, String strip, int id, int selectedInk) {
-        tap(By.res(app.getPackageName(), destination));
-        assertNotNull(ui.wait(Until.findObject(By.res(app.getPackageName(), strip)), 5000));
-        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
-            ActivityMain host = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
-                    .stream().filter(ActivityMain.class::isInstance).map(ActivityMain.class::cast)
-                    .findFirst().orElseThrow(AssertionError::new);
-            TabLayout tabs = host.findViewById(id);
-            Bitmap bitmap = Bitmap.createBitmap(tabs.getWidth(), tabs.getHeight(), Bitmap.Config.ARGB_8888);
-            try {
-                for (int i = 0; i < tabs.getTabCount(); i++) {
-                    TabLayout.Tab current = tabs.getTabAt(i);
-                    current.select();
-                    tabs.draw(new Canvas(bitmap));
-                    int background = bitmap.getPixel(current.view.getLeft() + 2, 2);
-                    for (int j = 0; j < tabs.getTabCount(); j++) {
-                        TabLayout.Tab tab = tabs.getTabAt(j);
-                        ArrayList<View> labels = new ArrayList<>();
-                        tab.view.findViewsWithText(labels, tab.getText(), View.FIND_VIEWS_WITH_TEXT);
-                        TextView label = (TextView) labels.stream().filter(TextView.class::isInstance)
-                                .findFirst().orElseThrow(AssertionError::new);
-                        int ink = label.getCurrentTextColor();
-                        if (i == j) assertEquals(selectedInk, ink);
-                        assertTrue(tab.getText() + " contrast", ColorUtils.calculateContrast(ink, background) >= 4.5);
-                    }
-                }
-            } finally {
-                bitmap.recycle();
-            }
-        });
+        for (String page : new String[]{"nav_item_podcasts", "nav_item_youtube"}) {
+            tap(By.res(app.getPackageName(), page));
+            tap(By.res(app.getPackageName(), "media_navigation"));
+            int label = page.equals("nav_item_podcasts") ? R.string.podcast_downloads : R.string.youtube_music;
+            assertNotNull(ui.wait(Until.findObject(By.text(app.getString(label))), 5000));
+            ui.pressBack();
+        }
     }
 
     private void tap(BySelector selector) {

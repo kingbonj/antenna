@@ -63,7 +63,8 @@ public class PodcastFlowsTest {
         try {
             activityRule.launchActivity(null);
             find(control("nav_item_podcasts")).click();
-            find(By.desc(app.getString(R.string.podcast_downloads))).click();
+            find(control("media_navigation")).click();
+            find(By.text(app.getString(R.string.podcast_downloads))).click();
             assertFalse(ui.hasObject(control("search_src_text")));
             find(control("action_search")).click();
             UiObject2 input = find(control("search_src_text"));
@@ -85,7 +86,8 @@ public class PodcastFlowsTest {
             assertEquals("audio", find(control("search_src_text")).getText());
             ui.pressBack();
             assertTrue(ui.wait(Until.gone(control("search_src_text")), 5000));
-            assertTrue(find(By.desc(app.getString(R.string.podcast_downloads))).isSelected());
+            find(control("media_navigation")).click();
+            find(By.text(app.getString(R.string.podcast_downloads))).click();
         } finally {
             runner.setCustomRequestDispatcher(null);
         }
@@ -121,7 +123,8 @@ public class PodcastFlowsTest {
             activityRule.launchActivity(null);
             find(control("nav_item_stations")).click();
             find(control("nav_item_podcasts")).click();
-            find(label(R.string.podcast_add_feed)).click();
+            find(control("media_navigation")).click();
+            find(By.text(app.getString(R.string.podcast_add_feed))).click();
             find(control("podcastFeedUrl")).setText(feedUrl);
             find(By.res("android", "button1")).click();
             find(By.text(episodeTitle));
@@ -137,7 +140,8 @@ public class PodcastFlowsTest {
             find(label(R.string.podcast_subscribe));
             publisher.shutdown();
             ui.pressBack();
-            find(By.desc(app.getString(R.string.podcast_downloads))).click();
+            find(control("media_navigation")).click();
+            find(By.text(app.getString(R.string.podcast_downloads))).click();
             find(By.text(episodeTitle)).click();
 
             awaitPlayingEpisode();

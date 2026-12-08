@@ -52,7 +52,8 @@ public class UiAuditFlowsTest {
         String genre = selectDiscoveryCategory("filterGenre", R.string.discovery_choose_genre,
                 R.string.discovery_genre);
         find(control("discoverySelection").text(country + "\n" + language + "\n" + genre));
-        tap(control("filterLanguage"));
+        tap(control("action_station_filters"));
+        tap(By.text(language));
         tap(control("clearDiscoveryFilters").text(
                 app.getString(R.string.clear_discovery_filter, app.getString(R.string.discovery_language))));
         find(control("discoverySelection").text(country + "\n" + genre));
@@ -61,7 +62,8 @@ public class UiAuditFlowsTest {
     }
 
     private String selectDiscoveryCategory(String controlId, int heading, int category) {
-        tap(control(controlId));
+        tap(control("action_station_filters"));
+        tap(By.text(app.getString(category)));
         find(control("discoverySelection").text(app.getString(heading)));
         UiObject2 first = find(control("textViewTop"));
         String selection = app.getString(R.string.discovery_filter_selection, app.getString(category), first.getText());

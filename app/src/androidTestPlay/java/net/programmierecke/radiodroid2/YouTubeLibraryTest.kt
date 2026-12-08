@@ -76,7 +76,8 @@ class YouTubeLibraryTest {
             }
             tap("nav_item_youtube")
             heading(R.string.youtube_subscriptions)
-            requireNotNull(ui.wait(Until.findObject(By.desc(app.getString(R.string.youtube_music))), 8000)).click()
+            tap("media_navigation")
+            requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.youtube_music))), 8000)).click()
             heading(R.string.youtube_library)
             requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.youtube_liked_music))), 8000)).click()
             heading(R.string.youtube_liked_music)
@@ -238,10 +239,10 @@ class YouTubeLibraryTest {
     }
 
     @Test fun followsChannelsAndPlaylistPagesAndFiltersMusicLikes() {
-        val channel = """{"items":[{"snippet":{"title":"Artist","resourceId":{"channelId":"ch1"}}}]}"""
+        val channel = """{"items":[{"snippet":{"title":"Artist","thumbnails":{"high":{"url":"https://example.com/channel.jpg"}},"resourceId":{"channelId":"ch1"}}}]}"""
         val uploads = """{"items":[{"contentDetails":{"relatedPlaylists":{"uploads":"uploads1"}}}]}"""
         val items = """{"items":[{"snippet":{"title":"Song","resourceId":{"videoId":"aaaaaaaaaaa"}}}],"nextPageToken":"next"}"""
-        val playlists = """{"items":[{"id":"p1","snippet":{"title":"Mix"}}]}"""
+        val playlists = """{"items":[{"id":"p1","snippet":{"title":"Mix","thumbnails":{"default":{"url":"https://example.com/playlist.jpg"}}}}]}"""
         val likes = """{"items":[{"id":"aaaaaaaaaaa","snippet":{"title":"Song","categoryId":"10"}},{"id":"bbbbbbbbbbb","snippet":{"title":"Clip","categoryId":"22"}}]}"""
         val http = OkHttpClient.Builder().addInterceptor { chain ->
             val request = chain.request()
@@ -264,10 +265,12 @@ class YouTubeLibraryTest {
         }.build()
         val api = YouTubeLibrary(http)
         val sub = api.load(Shelf("subscriptions", ""), false, null, "test").entries.single() as Shelf
+        assertEquals("https://example.com/channel.jpg", sub.artwork)
         val upload = api.load(sub, false, null, "test")
         assertEquals("next", upload.next)
         assertEquals("Song", (upload.entries.single() as LibraryTrack).station.Name)
         val playlist = api.load(Shelf("playlists", ""), true, null, "test").entries.single() as Shelf
+        assertEquals("https://example.com/playlist.jpg", playlist.artwork)
         val song = api.load(playlist, true, "next", "test").entries.single() as LibraryTrack
         assertTrue(song.station.StreamUrl.startsWith("https://music.youtube.com/"))
         assertEquals(1, api.load(Shelf("likes", ""), true, null, "test").entries.size)
