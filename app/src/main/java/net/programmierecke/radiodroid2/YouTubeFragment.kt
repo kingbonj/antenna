@@ -331,9 +331,13 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
                 holder.artwork.isVisible = true
                 val picasso = com.squareup.picasso.Picasso.get()
                 picasso.cancelRequest(holder.artwork)
-                val fallback = if (entry.kind == "likes") R.drawable.ic_view_icons_24dp else R.drawable.ic_view_list_24dp
+                val fallback = when (entry.kind) {
+                    "likes" -> R.drawable.cover_liked_music
+                    "playlist", "playlists" -> R.drawable.cover_my_playlists
+                    else -> R.drawable.ic_youtube_24dp
+                }
                 holder.artwork.setImageResource(fallback)
-                entry.artwork?.let { picasso.load(it).fit().centerInside().placeholder(fallback).into(holder.artwork) }
+                entry.artwork?.let { picasso.load(it).fit().centerInside().placeholder(fallback).error(fallback).into(holder.artwork) }
                 holder.itemView.setOnClickListener { open(entry) }
                 return
             }
