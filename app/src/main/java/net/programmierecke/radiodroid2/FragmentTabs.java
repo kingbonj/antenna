@@ -149,7 +149,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, Tool
         requireActivity().invalidateOptionsMenu();
     }
 
-    boolean usesFilterMenu() {
+    private boolean landscape() {
         return getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
     }
 
@@ -169,8 +169,8 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, Tool
 
     private void applyShelfLayout() {
         if (shelfSections == null) return;
-        filterStrip.setVisibility(usesFilterMenu() ? View.GONE : View.VISIBLE);
-        boolean pair = usesFilterMenu() && getResources().getConfiguration().screenWidthDp >= 600;
+        filterStrip.setVisibility(View.GONE);
+        boolean pair = landscape() && getResources().getConfiguration().screenWidthDp >= 600;
         if (pairedRows == pair) return;
 
         ArrayList<View> containers = new ArrayList<>();

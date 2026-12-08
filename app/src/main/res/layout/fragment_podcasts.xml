@@ -5,11 +5,6 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/podcastTabs"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:tabMode="fixed" />
 
     <LinearLayout
         android:id="@+id/podcastFeedHeader"
@@ -59,14 +54,6 @@
         </LinearLayout>
     </LinearLayout>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/podcastAddFeed"
-        style="@style/AntennaTextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end"
-        android:layout_marginHorizontal="12dp"
-        android:text="@string/podcast_add_feed" />
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/podcastLoading"

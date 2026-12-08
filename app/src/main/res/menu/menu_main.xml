@@ -15,6 +15,20 @@
         android:icon="@drawable/ic_station_filter_24dp"
         app:showAsAction="always" />
 
+    <item android:id="@+id/media_navigation" android:title="@string/media_navigation"
+        android:icon="@drawable/ic_youtube_24dp" app:showAsAction="always">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/page_video" android:title="@string/nav_item_youtube" android:icon="@drawable/ic_youtube_24dp" />
+                <item android:id="@+id/page_music" android:title="@string/youtube_music" android:icon="@drawable/ic_music_mode" />
+                <item android:id="@+id/page_subscriptions" android:title="@string/podcast_subscriptions" android:icon="@drawable/ic_podcast_24dp" />
+                <item android:id="@+id/page_downloads" android:title="@string/podcast_downloads" android:icon="@drawable/ic_download_mode" />
+            </group>
+            <item android:id="@+id/offlineTracks" android:title="@string/offline_audio_title" android:icon="@drawable/ic_download_mode" />
+            <item android:id="@+id/podcastAddFeed" android:title="@string/podcast_add_feed" />
+        </menu>
+    </item>
+
     <item
         android:id="@+id/action_icons_view"
         android:title="@string/action_toggle_view"

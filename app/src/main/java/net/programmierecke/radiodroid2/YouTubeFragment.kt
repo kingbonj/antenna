@@ -82,26 +82,12 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         heading = view.findViewById(R.id.youtubeShelfTitle)
         action = view.findViewById(R.id.youtubeShelfAction)
         access = YouTubeLibraryAccess(this)
-        view.findViewById<View>(R.id.offlineTracks).setOnClickListener { showOffline() }
         adapter = AudioResults(::playResult, ::download) { shelf ->
             path.add(shelf)
             refreshSearch()
         }
         applyView(coversEnabled())
         list.adapter = adapter
-        val modes = view.findViewById<TabLayout>(R.id.youtubeModes)
-        modes.addTab(modes.newTab().setText(R.string.nav_item_youtube))
-        modes.addTab(modes.newTab().setText(R.string.youtube_music))
-        modes.selectTab(modes.getTabAt(if (music) 1 else 0))
-        modes.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                path.clear()
-                music = tab.position == 1
-                refreshSearch()
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) = Unit
-            override fun onTabReselected(tab: TabLayout.Tab) = Unit
-        })
 
         refreshSearch()
         access.observe(this) { linked ->
@@ -279,7 +265,17 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         }
     }
 
-    private fun showOffline() {
+    fun isMusicMode() = music
+
+    fun selectMusicMode(selected: Boolean) {
+        if (music == selected) return
+        music = selected
+        path.clear()
+        refreshSearch()
+        requireActivity().invalidateOptionsMenu()
+    }
+
+    fun showOffline() {
         val store = OfflineYouTube(requireContext())
         val entries = store.entries()
         val dialog = androidx.appcompat.app.AlertDialog.Builder(requireContext()).setTitle("Offline audio")

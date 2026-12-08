@@ -5,12 +5,6 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/youtubeModes"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:tabMode="fixed" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end"><Button android:id="@+id/offlineTracks" android:text="Offline audio" android:layout_width="wrap_content" android:layout_height="wrap_content" /></LinearLayout>
 
     <TextView
         android:id="@+id/youtubeShelfTitle"

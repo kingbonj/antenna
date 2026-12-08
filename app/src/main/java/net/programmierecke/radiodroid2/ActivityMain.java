@@ -732,7 +732,24 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             menuItemListView.setVisible(media.coversEnabled());
         }
         menuItemAddAlarm.setVisible(false);
-        menu.findItem(R.id.action_station_filters).setVisible(stations && ((FragmentTabs) current).usesFilterMenu());
+        boolean video = current instanceof YouTubeFragment;
+        boolean podcasts = current instanceof PodcastFragment podcast && podcast.isSearchAvailable();
+        MenuItem sections = menu.findItem(R.id.media_navigation);
+        sections.setVisible(video || podcasts);
+        menu.findItem(R.id.page_video).setVisible(video);
+        menu.findItem(R.id.page_music).setVisible(video);
+        menu.findItem(R.id.offlineTracks).setVisible(video);
+        menu.findItem(R.id.page_subscriptions).setVisible(podcasts);
+        menu.findItem(R.id.page_downloads).setVisible(podcasts);
+        menu.findItem(R.id.podcastAddFeed).setVisible(podcasts);
+        if (current instanceof YouTubeFragment yt) {
+            sections.setIcon(yt.isMusicMode() ? R.drawable.ic_music_mode : R.drawable.ic_youtube_24dp);
+            menu.findItem(yt.isMusicMode() ? R.id.page_music : R.id.page_video).setChecked(true);
+        } else if (current instanceof PodcastFragment podcast) {
+            sections.setIcon(podcast.downloadsSelected() ? R.drawable.ic_download_mode : R.drawable.ic_podcast_24dp);
+            menu.findItem(podcast.downloadsSelected() ? R.id.page_downloads : R.id.page_subscriptions).setChecked(true);
+        }
+        menu.findItem(R.id.action_station_filters).setVisible(stations);
         menu.findItem(R.id.nav_item_history).setVisible(searchingFavorites || stations);
         menu.findItem(R.id.action_add_station).setVisible(searchingFavorites || stations);
         menu.findItem(R.id.action_browser_prototype).setVisible(BuildConfig.WEB_PLAYER_PROTOTYPE);
@@ -743,7 +760,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             menuItemSleepTimer.setVisible(true);
             myToolbar.setTitle(R.string.podcasts);
         } else if (current instanceof YouTubeFragment) {
-            myToolbar.setTitle(R.string.nav_item_youtube);
+            myToolbar.setTitle(((YouTubeFragment) current).isMusicMode() ? R.string.youtube_music : R.string.nav_item_youtube);
         } else if (stations) {
             menuItemSleepTimer.setVisible(true);
             myToolbar.setTitle(R.string.nav_item_stations);
@@ -785,6 +802,19 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     public boolean onOptionsItemSelected(MenuItem menuItem) {
         int itemId = menuItem.getItemId();
         Fragment current = mFragmentManager.findFragmentById(R.id.containerView);
+        if (current instanceof YouTubeFragment yt) {
+            if (itemId == R.id.offlineTracks) { yt.showOffline(); return true; }
+            if (itemId == R.id.page_video || itemId == R.id.page_music) {
+                yt.selectMusicMode(itemId == R.id.page_music);
+                return true;
+            }
+        } else if (current instanceof PodcastFragment podcast) {
+            if (itemId == R.id.podcastAddFeed) { podcast.addFeed(); return true; }
+            if (itemId == R.id.page_subscriptions || itemId == R.id.page_downloads) {
+                podcast.selectDownloads(itemId == R.id.page_downloads);
+                return true;
+            }
+        }
         if (itemId == android.R.id.home) {
             if (hasSecondaryPage()) navigateBack();
             else mDrawerLayout.openDrawer(GravityCompat.START);

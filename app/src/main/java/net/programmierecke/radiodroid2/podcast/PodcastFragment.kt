@@ -44,8 +44,6 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
     private lateinit var list: RecyclerView
     private lateinit var status: TextView
     private lateinit var loading: View
-    private lateinit var tabs: TabLayout
-    private lateinit var addFeedButton: View
     private lateinit var attribution: View
     private lateinit var subscribe: TextView
     private lateinit var feedHeader: View
@@ -108,26 +106,10 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         applyView(coversEnabled())
         list.addItemDecoration(DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL))
 
-        tabs = view.findViewById(R.id.podcastTabs)
-        addFeedButton = view.findViewById(R.id.podcastAddFeed)
         val show = requestedShow
         if (show == null) {
-            tabs.addTab(tabs.newTab().setText(R.string.podcast_subscriptions))
-            tabs.addTab(tabs.newTab().setText(R.string.podcast_downloads))
-            tabs.selectTab(tabs.getTabAt(pane.ordinal))
-            tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-                override fun onTabSelected(tab: TabLayout.Tab) {
-                    pane = Pane.entries[tab.position]
-                    render()
-                }
-                override fun onTabUnselected(tab: TabLayout.Tab) = Unit
-                override fun onTabReselected(tab: TabLayout.Tab) = render()
-            })
-            addFeedButton.setOnClickListener { addFeed() }
             if (query.isNotBlank() && results.isEmpty() && !searchError) searchFor(query.trim())
         } else {
-            tabs.isVisible = false
-            addFeedButton.isVisible = false
             feedHeader.isVisible = true
             subscribe.setOnClickListener { toggleSubscription() }
             view.findViewById<View>(R.id.podcastFeedRefresh).setOnClickListener { readFeed(show) }
@@ -168,8 +150,6 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
     private fun render() {
         val show = requestedShow
         val searching = show == null && query.isNotBlank()
-        tabs.isVisible = show == null && !searching
-        addFeedButton.isVisible = show == null && (!searching || searchError)
         attribution.isVisible = searching && results.isNotEmpty()
         val busy = networkJob?.isActive == true
         loading.isVisible = busy && show != null
@@ -356,7 +336,16 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         })
     }
 
-    private fun addFeed() {
+    fun downloadsSelected() = pane == Pane.DOWNLOADS
+
+    fun selectDownloads(selected: Boolean) {
+        pane = if (selected) Pane.DOWNLOADS else Pane.SUBSCRIPTIONS
+        if (query.isNotEmpty()) onSearchChanged("")
+        render()
+        requireActivity().invalidateOptionsMenu()
+    }
+
+    fun addFeed() {
         val entry = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_podcast_feed, null)
         val input = entry.findViewById<EditText>(R.id.podcastFeedUrl)
         val dialog = MaterialAlertDialogBuilder(requireContext())
