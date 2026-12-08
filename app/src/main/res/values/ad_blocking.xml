@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad_blocking_title">Ad blocking</string>
+    <string name="ad_blocking_summary">Filter lists and ad settings for YouTube audio</string>
+    <string name="ad_blocking_enabled">Block ad requests</string>
+    <string name="ad_blocking_enabled_summary">Filter separate ad requests during native YouTube and YouTube Music playback</string>
+    <string name="ad_blocking_automatic">Automatic filter updates</string>
+    <string name="ad_blocking_automatic_summary">Check enabled lists daily</string>
+    <string name="ad_blocking_update">Update filter lists now</string>
+    <string name="ad_blocking_updating">Downloading filter lists…</string>
+    <string name="ad_blocking_update_failed">Some lists couldn’t update. Your saved rules are still active.</string>
+    <string name="ad_blocking_blocked">Requests blocked this session</string>
+    <string name="ad_blocking_filter_lists">Filter lists</string>
+    <string name="ad_blocking_easylist">EasyList</string>
+    <string name="ad_blocking_easyprivacy">EasyPrivacy</string>
+    <string name="ad_blocking_acceptable">Allow Acceptable Ads</string>
+    <string name="ad_blocking_acceptable_summary">Apply the official Acceptable Ads exceptions · %1$s</string>
+    <string name="ad_blocking_not_downloaded">Waiting for first download</string>
+    <string name="ad_blocking_list_failed">Update failed · %1$s</string>
+    <string name="ad_blocking_list_off">Off</string>
+    <string name="ad_blocking_custom_lists">Custom filter lists</string>
+    <string name="ad_blocking_add_list">Add a filter list</string>
+    <string name="ad_blocking_list_url">HTTPS filter list URL</string>
+    <string name="ad_blocking_enable_list">Enable list</string>
+    <string name="ad_blocking_disable_list">Disable list</string>
+    <string name="ad_blocking_remove_list">Remove list</string>
+    <string name="ad_blocking_add">Add</string>
+    <string name="ad_blocking_invalid_list">Enter a new HTTPS list URL. You can add up to 12 custom lists.</string>
+</resources>

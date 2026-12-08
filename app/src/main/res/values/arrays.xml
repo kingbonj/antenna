@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="timeout_minutes" translatable="false" >
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+    </string-array>
+    <string-array name="timeout_minutes_values" translatable="false" >
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+    </string-array>
+
+    <string-array name="startup_action_entries">
+        <item>@string/startup_show_history</item>
+        <item>@string/startup_show_favorites</item>
+        <item>@string/startup_show_all_stations</item>
+        <item>@string/startup_show_last_view</item>
+    </string-array>
+    <string-array name="startup_action_entryvalues">
+        <item>@string/startup_show_history</item>
+        <item>@string/startup_show_favorites</item>
+        <item>@string/startup_show_all_stations</item>
+        <item>@string/startup_show_last_view</item>
+    </string-array>
+
+    <string-array name="theme_entries">
+        <item>@string/theme_gruvbox_light</item>
+        <item>@string/theme_gruvbox_light_soft</item>
+        <item>@string/theme_gruvbox_light_hard</item>
+        <item>@string/theme_gruvbox_dark</item>
+        <item>@string/theme_gruvbox_dark_soft</item>
+        <item>@string/theme_gruvbox_dark_hard</item>
+    <item>Gruvbox Dark Red</item>
+        <item>Gruvbox Dark Green</item>
+        <item>Gruvbox Dark Yellow</item>
+        <item>Gruvbox Dark Blue</item>
+        <item>Gruvbox Dark Purple</item>
+        <item>Gruvbox Dark Aqua</item>
+        <item>Gruvbox Dark Gray</item>
+        <item>Gruvbox Dark Cream</item>
+        <item>Gruvbox Light Red</item>
+        <item>Gruvbox Light Green</item>
+        <item>Gruvbox Light Yellow</item>
+        <item>Gruvbox Light Blue</item>
+        <item>Gruvbox Light Purple</item>
+        <item>Gruvbox Light Aqua</item>
+        <item>Gruvbox Light Gray</item>
+        <item>Gruvbox Light Cream</item>
+        <item>Gruvbox Light Orange</item>
+        <item>Gruvbox Dark Orange</item>
+        </string-array>
+    <string-array name="theme_values" translatable="false">
+        <item>light</item>
+        <item>light_soft</item>
+        <item>light_hard</item>
+        <item>dark</item>
+        <item>dark_soft</item>
+        <item>dark_hard</item>
+    <item>dark_red</item>
+        <item>dark_green</item>
+        <item>dark_yellow</item>
+        <item>dark_blue</item>
+        <item>dark_purple</item>
+        <item>dark_aqua</item>
+        <item>dark_gray</item>
+        <item>dark_cream</item>
+        <item>light_red</item>
+        <item>light_green</item>
+        <item>light_yellow</item>
+        <item>light_blue</item>
+        <item>light_purple</item>
+        <item>light_aqua</item>
+        <item>light_gray</item>
+        <item>light_cream</item>
+        <item>light_orange</item>
+        <item>dark_orange</item>
+        </string-array>
+
+</resources>

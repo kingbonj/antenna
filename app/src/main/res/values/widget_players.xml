@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_compact">Antenna · Minibar</string>
+    <string name="widget_medium">Antenna · Medium player</string>
+    <string name="widget_large">Antenna · Large player</string>
+    <string name="widget_description">Play a station, YouTube item, podcast, or your Favorites.</string>
+    <string name="widget_configure">Choose what to play</string>
+    <string name="widget_choose_source">Choose source</string>
+    <string name="widget_station">Radio station</string>
+    <string name="widget_youtube">YouTube video or song</string>
+    <string name="widget_episode">Podcast episode</string>
+    <string name="widget_series">Podcast series</string>
+    <string name="widget_search_station">Search stations</string>
+    <string name="widget_search_podcasts">Search podcasts or paste an RSS link</string>
+    <string name="widget_choose_episode">Choose an episode</string>
+    <string name="widget_use_series">Use this series</string>
+    <string name="widget_latest_episode">Starts with the latest episode in the feed</string>
+    <string name="widget_source_error">Couldn’t load this source. Try again.</string>
+    <string name="widget_source_empty">No results found.</string>
+    <string name="widget_empty_favorites">Add stations to Favorites in Antenna.</string>
+    <string name="widget_open_app">Open Antenna</string>
+    <string name="widget_previous">Previous item</string>
+    <string name="widget_next">Next item</string>
+    <string name="widget_rewind">Back 15 seconds</string>
+    <string name="widget_forward">Forward 30 seconds</string>
+    <string name="widget_loading">Connecting…</string>
+    <color name="widget_surface">@color/gruvboxSurfaceLight</color>
+    <color name="widget_ink">@color/textColorPrimary</color>
+    <color name="widget_secondary">@color/textColorSecondary</color>
+    <color name="widget_accent">@color/colorAccent</color>
+</resources>

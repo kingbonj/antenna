@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="station_shelf_recent">Recently played</string>
+    <string name="station_shelf_listeners">Recently tuned in</string>
+    <string name="station_shelf_see_all">See all</string>
+    <string name="station_shelf_see_all_named">See all %1$s</string>
+    <string name="station_shelf_retry">Retry</string>
+    <string name="station_shelf_empty">No stations to show.</string>
+    <string name="station_shelf_play">Play %1$s</string>
+    <string name="station_shelf_back">Back to stations</string>
+    <string name="station_search_results">Search results</string>
+    <string name="station_discovery_filters">Station filters</string>
+    <string name="settings_manage_alarms">Alarms</string>
+    <string name="settings_manage_alarms_summary">Add or edit radio alarms</string>
+    <string name="nav_item_youtube">YouTube</string>
+</resources>

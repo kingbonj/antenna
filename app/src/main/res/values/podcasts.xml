@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="podcast_searching">Searching podcasts…</string>
+    <string name="podcasts">Podcasts</string>
+    <string name="podcast_search_hint">Search for podcasts</string>
+    <string name="podcast_subscriptions">Subscriptions</string>
+    <string name="podcast_downloads">Downloads</string>
+    <string name="podcast_subscribe">Subscribe</string>
+    <string name="podcast_unsubscribe">Unsubscribe</string>
+    <string name="podcast_refresh">Refresh</string>
+    <string name="podcast_add_feed">Add by RSS URL</string>
+    <string name="podcast_add">Add</string>
+    <string name="podcast_feed_url">Podcast feed URL</string>
+    <string name="podcast_invalid_url">Enter an HTTP or HTTPS feed URL.</string>
+    <string name="podcast_search_credit">Podcast search provided by Apple Podcasts</string>
+    <string name="podcast_no_results">No podcasts found for this search.</string>
+    <string name="podcast_search_error">Podcast search is unavailable. Try again or add a podcast by RSS URL.</string>
+    <string name="podcast_feed_error">Couldn’t load the podcast feed. Check the URL and connection, then tap Refresh.</string>
+    <string name="podcast_no_episodes">This feed has no audio episodes.</string>
+    <string name="podcast_no_subscriptions">No subscriptions yet. Search for a podcast or add its RSS URL.</string>
+    <string name="podcast_no_downloads">Downloaded episodes will appear here for offline playback.</string>
+    <string name="podcast_download">Download episode</string>
+    <string name="podcast_download_retry">Retry download</string>
+    <string name="podcast_remove_download">Remove download</string>
+    <string name="podcast_cancel_download">Cancel download</string>
+    <string name="podcast_download_queued">Queued</string>
+    <string name="podcast_downloading">Downloading</string>
+    <string name="podcast_downloaded">Downloaded</string>
+    <string name="podcast_download_failed">Download failed</string>
+    <string name="podcast_download_error">Couldn’t update the download.</string>
+    <string name="podcast_share_feed">Share feed</string>
+    <string name="podcast_row_actions">Options for %1$s</string>
+    <string name="podcast_timeline">Episode position</string>
+    <string name="podcast_elapsed">%1$s / %2$s</string>
+    <string name="playback_copy_link">Copy link</string>
+    <string name="playback_share">Share</string>
+    <string name="playback_link_copied">Link copied</string>
+    <string name="playback_share_to_app">Share to an app</string>
+    <string name="playback_share_unavailable">This item has no shareable link.</string>
+    <string name="playback_share_track">Share track</string>
+</resources>

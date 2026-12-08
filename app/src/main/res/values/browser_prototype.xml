@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_prototype">Web player prototype</string>
+    <string name="browser_close">Close web player</string>
+    <string name="browser_youtube">YouTube</string>
+    <string name="browser_music">YouTube Music</string>
+    <string name="browser_address">Search this service or enter a link</string>
+    <string name="browser_go">Go</string>
+    <string name="browser_reload">Reload</string>
+    <string name="browser_filter">Adblock Plus</string>
+    <string name="browser_installing">Installing Adblock Plus…</string>
+    <string name="browser_install_prompt">Allow the Mozilla-signed Adblock Plus extension to read and filter pages inside this web player?</string>
+    <string name="browser_filter_ready">Adblock Plus %1$s active</string>
+    <string name="browser_filter_count">Adblock Plus · %1$s blocked</string>
+    <string name="browser_filter_disabled">Adblock Plus paused</string>
+    <string name="browser_filter_missing">Adblock Plus available to install</string>
+    <string name="browser_filter_error">Adblock Plus could not be loaded. Tap Adblock Plus to retry.</string>
+    <string name="browser_filter_settings">Ad settings</string>
+    <string name="browser_filter_pause">Pause filtering</string>
+    <string name="browser_filter_resume">Resume filtering</string>
+    <string name="browser_filter_refresh">Update filter lists</string>
+    <string name="browser_unavailable_link">This link requires another app.</string>
+</resources>

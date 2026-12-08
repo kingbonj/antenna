@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_surface">@color/gruvboxSurfaceDark</color>
+    <color name="widget_ink">@color/textColorPrimaryDark</color>
+    <color name="widget_secondary">@color/textColorSecondaryDark</color>
+    <color name="widget_accent">@color/colorAccentDark</color>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="youtube_music">YouTube Music</string>
+    <string name="youtube_search_hint">Search or paste a YouTube link</string>
+    <string name="youtube_search_prompt">Search for public videos or songs to play their audio.</string>
+    <string name="youtube_submit_link">Press Search on the keyboard to play this link.</string>
+    <string name="youtube_no_results">No results found.</string>
+    <string name="youtube_search_failed">Couldn’t search YouTube. Try again.</string>
+    <string name="youtube_audio_unavailable">YouTube audio is unavailable for this item.</string>
+    <string name="youtube_share_item">Share %1$s</string>
+</resources>

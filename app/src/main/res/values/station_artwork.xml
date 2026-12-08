@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="station_artwork_edit">Edit station artwork</string>
+    <string name="station_artwork_preview">Artwork preview</string>
+    <string name="station_artwork_import">Choose image from device</string>
+    <string name="station_artwork_automatic">Use automatic artwork</string>
+    <string name="station_artwork_color">Background colour</string>
+    <string name="station_artwork_color_help">Enter a six-digit hex colour, such as #3C3836.</string>
+    <string name="station_artwork_save_symbol">Save symbol</string>
+    <string name="station_artwork_symbols">Symbols</string>
+    <string name="station_artwork_selected">%1$s selected</string>
+    <string name="station_artwork_saving">Saving artwork…</string>
+    <string name="station_artwork_import_error">Could not import this image. Choose another image file.</string>
+    <string name="station_artwork_save_error">Could not save station artwork. Try again.</string>
+    <string name="artwork_symbol_radio">Radio</string>
+    <string name="artwork_symbol_antenna">Radio tower</string>
+    <string name="artwork_symbol_headphones">Headphones</string>
+    <string name="artwork_symbol_vinyl">Record player</string>
+    <string name="artwork_symbol_signal">Signal</string>
+    <string name="artwork_symbol_note">Music note</string>
+    <string name="artwork_symbol_electric_guitar">Electric guitar</string>
+    <string name="artwork_symbol_saxophone">Saxophone</string>
+    <string name="artwork_symbol_violin">Violin</string>
+    <string name="artwork_symbol_piano">Piano</string>
+    <string name="artwork_symbol_mixer">Mixer</string>
+    <string name="artwork_symbol_microphone">Microphone</string>
+    <string name="artwork_symbol_acoustic_guitar">Acoustic guitar</string>
+    <string name="artwork_symbol_leaf">Leaf</string>
+    <string name="artwork_symbol_speaker">Speaker</string>
+    <string name="artwork_symbol_trumpet">Trumpet</string>
+    <string name="artwork_symbol_globe">Globe</string>
+    <string name="artwork_symbol_moon">Moon</string>
+    <string name="artwork_symbol_news">Newspaper</string>
+    <string name="artwork_symbol_heart">Heart</string>
+    <string name="artwork_symbol_megaphone">Megaphone</string>
+    <string name="artwork_symbol_cassette">Cassette</string>
+    <string name="artwork_symbol_trophy">Trophy</string>
+    <string name="artwork_symbol_stars">Stars</string>
+</resources>

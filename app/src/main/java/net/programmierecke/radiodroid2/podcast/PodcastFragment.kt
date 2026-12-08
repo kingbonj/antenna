@@ -1,0 +1,432 @@
+package net.programmierecke.radiodroid2.podcast
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.ImageButton
+import android.widget.PopupMenu
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.tabs.TabLayout
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import net.programmierecke.radiodroid2.ActivityMain
+import net.programmierecke.radiodroid2.R
+import net.programmierecke.radiodroid2.RadioDroidApp
+import net.programmierecke.radiodroid2.ToolbarSearch
+import net.programmierecke.radiodroid2.Utils
+import net.programmierecke.radiodroid2.players.selector.AudioOutputs
+import net.programmierecke.radiodroid2.sharing.PlaybackShare
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import java.util.concurrent.TimeUnit
+
+class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch {
+    private enum class Pane { SUBSCRIPTIONS, DOWNLOADS }
+
+    private lateinit var library: PodcastLibrary
+    private lateinit var catalog: PodcastCatalog
+    private lateinit var list: RecyclerView
+    private lateinit var status: TextView
+    private lateinit var loading: View
+    private lateinit var tabs: TabLayout
+    private lateinit var addFeedButton: View
+    private lateinit var attribution: View
+    private lateinit var subscribe: TextView
+    private lateinit var feedHeader: View
+    private lateinit var rows: RowAdapter
+    private var pane = Pane.SUBSCRIPTIONS
+    private var results = emptyList<PodcastShow>()
+    private var query = ""
+    private var searchError = false
+    private var feedError = false
+    private var feed: PodcastFeed? = null
+    private var networkJob: Job? = null
+    private var downloadStates = emptyMap<String, PodcastLibrary.DownloadState>()
+
+    private val requestedShow: PodcastShow?
+        get() = arguments?.getString(FEED_URL)?.let {
+            PodcastShow(requireArguments().getString(FEED_TITLE, ""), it,
+                requireArguments().getString(FEED_PUBLISHER, ""))
+        }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        library = PodcastLibrary(requireContext())
+        val app = requireActivity().application as RadioDroidApp
+        catalog = PodcastCatalog(app.newHttpClient().callTimeout(20, TimeUnit.SECONDS).build())
+        if (savedInstanceState != null) {
+            pane = if (savedInstanceState.getBoolean("downloads", savedInstanceState.getInt("pane") == 2))
+                Pane.DOWNLOADS else Pane.SUBSCRIPTIONS
+            query = savedInstanceState.getString("query", "")
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        list = view.findViewById(R.id.podcastList)
+        status = view.findViewById(R.id.podcastStatus)
+        loading = view.findViewById(R.id.podcastLoading)
+        attribution = view.findViewById(R.id.podcastSearchCredit)
+        subscribe = view.findViewById(R.id.podcastSubscribe)
+        feedHeader = view.findViewById(R.id.podcastFeedHeader)
+        rows = RowAdapter()
+        list.adapter = rows
+        val preferences = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext())
+        val toggle = view.findViewById<android.widget.Button>(R.id.mediaViewToggle)
+        fun applyView() {
+            val cover = preferences.getBoolean("podcast_cover", true)
+            list.layoutManager = if (cover) androidx.recyclerview.widget.GridLayoutManager(requireContext(),
+                (resources.configuration.screenWidthDp / 156).coerceAtLeast(2)) else LinearLayoutManager(requireContext())
+            val currentAdapter = list.adapter
+            list.adapter = null
+            list.recycledViewPool.clear()
+            list.adapter = currentAdapter
+            list.adapter?.notifyDataSetChanged()
+            toggle.text = if (cover) "Details view" else "Cover view"
+        }
+        toggle.setOnClickListener {
+            preferences.edit().putBoolean("podcast_cover", !preferences.getBoolean("podcast_cover", true)).apply()
+            applyView()
+        }
+        applyView()
+        list.addItemDecoration(DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL))
+
+        tabs = view.findViewById(R.id.podcastTabs)
+        addFeedButton = view.findViewById(R.id.podcastAddFeed)
+        val show = requestedShow
+        if (show == null) {
+            tabs.addTab(tabs.newTab().setText(R.string.podcast_subscriptions))
+            tabs.addTab(tabs.newTab().setText(R.string.podcast_downloads))
+            tabs.selectTab(tabs.getTabAt(pane.ordinal))
+            tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+                override fun onTabSelected(tab: TabLayout.Tab) {
+                    pane = Pane.entries[tab.position]
+                    render()
+                }
+                override fun onTabUnselected(tab: TabLayout.Tab) = Unit
+                override fun onTabReselected(tab: TabLayout.Tab) = render()
+            })
+            addFeedButton.setOnClickListener { addFeed() }
+            if (query.isNotBlank() && results.isEmpty() && !searchError) searchFor(query.trim())
+        } else {
+            tabs.isVisible = false
+            addFeedButton.isVisible = false
+            feedHeader.isVisible = true
+            subscribe.setOnClickListener { toggleSubscription() }
+            view.findViewById<View>(R.id.podcastFeedRefresh).setOnClickListener { readFeed(show) }
+            view.findViewById<View>(R.id.podcastFeedShare).setOnClickListener {
+                PlaybackShare.show(requireContext(), feed?.show?.title ?: show.title, show.feedUrl)
+            }
+            if (feed == null) readFeed(show)
+        }
+        downloadStates = library.states()
+        render()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    delay(1400)
+                    val states = withContext(Dispatchers.IO) { library.states() }
+                    if (states != downloadStates) {
+                        downloadStates = states
+                        render()
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        downloadStates = library.states()
+        render()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("downloads", pane == Pane.DOWNLOADS)
+        outState.putString("query", query)
+        super.onSaveInstanceState(outState)
+    }
+
+    private fun render() {
+        val show = requestedShow
+        val searching = show == null && query.isNotBlank()
+        tabs.isVisible = show == null && !searching
+        addFeedButton.isVisible = show == null && (!searching || searchError)
+        attribution.isVisible = searching && results.isNotEmpty()
+        val busy = networkJob?.isActive == true
+        loading.isVisible = busy && show != null
+        val downloads = if (show != null || (!searching && pane == Pane.DOWNLOADS)) {
+            library.downloads().associateBy { it.episode.id }
+        } else emptyMap()
+        val items: List<Row>
+        val empty: Int
+        if (show != null) {
+            val current = feed?.show ?: show
+            requireView().findViewById<TextView>(R.id.podcastFeedTitle).text = current.title.ifBlank { current.feedUrl }
+            val subscribed = library.isSubscribed(current)
+            subscribe.isEnabled = feed != null || subscribed
+            subscribe.setText(if (subscribed) R.string.podcast_unsubscribe else R.string.podcast_subscribe)
+            if (feedError && feed == null) {
+                // Downloaded episodes of this show remain accessible when its feed is offline.
+                items = downloads.values.filter { it.episode.show.feedUrl == show.feedUrl }
+                    .map { episodeRow(it.episode, it) }
+                empty = R.string.podcast_feed_error
+            } else {
+                items = feed?.episodes.orEmpty().map { episodeRow(it, downloads[it.id]) }
+                empty = R.string.podcast_no_episodes
+            }
+        } else if (searching) {
+            items = results.map { showRow(it) }
+            empty = when {
+                busy -> R.string.podcast_searching
+                searchError -> R.string.podcast_search_error
+                else -> R.string.podcast_no_results
+            }
+        } else when (pane) {
+            Pane.SUBSCRIPTIONS -> {
+                items = library.subscriptions().map { showRow(it) }
+                empty = R.string.podcast_no_subscriptions
+            }
+            Pane.DOWNLOADS -> {
+                items = downloads.values.map { episodeRow(it.episode, it, showTitle = true) }
+                empty = R.string.podcast_no_downloads
+            }
+        }
+        rows.replace(items)
+        status.setText(empty)
+        status.isVisible = items.isEmpty() && !loading.isVisible
+    }
+
+    override fun isSearchAvailable() = arguments?.containsKey(FEED_URL) != true
+    override fun getSearchHint() = R.string.podcast_search_hint
+    override fun getSearchQuery() = query
+
+    override fun onSearchChanged(text: String) {
+        if (text == query) return
+        query = text
+        if (text.isBlank()) {
+            networkJob?.cancel()
+            networkJob = null
+            results = emptyList()
+            searchError = false
+            render()
+        } else searchFor(text.trim(), debounce = true)
+    }
+
+    override fun onSearchSubmitted(text: String) {
+        if (searchError && text.isNotBlank()) searchFor(text.trim())
+    }
+
+    private fun searchFor(text: String, debounce: Boolean = false) {
+        results = emptyList()
+        searchError = false
+        val locale = resources.configuration.locales[0]
+        request(
+            debounce = debounce,
+            load = { catalog.search(text, locale) },
+            success = { results = it },
+            failure = { searchError = true }
+        )
+    }
+
+    private fun readFeed(show: PodcastShow) {
+        request(
+            load = { catalog.load(show) },
+            success = { value ->
+                feed = value
+                feedError = false
+                if (requireArguments().getBoolean(ADD_FEED)) {
+                    library.subscribe(value.show)
+                    requireArguments().putBoolean(ADD_FEED, false)
+                } else if (library.isSubscribed(show)) library.subscribe(value.show)
+            },
+            failure = {
+                feedError = true
+                if (feed != null) toast(R.string.podcast_feed_error)
+            }
+        )
+    }
+
+    private fun <T> request(debounce: Boolean = false, load: () -> T, success: (T) -> Unit, failure: () -> Unit) {
+        networkJob?.cancel()
+        networkJob = viewLifecycleOwner.lifecycleScope.launch {
+            if (debounce) delay(350)
+            val result = try {
+                withContext(Dispatchers.IO) { load() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                ensureActive()
+                networkJob = null
+                failure()
+                render()
+                return@launch
+            }
+            networkJob = null
+            success(result)
+            render()
+        }
+        render()
+    }
+
+    private fun showRow(show: PodcastShow) = Row(show.title, show.publisher,
+        open = { openShow(show) }, image = show.imageUrl,
+        actions = listOf(
+            Action(R.string.podcast_share_feed) { PlaybackShare.show(requireContext(), show.title, show.feedUrl) }
+        ))
+
+    private fun episodeRow(episode: PodcastEpisode, download: PodcastLibrary.PodcastDownload?,
+                           showTitle: Boolean = false): Row {
+        val state = downloadStates[episode.id]
+        val stateLabel = when (state) {
+            PodcastLibrary.DownloadState.QUEUED -> R.string.podcast_download_queued
+            PodcastLibrary.DownloadState.DOWNLOADING -> R.string.podcast_downloading
+            PodcastLibrary.DownloadState.COMPLETE -> R.string.podcast_downloaded
+            PodcastLibrary.DownloadState.FAILED -> R.string.podcast_download_failed
+            null -> null
+        }
+        val subtitle = listOfNotNull(episode.show.title.takeIf { showTitle },
+            stateLabel?.let(::getString), episode.date.takeIf { it.isNotBlank() }).joinToString(" · ")
+        val actions = mutableListOf(Action(R.string.playback_share) {
+            PlaybackShare.show(requireContext(), episode.title, episode.pageUrl, episode.audioUrl)
+        })
+        if (!Utils.urlIndicatesHlsStream(episode.audioUrl)
+            && (state == null || state == PodcastLibrary.DownloadState.FAILED)) {
+            actions.add(0, Action(if (state == null) R.string.podcast_download else R.string.podcast_download_retry) {
+                changeDownload { library.download(episode) }
+            })
+        }
+        if (download != null) {
+            actions.add(Action(if (state == PodcastLibrary.DownloadState.DOWNLOADING ||
+                state == PodcastLibrary.DownloadState.QUEUED) R.string.podcast_cancel_download
+                else R.string.podcast_remove_download) {
+                changeDownload { library.removeDownload(download) }
+            })
+        }
+        return Row(episode.title, subtitle, open = {
+            val station = episode.station()
+            if (library.localUri(station) != null) AudioOutputs.selectPhone(requireContext(), station)
+            else Utils.showPlaySelection(requireActivity().application as RadioDroidApp, station, parentFragmentManager)
+        }, actions = actions, image = episode.show.imageUrl)
+    }
+
+    private fun changeDownload(change: () -> Unit) {
+        try {
+            change()
+            downloadStates = library.states()
+            render()
+        } catch (_: RuntimeException) {
+            toast(R.string.podcast_download_error)
+        }
+    }
+
+    private fun toggleSubscription() {
+        val show = feed?.show ?: requestedShow ?: return
+        if (library.isSubscribed(show)) library.unsubscribe(show)
+        else if (feed != null) library.subscribe(show)
+        render()
+    }
+
+    private fun openShow(show: PodcastShow, add: Boolean = false) {
+        (requireActivity() as ActivityMain).openPage(PodcastFragment().apply {
+            arguments = Bundle().apply {
+                putString(FEED_URL, show.feedUrl)
+                putString(FEED_TITLE, show.title)
+                putString(FEED_PUBLISHER, show.publisher)
+                putBoolean(ADD_FEED, add)
+            }
+        })
+    }
+
+    private fun addFeed() {
+        val entry = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_podcast_feed, null)
+        val input = entry.findViewById<EditText>(R.id.podcastFeedUrl)
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.podcast_add_feed)
+            .setView(entry)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.podcast_add, null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val url = input.text.toString().trim().toHttpUrlOrNull()
+                if (url == null) input.error = getString(R.string.podcast_invalid_url)
+                else {
+                    dialog.dismiss()
+                    openShow(PodcastShow("", url.toString()), add = true)
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun toast(message: Int) = Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+
+    private data class Action(val title: Int, val run: () -> Unit)
+    private data class Row(val title: String, val subtitle: String, val open: () -> Unit,
+                           val actions: List<Action>, val image: String)
+
+    private class RowAdapter : RecyclerView.Adapter<RowHolder>() {
+        private var rows = emptyList<Row>()
+        override fun getItemCount() = rows.size
+        override fun onCreateViewHolder(parent: ViewGroup, type: Int) = RowHolder(
+            LayoutInflater.from(parent.context).inflate(if ((parent as RecyclerView).layoutManager is androidx.recyclerview.widget.GridLayoutManager) R.layout.cover_podcast else R.layout.list_item_podcast, parent, false))
+        override fun onBindViewHolder(holder: RowHolder, position: Int) = holder.bind(rows[position])
+        fun replace(items: List<Row>) {
+            rows = items
+            notifyDataSetChanged()
+        }
+    }
+
+    private class RowHolder(view: View) : RecyclerView.ViewHolder(view) {
+        private val title = view.findViewById<TextView>(R.id.podcastRowTitle)
+        private val subtitle = view.findViewById<TextView>(R.id.podcastRowSubtitle)
+        private val more = view.findViewById<ImageButton>(R.id.podcastRowActions)
+
+        fun bind(row: Row) {
+            itemView.findViewById<android.widget.ImageView>(R.id.podcastCover)?.let { art ->
+                com.squareup.picasso.Picasso.get().cancelRequest(art)
+                art.setImageResource(R.drawable.ic_podcast_24dp)
+                if (row.image.isNotBlank()) com.squareup.picasso.Picasso.get().load(row.image)
+                    .fit().centerCrop().placeholder(R.drawable.ic_podcast_24dp).into(art)
+            }
+            title.text = row.title
+            subtitle.text = row.subtitle
+            subtitle.isVisible = row.subtitle.isNotEmpty()
+            itemView.setOnClickListener { row.open() }
+            more.contentDescription = more.context.getString(R.string.podcast_row_actions, row.title)
+            more.setOnClickListener {
+                PopupMenu(more.context, more).apply {
+                    row.actions.forEachIndexed { index, action -> menu.add(0, index, index, action.title) }
+                    setOnMenuItemClickListener { item ->
+                        row.actions[item.itemId].run()
+                        true
+                    }
+                }.show()
+            }
+        }
+    }
+
+    companion object {
+        private const val FEED_URL = "feed_url"
+        private const val FEED_TITLE = "feed_title"
+        private const val FEED_PUBLISHER = "feed_publisher"
+        private const val ADD_FEED = "add_feed"
+    }
+}

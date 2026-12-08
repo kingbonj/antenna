@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="antenna_mini_player_height">64dp</dimen>
+    <dimen name="compact_style_icon_height">40dp</dimen>
+    <dimen name="compact_style_icon_width">40dp</dimen>
+    <dimen name="compact_style_icon_container_width">60dp</dimen>
+    <dimen name="compact_style_item_minimum_height">60dp</dimen>
+    <dimen name="regular_style_icon_container_width">90dp</dimen>
+</resources>

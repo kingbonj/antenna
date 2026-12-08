@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/station_icon_foreground"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:descendantFocusability="afterDescendants"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/stationIconFrameLayout"
+        android:layout_width="90dp"
+        android:layout_height="90dp"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/iconImageViewIcon"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_gravity="center"
+            android:layout_margin="20dp" />
+
+        <ImageView
+            android:id="@+id/iconTransparentCircle"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_margin="20dp"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_transparent_circle"
+            app:tint="?android:attr/windowBackground" />
+
+        <ImageButton
+            android:id="@+id/buttonBookmark"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|end"
+            android:background="@drawable/antenna_station_artwork"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/detail_unstar"
+            android:padding="12dp"
+            app:srcCompat="@drawable/ic_star_24dp" />
+    </FrameLayout>
+    <TextView
+        android:id="@+id/gridSearchStationName"
+        android:layout_width="90dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="2"
+        android:paddingHorizontal="4dp"
+        android:textAppearance="?attr/textAppearanceCaption"
+        android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:showAsAction="always">
+    <item
+        android:id="@id/action_share"
+        android:icon="@drawable/ic_share_24dp"
+        android:title="@string/playback_share" />
+    <item
+        android:id="@+id/action_edit_station_artwork"
+        android:icon="@drawable/ic_photo_24dp"
+        android:title="@string/station_artwork_edit" />
+    <item
+        android:id="@+id/action_edit_private_station"
+        android:icon="@drawable/ic_edit_24dp"
+        android:title="@string/edit_private_station" />
+    <item
+        android:id="@+id/action_homepage"
+        android:icon="@drawable/ic_store_black_24dp"
+        android:title="@string/action_homepage" />
+    <item
+        android:id="@+id/action_set_alarm"
+        android:icon="@drawable/ic_query_builder_black_24dp"
+        android:title="@string/action_alarm" />
+    <item
+        android:id="@+id/action_delete_stream_history"
+        android:icon="@drawable/ic_delete_black_24dp"
+        android:title="@string/action_delete_stream_history"/>
+</menu>

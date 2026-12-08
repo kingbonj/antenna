@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_favorites_hint">Search favorites…</string>
+    <string name="favorites_no_search_results">No matching favorites</string>
+    <string name="favorites_search_description">Try another station name, genre, or URL.</string>
+    <string name="clear_station_search">Clear search</string>
+    <string name="clear_discovery_filters">Clear filters</string>
+    <string name="clear_discovery_filter">Clear %1$s</string>
+    <string name="add_station_by_url">Add station by URL</string>
+    <string name="edit_private_station">Edit station details</string>
+    <string name="station_editor_name">Station name</string>
+    <string name="station_editor_url">Stream URL</string>
+    <string name="station_editor_genre">Genre or tags (optional)</string>
+    <string name="station_editor_test">Test stream</string>
+    <string name="station_editor_save">Save station</string>
+    <string name="station_editor_invalid_url">Enter an http:// or https:// stream URL.</string>
+    <string name="station_editor_missing">This station has been removed from Favorites.</string>
+    <string name="station_editor_testing">Checking stream…</string>
+    <string name="station_editor_test_ready">The player found a supported audio stream.</string>
+    <string name="station_editor_test_failed">The player could not open this stream.</string>
+    <string name="station_editor_test_timeout">The stream took too long to respond.</string>
+    <string name="station_editor_private_help">Saved to Favorites on this device.</string>
+</resources>

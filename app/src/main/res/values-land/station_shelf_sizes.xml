@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="station_shelf_card_width">100dp</dimen>
+    <dimen name="station_shelf_artwork_height">64dp</dimen>
+    <dimen name="station_shelf_padding_top">2dp</dimen>
+    <dimen name="station_shelf_padding_bottom">6dp</dimen>
+</resources>

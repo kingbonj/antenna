@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="antenna_ink">#121A26</color>
+    <!-- Gruvbox medium-contrast backgrounds and foregrounds. -->
+    <color name="windowBackground">#FBF1C7</color>
+    <color name="windowBackgroundDark">#282828</color>
+    <color name="gruvboxSurfaceLight">#F9F5D7</color>
+    <color name="gruvboxSurfaceDark">#32302F</color>
+    <color name="colorPrimary">#EBDBB2</color>
+    <color name="colorPrimaryDark">#3C3836</color>
+    <color name="gruvboxRaisedLight">#D5C4A1</color>
+    <color name="gruvboxRaisedDark">#504945</color>
+    <color name="textColorPrimary">#282828</color>
+    <color name="textColorPrimaryDark">#FBF1C7</color>
+    <color name="textColorSecondary">#665C54</color>
+    <color name="textColorSecondaryDark">#BDAE93</color>
+    <color name="colorAccent">#AF3A03</color>
+    <color name="colorAccentDark">#FABD2F</color>
+    <color name="gruvboxGreenLight">#427B58</color>
+    <color name="gruvboxGreenDark">#8EC7A6</color>
+    <color name="gruvboxRedLight">#9D0006</color>
+    <color name="gruvboxRedDark">#FB4934</color>
+    <color name="gruvboxWarningDark">#FE8019</color>
+
+    <color name="colorTabUnderline">@color/colorAccent</color>
+    <color name="colorTabUnderlineDark">@color/colorAccentDark</color>
+    <color name="colorPlayerBackground">@color/gruvboxSurfaceLight</color>
+    <color name="colorPlayerBackgroundDark">@color/gruvboxSurfaceDark</color>
+    <color name="colorPlayerShadow">@color/gruvboxRaisedLight</color>
+    <color name="colorPlayerShadowDark">@color/gruvboxRaisedDark</color>
+    <color name="tagBackgroundColor">@color/colorPrimary</color>
+    <color name="tagBackgroundColorDark">@color/gruvboxRaisedDark</color>
+    <color name="menuTextColorSelected">@color/colorAccent</color>
+    <color name="menuTextColorSelectedDark">@color/colorAccentDark</color>
+    <color name="menuTextColorDefault">@color/textColorPrimary</color>
+    <color name="menuTextColorDefaultDark">@color/textColorPrimaryDark</color>
+    <color name="menuBottomTextColorSelected">@color/textColorPrimary</color>
+    <color name="menuBottomTextColorSelectedDark">@color/textColorPrimaryDark</color>
+    <color name="menuBottomTextColorDefault">@color/textColorSecondary</color>
+    <color name="menuBottomTextColorDefaultDark">@color/textColorSecondaryDark</color>
+    <color name="menuBottomBackgroundColor">@color/colorPrimary</color>
+    <color name="menuBottomBackgroundColorDark">@color/colorPrimaryDark</color>
+    <color name="iconsInItemBackgroundColor">@color/textColorPrimary</color>
+    <color name="iconsInItemBackgroundColorDark">@color/textColorPrimaryDark</color>
+    <color name="swipeDeleteIconColor">@color/textColorPrimaryDark</color>
+    <color name="swipeDeleteIconColorDark">@color/textColorPrimary</color>
+    <color name="swipeDeleteBackgroundColor">@color/gruvboxRedLight</color>
+    <color name="swipeDeleteBackgroundColorDark">@color/gruvboxRedDark</color>
+    <color name="snackBarButtonColor">@color/colorAccentDark</color>
+    <color name="gruvboxLightSoft">#F2E5BC</color>
+    <color name="gruvboxDarkHard">#1D2021</color>
+    <color name="gruvboxFadedPurple">#8F3F71</color>
+    <color name="gruvboxFadedBlue">#076678</color>
+    <color name="gruvboxBrightAqua">#8EC07C</color>
+    <color name="gruvboxBrightOrange">#FE8019</color>
+<color name="terminal_458588">#458588</color>
+<color name="terminal_689d6a">#689d6a</color>
+<color name="terminal_928374">#928374</color>
+<color name="terminal_98971a">#98971a</color>
+<color name="terminal_b16286">#b16286</color>
+<color name="terminal_cc241d">#cc241d</color>
+<color name="terminal_d65d0e">#d65d0e</color>
+<color name="terminal_d79921">#d79921</color>
+<color name="terminal_ebdbb2">#ebdbb2</color>
+</resources>

@@ -1,0 +1,274 @@
+import com.android.build.api.variant.ResValue
+
+plugins {
+    id 'com.android.application'
+}
+
+def webPlayerPrototype = providers.gradleProperty('webPlayerPrototype')
+        .map { it.toBoolean() }.orElse(false).get()
+def antennaFlavor = providers.gradleProperty('antennaFlavor').getOrElse('play')
+if (!(antennaFlavor in ['play', 'free'])) {
+    throw new GradleException("antennaFlavor must be 'play' or 'free'.")
+}
+
+def getAvailableLocales() {
+    def tree = fileTree(dir: 'src/main/res', include: '**/strings.xml')
+    return tree.collect {
+        def lang = it.getParentFile().getName() - "values-" - "values"
+
+        // We want a name which would be understood by Locale::forLanguageTag, so we should do
+        // do a simple conversion for an edge case:
+        //   "pt-rBR" -> "pt-BR"
+        //   "zh-rCN" -> "zh-CN"
+        //   and so on
+        lang = lang.replace("-r", "-")
+
+        if (lang.empty) {
+            lang = "en"
+        }
+
+        lang
+    }
+}
+
+android {
+
+    flavorDimensions "one"
+
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+
+
+    compileOptions {
+        coreLibraryDesugaringEnabled = true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        aidl = true
+        viewBinding = true
+        buildConfig = true
+        resValues = true
+    }
+
+    defaultConfig {
+        applicationId "net.programmierecke.radiodroid2"
+        minSdk = 24
+        targetSdk = 37
+
+        versionCode 105
+        versionName "1.0.8"
+
+        vectorDrawables.useSupportLibrary = true
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+
+        // Define your application name here.
+        // It must neither be present in /res/values/strings.xml
+        // nor in /res/values/string_no_translate.xml
+        resValue 'string', 'app_name_untranslated', 'Antenna'
+
+        // There is no easy way to get available locales during runtime, and especially before
+        // tests setup.
+        def escapedLocales = getAvailableLocales().collect { "\"" + it + "\"" }
+        buildConfigField "String[]", "AVAILABLE_LOCALES", String.format("{ %s }", escapedLocales.join(","))
+
+        testInstrumentationRunner "net.programmierecke.radiodroid2.tests.CustomTestRunner"
+
+        // The following argument makes the Android Test Orchestrator run its
+        // "pm clear" command after each test invocation. This command ensures
+        // that the app's state is completely cleared between tests.
+        testInstrumentationRunnerArguments clearPackageData: 'true'
+
+        buildConfigField "java.util.concurrent.atomic.AtomicBoolean", "IS_TESTING", "new java.util.concurrent.atomic.AtomicBoolean(false)"
+        buildConfigField 'boolean', 'WEB_PLAYER_PROTOTYPE', 'false'
+
+    }
+
+    testOptions {
+        execution 'ANDROIDX_TEST_ORCHESTRATOR'
+    }
+
+    sourceSets {
+        main.res.srcDir 'src/main/res-flags'
+
+        if (webPlayerPrototype) {
+            debug {
+                java.srcDir 'src/webPlayerPrototype/java'
+                res.srcDir 'src/webPlayerPrototype/res'
+                manifest.srcFile 'src/webPlayerPrototype/AndroidManifest.xml'
+            }
+        }
+
+        androidTest {
+            resources.srcDirs += ['src/androidTest/resources']
+        }
+    }
+
+    buildTypes {
+        debug {
+            buildConfigField 'boolean', 'WEB_PLAYER_PROTOTYPE', webPlayerPrototype.toString()
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
+        }
+    }
+    productFlavors {
+        play {
+            dimension "one"
+        }
+        free {
+            dimension "one"
+        }
+    }
+    lint {
+        abortOnError true
+        disable += 'MissingTranslation'
+    }
+    namespace 'net.programmierecke.radiodroid2'
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+        }
+        animationsDisabled = true
+        unitTests.returnDefaultValues = true
+    }
+}
+
+androidComponents {
+    beforeVariants(selector().all()) { variant ->
+        variant.enable = variant.productFlavors.any { it.second == antennaFlavor }
+    }
+    beforeVariants(selector().withBuildType('debug')) { variant ->
+        if (webPlayerPrototype) variant.minSdk = 26
+    }
+}
+
+ext {
+    media3Version = '1.11.1'
+    iconicsVersion = '4.0.2'
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    implementation 'com.github.TeamNewPipe:NewPipeExtractor:v0.27.1'
+    if (webPlayerPrototype) {
+        debugImplementation 'org.mozilla.geckoview:geckoview:161.0.20261130185826'
+    }
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.appcompat:appcompat:1.5.1'
+    implementation 'androidx.activity:activity:1.13.0'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'com.google.android.material:material:1.8.0-beta01'
+    implementation 'androidx.preference:preference:1.2.0'
+    implementation 'androidx.mediarouter:mediarouter:1.3.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.tvprovider:tvprovider:1.0.0'
+
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    implementation 'com.google.code.gson:gson:2.9.1'
+    //noinspection GradleDependency 2.8 is newer than 2.71828'
+    implementation 'com.squareup.picasso:picasso:2.8'
+    implementation 'jp.wasabeef:picasso-transformations:2.4.0'
+    implementation "androidx.media3:media3-exoplayer:$media3Version"
+    implementation "androidx.media3:media3-exoplayer-hls:$media3Version"
+    implementation "androidx.media3:media3-datasource-okhttp:$media3Version"
+    implementation "androidx.media3:media3-session:$media3Version"
+    implementation "com.mikepenz:iconics-core:$iconicsVersion"
+    implementation "com.mikepenz:iconics-views:$iconicsVersion"
+    implementation 'com.mikepenz:google-material-typeface:3.0.1.4.original-kotlin@aar'
+    implementation 'com.mikepenz:community-material-typeface:3.7.95.4-kotlin@aar'
+    implementation 'info.debatty:java-string-similarity:2.0.0'
+    implementation 'me.xdrop:fuzzywuzzy:1.4.0'
+    implementation 'com.github.zawadz88:MaterialPopupMenu:3.4.0'
+    implementation 'com.github.ByteHamster:SearchPreference:v2.3.0'
+
+    implementation 'androidx.room:room-runtime:2.4.3'
+    androidTestImplementation("androidx.test.espresso:espresso-contrib:3.7.0") {
+        exclude group: 'org.checkerframework', module: 'checker'
+    }
+    annotationProcessor 'androidx.room:room-compiler:2.4.3'
+
+    implementation "androidx.lifecycle:lifecycle-extensions:2.2.0"
+    implementation "androidx.lifecycle:lifecycle-common-java8:2.5.1"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1"
+
+    implementation 'androidx.paging:paging-runtime:3.1.1'
+
+    playImplementation 'com.google.android.gms:play-services-cast-framework:22.3.1'
+    playImplementation 'com.google.android.gms:play-services-auth:22.0.0'
+    playImplementation 'com.google.android.gms:play-services-safetynet:18.0.1'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation platform('org.junit:junit-bom:5.9.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testRuntimeOnly 'org.junit.vintage:junit-vintage-engine'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    androidTestImplementation 'androidx.test:core:1.7.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test:rules:1.7.0'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
+    // Match Espresso's runtime matcher API when compiling the app's instrumentation tests.
+    androidTestImplementation 'org.hamcrest:hamcrest-core:2.2'
+    androidTestImplementation 'org.hamcrest:hamcrest-library:2.2'
+
+    //noinspection GradleDependency
+    androidTestImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
+    androidTestImplementation("com.github.YarikSOffice:lingver:1.3.0")
+    androidTestUtil 'androidx.test:orchestrator:1.4.1'
+}
+
+
+def gitHash = 'No commit hash'
+try {
+    def revision = providers.exec {
+        commandLine 'git', 'rev-parse', '--short', 'HEAD'
+    }
+    gitHash = revision.standardOutput.asText.get().trim()
+} catch (Exception ignored) {
+    // Source archives may be built outside a Git checkout.
+}
+def buildDate = new Date().format('yyyy-MM-dd HH:mm:ss')
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.resValues.put(variant.makeResValueKey('string', 'GIT_HASH'), new ResValue(gitHash, null))
+        variant.resValues.put(variant.makeResValueKey('string', 'BUILD_DATE'), new ResValue(buildDate, null))
+
+        def nameParts = ['Antenna'] + variant.productFlavors.collect { it.second } + [variant.buildType]
+        if (variant.buildType == 'debug') {
+            nameParts += 'DEV'
+        }
+        variant.outputs.each { output ->
+            output.outputFileName.set(output.versionName.orElse('').map { version ->
+                (nameParts + [version, gitHash]).findAll { it }.join('-') + '.apk'
+            })
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy.eachDependency { DependencyResolveDetails details ->
+        def requested = details.requested
+        if (requested.group == 'com.android.support') {
+            if (!requested.name.startsWith("multidex")) {
+                details.useVersion '27.1.1'
+            }
+        }
+    }
+}

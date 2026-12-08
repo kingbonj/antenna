@@ -1,0 +1,366 @@
+package net.programmierecke.radiodroid2.players.selector;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.PopupMenu;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.preference.PreferenceManager;
+import androidx.mediarouter.media.MediaRouter;
+import androidx.recyclerview.widget.RecyclerView;
+
+import net.programmierecke.radiodroid2.CastHandler;
+import net.programmierecke.radiodroid2.R;
+import net.programmierecke.radiodroid2.RadioDroidApp;
+import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.players.PlayStationTask;
+import net.programmierecke.radiodroid2.players.dlna.DlnaRenderer;
+import net.programmierecke.radiodroid2.players.mpd.MPDClient;
+import net.programmierecke.radiodroid2.players.mpd.MPDServerData;
+import net.programmierecke.radiodroid2.players.mpd.tasks.MPDChangeVolumeTask;
+import net.programmierecke.radiodroid2.players.mpd.tasks.MPDPauseTask;
+import net.programmierecke.radiodroid2.service.PauseReason;
+import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
+import net.programmierecke.radiodroid2.station.DataRadioStation;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+@androidx.annotation.OptIn(markerClass = androidx.media3.common.util.UnstableApi.class)
+public class PlayerSelectorAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+    interface ActionListener {
+        void editServer(@NonNull MPDServerData mpdServerData);
+
+        void removeServer(@NonNull MPDServerData mpdServerData);
+    }
+
+    private class MPDServerItemViewHolder extends RecyclerView.ViewHolder {
+        final ImageView imgConnectionStatus;
+        final TextView textViewServerName;
+        final ImageButton btnPlay;
+        final ImageButton btnStop;
+        final ImageButton btnMore;
+        final TextView textViewNoConnection;
+        final ImageButton btnDecreaseVolume;
+        final ImageButton btnIncreaseVolume;
+        final TextView textViewCurrentVolume;
+
+        MPDServerData mpdServerData;
+
+        private MPDServerItemViewHolder(@NonNull View itemView) {
+            super(itemView);
+
+            imgConnectionStatus = itemView.findViewById(R.id.imgConnectionStatus);
+            textViewServerName = itemView.findViewById(R.id.textViewMPDName);
+            btnPlay = itemView.findViewById(R.id.buttonPlay);
+            btnStop = itemView.findViewById(R.id.buttonStop);
+            btnMore = itemView.findViewById(R.id.buttonMore);
+            textViewNoConnection = itemView.findViewById(R.id.textViewNoConnection);
+            btnDecreaseVolume = itemView.findViewById(R.id.buttonMPDDecreaseVolume);
+            textViewCurrentVolume = itemView.findViewById(R.id.textViewMPDVolume);
+            btnIncreaseVolume = itemView.findViewById(R.id.buttonMPDIncreaseVolume);
+        }
+    }
+
+    /* Represents either "Play in RadioDroid" or "Play in external player" */
+    private class PlayerItemViewHolder extends RecyclerView.ViewHolder {
+        final TextView textViewDescription;
+        final TextView textViewProtocol;
+        final ImageButton btnPlay;
+
+        public PlayerItemViewHolder(@NonNull View itemView) {
+            super(itemView);
+
+            textViewDescription = itemView.findViewById(R.id.textViewDescription);
+            textViewProtocol = itemView.findViewById(R.id.outputProtocol);
+            btnPlay = itemView.findViewById(R.id.buttonPlay);
+        }
+    }
+
+
+    private final LayoutInflater inflater;
+    private final Context context;
+
+    private final boolean showPlayInExternal;
+    private final CastHandler castHandler;
+
+    private int fixedViewsCount;
+
+    private List<Integer> viewTypes = new ArrayList<>();
+
+    private DataRadioStation stationToPlay;
+
+    private ActionListener actionListener;
+
+    private MPDClient mpdClient;
+    private List<MPDServerData> mpdServers = Collections.emptyList();
+    private List<DlnaRenderer> dlnaRenderers = Collections.emptyList();
+    private List<MediaRouter.RouteInfo> castRoutes = Collections.emptyList();
+
+    protected PlayerSelectorAdapter(@NonNull Context context, @Nullable DataRadioStation stationToPlay) {
+        RadioDroidApp radioDroidApp =  (RadioDroidApp) context.getApplicationContext();
+
+        this.context = context;
+        this.inflater = LayoutInflater.from(context);
+
+        this.mpdClient = radioDroidApp.getMpdClient();
+        this.castHandler = radioDroidApp.getCastHandler();
+        this.stationToPlay = stationToPlay;
+
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        showPlayInExternal = sharedPref.getBoolean("play_external", false) && stationToPlay != null;
+        fixedViewsCount = 1;
+        viewTypes.add(PlayerType.RADIODROID.getValue());
+
+        if (showPlayInExternal) {
+            fixedViewsCount++;
+            viewTypes.add(PlayerType.EXTERNAL.getValue());
+        }
+
+    }
+
+    public void setActionListener(ActionListener actionListener) {
+        this.actionListener = actionListener;
+    }
+
+    public void notifyRadioDroidPlaybackStateChanged() {
+        notifyDataSetChanged();
+    }
+
+    @NonNull
+    @Override
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        if (viewType != PlayerType.MPD_SERVER.getValue()) {
+            View itemView = inflater.inflate(R.layout.list_item_play_in, parent, false);
+            return new PlayerItemViewHolder(itemView);
+        }
+
+        View itemView = inflater.inflate(R.layout.list_item_mpd_server, parent, false);
+        return new MPDServerItemViewHolder(itemView);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull final RecyclerView.ViewHolder holder, int position) {
+        if (holder.getItemViewType() == PlayerType.MPD_SERVER.getValue()) {
+            bindViewHolder((MPDServerItemViewHolder) holder, position);
+        } else {
+            bindViewHolder((PlayerItemViewHolder) holder, position);
+        }
+    }
+
+    private void bindViewHolder(@NonNull final PlayerItemViewHolder holder, int position) {
+        holder.textViewProtocol.setVisibility(View.GONE);
+        holder.btnPlay.setEnabled(stationToPlay != null && !AudioOutputs.isConnecting());
+        boolean sameStationPlaying = stationToPlay != null &&
+                TextUtils.equals(stationToPlay.StationUuid, PlayerServiceUtil.getStationId()) && PlayerServiceUtil.isPlaying();
+        if (holder.getItemViewType() == PlayerType.RADIODROID.getValue()) {
+            holder.textViewDescription.setText(R.string.output_phone);
+            boolean phonePlaying = AudioOutputs.isPhone() && sameStationPlaying;
+
+            if (phonePlaying) {
+                holder.btnPlay.setImageResource(R.drawable.ic_pause_circle);
+                holder.btnPlay.setContentDescription(context.getResources().getString(R.string.detail_pause));
+            } else {
+                holder.btnPlay.setImageResource(R.drawable.ic_play_circle);
+                holder.btnPlay.setContentDescription(context.getString(R.string.detail_play));
+            }
+
+            holder.btnPlay.setOnClickListener(view -> {
+                if (phonePlaying) {
+                    PlayerServiceUtil.pause(PauseReason.USER);
+                } else {
+                    Utils.playAndWarnIfMetered((RadioDroidApp) context.getApplicationContext(), stationToPlay, PlayerType.RADIODROID,
+                            () -> AudioOutputs.selectPhone(context, stationToPlay));
+                }
+            });
+        } else if (holder.getItemViewType() == PlayerType.EXTERNAL.getValue()) {
+            holder.textViewDescription.setText(R.string.action_play_in_external);
+
+            holder.btnPlay.setOnClickListener(v -> Utils.playAndWarnIfMetered((RadioDroidApp) context.getApplicationContext(), stationToPlay,
+                    PlayerType.EXTERNAL, () -> PlayStationTask.playExternal(stationToPlay, context).execute()));
+
+        } else if (holder.getItemViewType() == PlayerType.CAST.getValue()) {
+            MediaRouter.RouteInfo route = castRoutes.get(position - fixedViewsCount);
+            boolean selected = route.isSelected() && AudioOutputs.observe().getValue().getType() == PlayerType.CAST;
+            bindDevice(holder, route.getName(), R.string.output_cast_type, selected && sameStationPlaying,
+                    () -> castHandler.selectOutput(route, stationToPlay));
+        } else if (holder.getItemViewType() == PlayerType.DLNA_RENDERER.getValue()) {
+            DlnaRenderer renderer = dlnaRenderers.get(position - fixedViewsCount - castRoutes.size());
+            DlnaRenderer active = PlayerServiceUtil.getDlnaRenderer();
+            boolean selected = active != null && renderer.id.equals(active.id);
+            boolean playing = selected && sameStationPlaying;
+            bindDevice(holder, renderer.name, R.string.output_dlna_type, playing,
+                    () -> PlayerServiceUtil.playDlna(stationToPlay, renderer));
+        }
+    }
+
+    private void bindDevice(PlayerItemViewHolder holder, String name, int protocol, boolean playing, Runnable play) {
+        holder.textViewDescription.setText(name);
+        holder.textViewProtocol.setText(protocol);
+        holder.textViewProtocol.setVisibility(View.VISIBLE);
+        holder.btnPlay.setImageResource(playing ? R.drawable.ic_pause_circle : R.drawable.ic_play_circle);
+        holder.btnPlay.setContentDescription(playing ? context.getString(R.string.detail_pause)
+                : context.getString(R.string.dlna_play_on_device, name));
+        holder.btnPlay.setOnClickListener(view -> {
+            if (playing) PlayerServiceUtil.pause(PauseReason.USER);
+            else play.run();
+        });
+    }
+
+    private void bindViewHolder(@NonNull final MPDServerItemViewHolder holder, int position) {
+        final MPDServerData mpdServerData = mpdServers.get(translatePosition(position));
+
+        holder.mpdServerData = mpdServerData;
+        holder.btnPlay.setEnabled(!AudioOutputs.isConnecting());
+
+        holder.textViewServerName.setText(mpdServerData.name);
+
+        if (holder.mpdServerData.connected) {
+            holder.btnPlay.setVisibility(View.VISIBLE);
+            holder.textViewNoConnection.setVisibility(View.GONE);
+            holder.textViewCurrentVolume.setText(Integer.toString(mpdServerData.volume));
+            holder.textViewCurrentVolume.setVisibility(View.VISIBLE);
+            holder.imgConnectionStatus.setImageResource(R.drawable.ic_mpd_connected_24dp);
+        } else {
+            holder.btnPlay.setVisibility(View.GONE);
+            holder.textViewCurrentVolume.setVisibility(View.GONE);
+            holder.textViewNoConnection.setVisibility(View.VISIBLE);
+            holder.imgConnectionStatus.setImageResource(R.drawable.ic_mpd_disconnected_24dp);
+        }
+
+        if (holder.mpdServerData.connected && stationToPlay == null && holder.mpdServerData.status != MPDServerData.Status.Playing) {
+            holder.btnPlay.setVisibility(View.GONE);
+        }
+
+        if (holder.mpdServerData.connected && holder.mpdServerData.status != MPDServerData.Status.Idle) {
+            holder.btnStop.setVisibility(View.VISIBLE);
+
+            holder.btnStop.setOnClickListener(view -> AudioOutputs.stopMpd(context, mpdServerData));
+        } else {
+            holder.btnStop.setVisibility(View.GONE);
+        }
+
+        if (holder.mpdServerData.connected && holder.mpdServerData.status != MPDServerData.Status.Idle) {
+            holder.btnDecreaseVolume.setVisibility(View.VISIBLE);
+            holder.btnIncreaseVolume.setVisibility(View.VISIBLE);
+
+            holder.btnDecreaseVolume.setOnClickListener(view -> mpdClient.enqueueTask(mpdServerData, new MPDChangeVolumeTask(-10, null, mpdServerData)));
+
+            holder.btnIncreaseVolume.setOnClickListener(view -> mpdClient.enqueueTask(mpdServerData, new MPDChangeVolumeTask(10, null, mpdServerData)));
+        } else {
+            holder.btnDecreaseVolume.setVisibility(View.INVISIBLE);
+            holder.btnIncreaseVolume.setVisibility(View.INVISIBLE);
+        }
+
+
+        holder.btnMore.setOnClickListener(view -> {
+            final PopupMenu dropDownMenu = new PopupMenu(context, holder.btnMore);
+            dropDownMenu.getMenuInflater().inflate(R.menu.menu_mpd_server, dropDownMenu.getMenu());
+
+            if (stationToPlay == null) {
+                dropDownMenu.getMenu().findItem(R.id.action_play).setVisible(false);
+                dropDownMenu.getMenu().findItem(R.id.action_pause).setVisible(false);
+            } else {
+                if (holder.mpdServerData.status != MPDServerData.Status.Playing) {
+                    dropDownMenu.getMenu().findItem(R.id.action_pause).setVisible(false);
+                } else {
+                    dropDownMenu.getMenu().findItem(R.id.action_play).setVisible(false);
+                }
+            }
+
+            dropDownMenu.setOnMenuItemClickListener(menuItem -> {
+                int itemId = menuItem.getItemId();
+                if (itemId == R.id.action_edit) {
+                    if (actionListener != null) {
+                        actionListener.editServer(mpdServerData);
+                    }
+                } else if (itemId == R.id.action_remove) {
+                    if (actionListener != null) {
+                        actionListener.removeServer(mpdServerData);
+                    }
+                } else if (itemId == R.id.action_play) {
+                    AudioOutputs.selectMpd(context, mpdServerData, stationToPlay);
+                } else if (itemId == R.id.action_pause) {
+                    mpdClient.enqueueTask(mpdServerData, new MPDPauseTask(null));
+                }
+
+                return true;
+            });
+
+            dropDownMenu.show();
+        });
+
+        if (holder.mpdServerData.connected) {
+            if (stationToPlay != null) {
+                holder.btnPlay.setContentDescription(context.getString(R.string.output_play_on, mpdServerData.name));
+                holder.btnPlay.setImageResource(R.drawable.ic_play_circle);
+
+                holder.btnPlay.setOnClickListener(view -> {
+                    if (AudioOutputs.isMpdServerFor(mpdServerData.id, stationToPlay)) AudioOutputs.toggleMpd(context);
+                    else AudioOutputs.selectMpd(context, mpdServerData, stationToPlay);
+                });
+            }
+
+            if (mpdServerData.status == MPDServerData.Status.Playing
+                    && (stationToPlay == null || AudioOutputs.isMpdServerFor(mpdServerData.id, stationToPlay))) {
+                holder.btnPlay.setContentDescription(context.getResources().getString(R.string.detail_pause));
+                holder.btnPlay.setImageResource(R.drawable.ic_pause_circle);
+
+                holder.btnPlay.setOnClickListener(view -> {
+                    if (AudioOutputs.isMpdServerFor(mpdServerData.id, stationToPlay)) AudioOutputs.toggleMpd(context);
+                    else mpdClient.enqueueTask(mpdServerData, new MPDPauseTask(null));
+                });
+            }
+        }
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        if (position >= fixedViewsCount + castRoutes.size() + dlnaRenderers.size()) {
+            return PlayerType.MPD_SERVER.getValue();
+        }
+        if (position >= fixedViewsCount + castRoutes.size()) {
+            return PlayerType.DLNA_RENDERER.getValue();
+        }
+        if (position >= fixedViewsCount) return PlayerType.CAST.getValue();
+
+        return viewTypes.get(position);
+    }
+
+
+    void setEntries(List<MPDServerData> mpdServers) {
+        this.mpdServers = mpdServers;
+
+        notifyDataSetChanged();
+    }
+
+    void setDlnaRenderers(List<DlnaRenderer> renderers) {
+        dlnaRenderers = renderers;
+        notifyDataSetChanged();
+    }
+
+    void setCastRoutes(List<MediaRouter.RouteInfo> routes) {
+        castRoutes = routes;
+        notifyDataSetChanged();
+    }
+
+    @Override
+    public int getItemCount() {
+        return fixedViewsCount + castRoutes.size() + dlnaRenderers.size() + mpdServers.size();
+    }
+
+    private int translatePosition(int position) {
+        return position - fixedViewsCount - castRoutes.size() - dlnaRenderers.size();
+    }
+
+}

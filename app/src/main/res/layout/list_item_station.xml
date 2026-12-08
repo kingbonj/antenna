@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/station_foreground"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+            android:id="@+id/layoutMain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="76dp">
+
+        <FrameLayout
+                android:id="@+id/frameLayout"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:measureAllChildren="true">
+
+            <ImageView
+                    android:id="@+id/imageViewIcon"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_gravity="center|start"
+                    android:layout_marginStart="12dp"
+                    android:scaleType="fitCenter"
+                    android:background="@drawable/antenna_station_artwork"
+                    android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/transparentCircle"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="12dp"
+                android:contentDescription="@null"
+                android:visibility="gone"
+                app:srcCompat="@drawable/ic_transparent_circle"
+                app:tint="?android:attr/colorBackground" />
+
+            <ImageView
+                android:id="@+id/trendStatusIcon"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="6dp"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/ic_trending_flat_black_24dp" />
+
+        </FrameLayout>
+
+        <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingBottom="8dp"
+                android:paddingLeft="5dp"
+                android:paddingStart="5dp"
+                android:paddingTop="8dp">
+
+            <TextView
+                    android:id="@+id/textViewTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:lines="1"
+                    android:scrollbars="none"
+                    android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
+                    android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                    android:id="@+id/textViewShortDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="4sp"
+                    android:ellipsize="end"
+                    android:lines="1"
+                    android:scrollbars="none"
+                    android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
+                    android:textColor="?android:attr/textColorSecondary" />
+
+            <TextView
+                    android:id="@+id/textViewTags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:lines="1"
+                    android:scrollbars="none"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textAppearance="@style/TextAppearance.MaterialComponents.Caption" />
+
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/buttonBookmark"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/detail_star"
+            android:padding="12dp"
+            app:srcCompat="@drawable/ic_star_border_24dp" />
+
+        <ImageButton
+                android:id="@+id/buttonMore"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/image_button_more"
+                android:minWidth="50dp"
+                android:padding="5dp"
+                app:tint="?attr/iconsInItemBackgroundColor"
+                app:srcCompat="@drawable/ic_expand_more_white_24dp" />
+    </LinearLayout>
+
+    <ViewStub
+            android:id="@+id/stubDetails"
+            android:inflatedId="@+id/layoutDetails"
+            android:layout="@layout/stub_list_item_station_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginStart="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:descendantFocusability="blocksDescendants"
+            android:orientation="vertical"/>
+
+</LinearLayout>

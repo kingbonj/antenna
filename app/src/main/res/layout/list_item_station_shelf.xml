@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/stationShelfCard"
+    android:layout_width="@dimen/station_shelf_card_width"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="10dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="?attr/colorSurface"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/stationShelfArtworkArea"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/station_shelf_artwork_height">
+
+            <ImageView
+                android:id="@+id/stationShelfArtwork"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/antenna_station_artwork"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter" />
+
+            <ImageButton
+                android:id="@+id/stationShelfFavorite"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/station_shelf_star_background"
+                android:contentDescription="@string/detail_star"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/ic_star_border_24dp"
+                app:tint="?attr/colorOnSurface" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/stationShelfName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:lines="2"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="6dp"
+            android:textAppearance="?attr/textAppearanceCaption"
+            android:textColor="?attr/colorOnSurface" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

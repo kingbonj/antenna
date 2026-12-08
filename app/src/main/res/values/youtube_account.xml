@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="youtube_account_title">YouTube account</string>
+    <string name="youtube_account_summary">Manage your Google account connection</string>
+    <string name="youtube_account_status">Connection</string>
+    <string name="youtube_account_connect">Connect Google account</string>
+    <string name="youtube_account_connect_summary">Use Google’s sign-in and consent screen to allow read-only YouTube account access.</string>
+    <string name="youtube_account_disconnect">Disconnect YouTube</string>
+    <string name="youtube_account_forget">Remove local link</string>
+    <string name="youtube_account_forget_summary">Remove the account from this device if Google access cannot be revoked here.</string>
+    <string name="youtube_account_connected">Connected as %1$s</string>
+    <string name="youtube_account_disconnected">No account connected</string>
+    <string name="youtube_account_disconnected_notice">Google access was revoked and the account link was removed.</string>
+    <string name="youtube_account_loading">Waiting for Google authorization…</string>
+    <string name="youtube_account_verifying">Verifying your Google account…</string>
+    <string name="youtube_account_removing">Revoking Google access…</string>
+    <string name="youtube_account_play_build">Google authorization is available in the Play build.</string>
+    <string name="youtube_account_services_unavailable">Google Play services must be available and up to date to connect a Google account.</string>
+    <string name="youtube_account_connect_failed">Google could not complete authorization.</string>
+    <string name="youtube_account_internal_error">Google Play services could not finish authorization. Try connecting again. If it keeps failing, report status 8 to Antenna.</string>
+    <string name="youtube_account_network">Google could not be reached. Check your connection and try again.</string>
+    <string name="youtube_google_status">Google Play services status %1$d</string>
+    <string name="youtube_account_setup_needed">Google rejected authorization for this build. Check the registered Android OAuth client and signing certificate.</string>
+    <string name="youtube_account_cancelled">Google did not grant access. If you selected Connect, check the OAuth registration and consent-screen test users for this build.</string>
+    <string name="youtube_account_scope_missing">Google did not grant read-only YouTube access.</string>
+    <string name="youtube_account_verification_failed">Couldn’t verify this Google account.</string>
+    <string name="youtube_account_storage_failed">Couldn’t save the account state on this device.</string>
+    <string name="youtube_account_disconnect_failed">Google access couldn’t be revoked. Try again or remove the local link.</string>
+    <string name="youtube_account_disconnect_confirm">Revoke Antenna’s Google access and remove the connection for %1$s?</string>
+    <string name="youtube_account_forget_confirm">Remove this account from Antenna? You can still revoke any remaining access in your Google Account settings.</string>
+    <string name="youtube_account_forgotten">The local link was removed. Google access can be revoked in your Google Account settings.</string>
+    <string name="youtube_account_no_result">Google closed the account picker without returning authorization. Try again. If this repeats, check the OAuth registration for this build.</string>
+    <string name="youtube_reconnect">Reconnect Google account</string>
+    <string name="youtube_start">YouTube starting view</string>
+    <string name="youtube_music_start">YouTube Music starting view</string>
+    <string name="youtube_library">Library</string>
+    <string name="youtube_subscriptions">Subscriptions</string>
+    <string name="youtube_playlists">My playlists</string>
+    <string name="youtube_likes">Liked videos</string>
+    <string name="youtube_liked_music">Liked music</string>
+    <string name="youtube_start_search">Search</string>
+    <string name="youtube_library_empty_page">This page has no playable matches. Load more to keep browsing.</string>
+    <string name="youtube_library_empty">Nothing here yet.</string>
+    <string name="youtube_library_more">Load more</string>
+    <string name="youtube_library_retry">Retry</string>
+    <string name="youtube_library_failed">Couldn’t load this collection. Check your connection and try again.</string>
+    <string name="youtube_library_grant">Reconnect your Google account in Settings to open this collection.</string>
+    <string name="youtube_library_setup">Enable YouTube Data API v3 in the Google Cloud project for this build.</string>
+    <string name="youtube_library_quota">The YouTube API usage limit has been reached. Try again later.</string>
+    <string-array name="youtube_starts"><item>@string/youtube_subscriptions</item><item>@string/youtube_playlists</item><item>@string/youtube_likes</item><item>@string/youtube_start_search</item></string-array>
+    <string-array name="youtube_start_values" translatable="false"><item>subscriptions</item><item>playlists</item><item>likes</item><item>search</item></string-array>
+    <string-array name="youtube_music_starts"><item>@string/youtube_library</item><item>@string/youtube_playlists</item><item>@string/youtube_liked_music</item><item>@string/youtube_start_search</item></string-array>
+    <string-array name="youtube_music_start_values" translatable="false"><item>library</item><item>playlists</item><item>likes</item><item>search</item></string-array>
+</resources>
