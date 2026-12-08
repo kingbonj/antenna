@@ -4,7 +4,7 @@
 
 The Windows signing directory for Antenna is `%LOCALAPPDATA%\Antenna\Signing`. Keep the existing release key and its credentials in secure storage outside GitHub. Use that same key to sign future APKs intended to update installations made from this release.
 
-For each APK update, keep the package ID `net.programmierecke.radiodroid2`, increase `versionCode` beyond the version being updated, and confirm that the APK signer’s SHA-256 certificate fingerprint matches the v1.0.0 fingerprint in [the README](../README.md).
+For each APK update, keep the package ID `net.programmierecke.radiodroid2`, increase `versionCode` beyond the version being updated, and confirm that the APK signer’s SHA-256 certificate fingerprint matches the fingerprint recorded when the first release was archived. [v1.0.0 README](https://github.com/kingbonj/antenna/blob/v1.0.0/README.md)
 
 If Play App Signing is enabled, compare the fingerprint of the installed or distributed app with the app signing certificate in Play Console. Google Play may sign its distributed APKs with a different key from the one used for uploads. [Android app signing documentation](https://developer.android.com/studio/publish/app-signing)
 
