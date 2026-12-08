@@ -1,6 +1,6 @@
 # Privacy Policy for Antenna
 
-Last updated: 2026/12/07
+Last updated 8 December 2026
 
 Antenna streams radio, podcasts and public YouTube audio. Stations, favorites and playback history are stored on your device. The app contacts the station directory and the selected media provider to find and stream content.
 
@@ -16,7 +16,13 @@ Native ad filtering checks request URLs locally. Updating a filter list contacts
 
 ## Permissions
 
-The app might require certain device permissions to function optimally, like [e.g., "internet access" for streaming]. These permissions do not involve accessing personal data, and are only in place to ensure the app functions as intended.
+Antenna uses network access for directories, streams, artwork and downloads. Local-network access and Wi-Fi multicast support discovery of receivers. Selecting a receiver sends it playback information. Android notification and media-playback permissions support background controls. Alarm and boot permissions support scheduled station playback. When you import artwork, Android’s file picker lets you choose the image.
+
+## Offline audio and app updates
+
+Saving YouTube or YouTube Music audio contacts the media provider and stores audio and a local download record on the device. Remove saved items under **Offline audio**. Google account linking and public audio downloads are separate operations. [Google account configuration and disconnection](docs/google-account.md)
+
+When automatic update checks are enabled, opening Antenna can contact GitHub once a day to read the latest public release tag. A manual check makes the same request. You can change this in **Settings → Other**. Opening a release or downloading its APK contacts GitHub through your browser.
 
 ## Open Source Nature
 

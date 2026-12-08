@@ -8,6 +8,8 @@ Antenna is distributed under the [GNU General Public License, version 3](LICENCE
 
 Radio Browser contributors maintain the station directory. Ruel Cedeno created the original RadioDroid launcher artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party notices are retained with their respective materials.
 
+The December 2026 Antenna releases also changed podcast and YouTube playback, offline audio storage, receiver selection, widgets, navigation and theme resources. Antenna’s current launcher mark and illustrated YouTube Music category covers are documented in the [branding notes](branding/README.md).
+
 Native YouTube audio includes TeamNewPipe's [NewPipeExtractor v0.27.1 source](https://github.com/TeamNewPipe/NewPipeExtractor/tree/v0.27.1), licensed under [GPL-3.0-or-later](https://github.com/TeamNewPipe/NewPipeExtractor/blob/v0.27.1/LICENSE).
 
 Native YouTube request filtering can download [EasyList and EasyPrivacy](https://easylist.to/) from their publishers and the [Acceptable Ads list](https://acceptableads.com/) from Adblock Plus.

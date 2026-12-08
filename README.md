@@ -6,7 +6,31 @@ Antenna plays internet radio, podcasts and public YouTube audio on Android. It i
 
 Antenna is licensed under the [GNU General Public License, version 3](LICENCE). See the [attribution and modification notice](NOTICE.md).
 
-[Download the latest signed Android release](https://github.com/kingbonj/antenna/releases/latest). Open Settings > Other > Check for Antenna updates to check again. Install over the existing app to retain settings.
+[Download the latest signed Android release](https://github.com/kingbonj/antenna/releases/latest) · [Google account setup](docs/google-account.md) · [Changelog](CHANGELOG.md) · [Privacy](PrivacyPolicy.md)
+
+## Install and update
+
+Download the `Antenna-<version>.apk` asset on a device running Android 7.0 or newer and open it. If Android prompts you, allow your browser or file manager to install the APK. Install future releases over the existing app to retain settings, favorites and offline audio. Each release includes a checksum.
+
+Antenna checks GitHub at most once a day when opened. Under **Settings → Other**, you can disable that check or tap **Check for Antenna updates**. When an update is available, Antenna opens its release page so you can download it.
+
+## Screenshots
+
+| Station discovery | Podcast search | YouTube Music library | Settings |
+| --- | --- | --- | --- |
+| ![Popular, local and top-rated station shelves](docs/screenshots/stations.webp) | ![BBC Global News search results in podcast cover view](docs/screenshots/podcasts.webp) | ![Cassette and vinyl covers for My playlists and Liked music](docs/screenshots/music-category-art.webp) | ![Appearance, playback and account settings](docs/screenshots/settings.webp) |
+
+## Radio and favorites
+
+Swipe across station shelves or open **See all**. The toolbar has search and a filter icon for country, language and genre. Tap a star to save a station. Favorites has its own search and cover/list switch. Add a private stream by URL, edit its details later, or import and export favorites as an M3U playlist.
+
+Starting a station from Favorites or from search sets the list used by Next and Previous. If a saved station fails, the player can try another entry. After a directory refresh, Antenna can offer to remove missing directory favorites. Manually entered streams are preserved.
+
+## Playback and appearance
+
+Expand the mini-player for playback controls and track information. Seek within podcast episodes and on-demand YouTube audio. Android media controls, background playback and picture-in-picture let you switch apps while listening. The speaker icon selects the phone, a Google Cast receiver in the Play build, a UPnP/DLNA renderer or a configured MPD server. A remote receiver needs network access to the selected stream.
+
+In Settings, choose a Gruvbox light or dark theme and accent, or configure a station alarm with a time and repeat schedule. The player also offers a sleep timer. Stations without a supplied image can use genre artwork, a symbol with your choice of background color, or an image imported from your device.
 
 ## Build locally
 
@@ -26,6 +50,10 @@ The web prototype has its own signed Adblock Plus extension and filter controls 
 
 ## YouTube audio
 
+Use the toolbar section icon to switch between **YouTube**, **YouTube Music** and **Offline audio**. The adjacent cover/list button changes how results appear. Channel and playlist covers use thumbnails where available. The Music library’s cassette opens **My playlists** and the vinyl record opens **Liked music**.
+
+To save an on-demand item, open its options and choose **Save audio offline**. Downloads use resumable chunks. Open **Offline audio** to check progress, play a completed item or remove it. Live streams require a connection.
+
 Open **YouTube** in the bottom bar to search YouTube videos or YouTube Music songs. You can also paste a watch, Shorts, live video or youtu.be link into the search field. Antenna sends an available public audio-only stream to its native media player. Playback supports the Android media controls and continues in the background. Live playback on the phone requires a separate public audio feed from YouTube.
 
 In either build, **Settings → Ad blocking** controls network filtering for native YouTube and YouTube Music requests. It includes EasyList, optional EasyPrivacy and Acceptable Ads, and custom HTTPS lists. You can update enabled lists manually or have Antenna check them daily. The player uses saved rules offline and retains the previous rules if an update fails.
@@ -34,13 +62,13 @@ Antenna applies the URL-blocking subset of Adblock Plus filter syntax to request
 
 ### YouTube account authorization
 
-The Play build uses Google's authorization prompt under **Settings → YouTube account**. To test a signed build, enable YouTube Data API v3 in its Google Cloud project and register an Android OAuth client with the build's application ID and SHA-1 signing certificate. Run `./gradlew :app:signingReport` for local build fingerprints. Add the account to the OAuth test users if the consent screen is in testing. The release APK uses the Android package `net.programmierecke.radiodroid2` and signing certificate SHA-1 `61:04:CB:15:9E:4D:13:92:CD:83:5F:A1:2B:D9:52:94:31:BA:2D:E0`.
+**Building or distributing your own APK? Configure your own Google Cloud project, enable YouTube Data API v3, and create an Android OAuth client for your package and signing certificate.** Listeners using a registered APK grant permission from inside Antenna. [Follow the Google setup guide](docs/google-account.md).
 
-The link grants read-only YouTube Data API access. After linking, YouTube opens on subscribed channels and YouTube Music opens on a library of owned playlists and liked videos categorized as music. Choose a separate starting view for each tab under **Settings → YouTube account**. Saved albums and personal music uploads are outside this integration. Both builds use signed-out public search and playback, independently of account authorization.
+On the signed Play build, connect under **Settings → YouTube account**. The link grants read-only YouTube Data API access. After linking, YouTube opens on subscribed channels and YouTube Music opens on a library of owned playlists and liked videos categorized as music. Choose a separate starting view for each tab under **Settings → YouTube account**. Saved albums and personal music uploads are outside this integration. Both builds use signed-out public search and playback, independently of account authorization.
 
 ## Podcasts and sharing
 
-Open **Podcasts** from the bottom navigation bar. Search Apple Podcasts or add a publisher's RSS feed by URL. Subscribed shows appear under **Subscriptions**. Use an episode's menu to download it, then play it under **Downloads**. Unsubscribing keeps episodes you've downloaded until you remove them.
+Open **Podcasts** from the bottom navigation bar. Use the magnifying glass to search Apple Podcasts. The toolbar section menu opens **Subscriptions**, **Downloads** and **Add by RSS**. Open a show to subscribe or browse its episodes. Use an episode's menu to download it, then play it under **Downloads**. Unsubscribing keeps episodes you've downloaded until you remove them.
 
 Use **Share** on a station, episode, YouTube item or the Now Playing screen to copy its link or open the Android share sheet. Previously saved radio recordings are still available in the device's Music folder.
 

@@ -5,6 +5,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## Antenna releases
+
+| Release | Changes |
+| --- | --- |
+| [1.0.11](https://github.com/kingbonj/antenna/releases/tag/v1.0.11) | Bundled cassette and vinyl illustrations for the YouTube Music library. |
+| [1.0.10](https://github.com/kingbonj/antenna/releases/tag/v1.0.10) | Station filters, podcast sections, YouTube Music and offline audio moved into the toolbar. |
+| [1.0.9](https://github.com/kingbonj/antenna/releases/tag/v1.0.9) | Resumable offline audio downloads, a toolbar cover/list switch, channel and playlist thumbnails, and more room for widget artwork. |
+| [1.0.8](https://github.com/kingbonj/antenna/releases/tag/v1.0.8) | GitHub update checks, cover views, additional Gruvbox accents and offline YouTube audio. |
+| [1.0.6](https://github.com/kingbonj/antenna/releases/tag/v1.0.6) | Fixes to rapid favorite skips, widget rendering, settings, alarm selection and proxy handling. |
+| [1.0.4](https://github.com/kingbonj/antenna/releases/tag/v1.0.4) | Signed Android update using the original Antenna release certificate. |
+| [1.0.0](https://github.com/kingbonj/antenna/releases/tag/v1.0.0) | First archived signed Antenna APK. |
+
+## RadioDroid history
+
+The entries below record the upstream project before the Antenna fork.
+
 ## [0.86] - 2023-09-28
 ### Added
 - Auto stop support for auto start-play
