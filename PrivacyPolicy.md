@@ -14,6 +14,10 @@ Public searches send your query and locale to YouTube or YouTube Music. Playback
 
 Native ad filtering checks request URLs locally. Updating a filter list contacts its publisher at the configured URL. Antenna stores enabled lists and downloaded rules on the device.
 
+## Subscription notifications
+
+When subscription checks are enabled, Antenna periodically contacts subscribed podcast feeds while the app is open or playing. With a linked Google account and YouTube alerts enabled, it also sends the read-only access token to the YouTube Data API to check subscribed channels for new uploads. Antenna stores seen release IDs, inbox entries and their read status on the device. **Settings → Notifications** controls check frequency and lets you turn checks or Android alerts off.
+
 ## Permissions
 
 Antenna uses network access for directories, streams, artwork and downloads. Local-network access and Wi-Fi multicast support discovery of receivers. Selecting a receiver sends it playback information. Android notification and media-playback permissions support background controls. Alarm and boot permissions support scheduled station playback. When you import artwork, Android’s file picker lets you choose the image.

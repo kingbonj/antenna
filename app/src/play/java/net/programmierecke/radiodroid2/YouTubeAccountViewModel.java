@@ -83,7 +83,7 @@ public final class YouTubeAccountViewModel extends AndroidViewModel {
         this.client = client;
         this.saved = saved;
         link = new AtomicFile(new File(app.getNoBackupFilesDir(), "youtube-account"));
-        state.setValue(new State(readLink(), false, false, 0));
+        state.setValue(new State(readLink(link), false, false, 0));
     }
 
     LiveData<State> getState() {
@@ -182,7 +182,10 @@ public final class YouTubeAccountViewModel extends AndroidViewModel {
         }
         String email = saved.remove(PENDING_ACCOUNT);
         if (email == null) setMessage(R.string.youtube_account_no_result);
-        else if (writeLink(email)) state.setValue(new State(email, false, false, 0));
+        else if (writeLink(email)) {
+            state.setValue(new State(email, false, false, 0));
+            SubscriptionNotifications.get(getApplication()).accountChanged();
+        }
         else setMessage(R.string.youtube_account_storage_failed);
     }
 
@@ -224,6 +227,7 @@ public final class YouTubeAccountViewModel extends AndroidViewModel {
             setMessage(R.string.youtube_account_storage_failed);
         } else {
             state.setValue(new State(null, false, false, message));
+            SubscriptionNotifications.get(getApplication()).accountChanged();
         }
     }
 
@@ -265,7 +269,12 @@ public final class YouTubeAccountViewModel extends AndroidViewModel {
     }
 
     @Nullable
-    private String readLink() {
+    static String readLinkedAccount(android.content.Context context) {
+        return readLink(new AtomicFile(new File(context.getNoBackupFilesDir(), "youtube-account")));
+    }
+
+    @Nullable
+    private static String readLink(AtomicFile link) {
         try {
             String email = new String(link.readFully(), StandardCharsets.UTF_8).trim();
             return email.isEmpty() ? null : email;

@@ -16,6 +16,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.Preference.OnPreferenceClickListener;
@@ -43,6 +44,13 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     private static final String NATIVE_ADBLOCK_SETTINGS = "pref_category_ad_blocking";
     protected static final String YOUTUBE_ACCOUNT_SETTINGS = "pref_category_youtube_account";
     private static final String BLUETOOTH_RESUME = "auto_resume_on_bluetooth_a2dp_connection";
+    private static final String NOTIFICATIONS_SETTINGS = "pref_category_notifications";
+    private static final String ASKED_FOR_NOTIFICATIONS = "asked_for_subscription_notifications";
+    private final ActivityResultLauncher<String> requestSubscriptionNotifications = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted && getContext() != null) SubscriptionNotifications.get(requireContext()).showUnreadOnDevice();
+                refreshNotificationPermission();
+            });
     private final ActivityResultLauncher<String> requestBluetooth = registerForActivityResult(
             new ActivityResultContracts.RequestPermission(), granted -> {
                 TwoStatePreference preference = findPreference(BLUETOOTH_RESUME);
@@ -136,6 +144,15 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             SearchConfiguration config = searchPreference.getSearchConfiguration();
             config.setActivity((AppCompatActivity) getActivity());
             config.index(R.xml.preferences);
+        } else if (s.equals(NOTIFICATIONS_SETTINGS)) {
+            findPreference("notify_youtube").setVisible(BuildConfig.FLAVOR.equals("play"));
+            findPreference("notify_youtube_music").setVisible(BuildConfig.FLAVOR.equals("play"));
+            ListPreference interval = findPreference(SubscriptionNotifications.INTERVAL);
+            interval.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+            findPreference("notify_android_settings").setOnPreferenceClickListener(preference -> {
+                openAndroidNotificationSettings();
+                return true;
+            });
         } else if (s.equals("pref_category_player")) {
             TwoStatePreference bluetoothResume = findPreference(BLUETOOTH_RESUME);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && bluetoothResume != null) {
@@ -299,6 +316,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         getPreferenceManager().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
 
         refreshToolbar();
+        refreshNotificationPermission();
 
         if(isToplevel())
             refreshToplevelIcons();
@@ -312,6 +330,33 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         Preference batPref = getPreferenceScreen().findPreference(getString(R.string.key_ignore_battery_optimization));
         if (batPref != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) { // the second condition should already follow from the first
             updateBatteryPrefDescription(batPref);
+        }
+    }
+
+    private boolean canRequestSubscriptionNotifications() {
+        if (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(requireContext(),
+                Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return false;
+        return !getPreferenceManager().getSharedPreferences().getBoolean(ASKED_FOR_NOTIFICATIONS, false)
+                || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS);
+    }
+
+    private void refreshNotificationPermission() {
+        if (getContext() == null || getPreferenceScreen() == null) return;
+        if (!NOTIFICATIONS_SETTINGS.equals(getPreferenceScreen().getKey())) return;
+        findPreference("notify_android_settings").setTitle(canRequestSubscriptionNotifications()
+                ? R.string.notify_android_enable : R.string.notify_android_settings);
+    }
+
+    private void openAndroidNotificationSettings() {
+        if (canRequestSubscriptionNotifications()) {
+            getPreferenceManager().getSharedPreferences().edit().putBoolean(ASKED_FOR_NOTIFICATIONS, true).apply();
+            requestSubscriptionNotifications.launch(Manifest.permission.POST_NOTIFICATIONS);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName()));
+        } else {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                    .setData(android.net.Uri.fromParts("package", requireContext().getPackageName(), null)));
         }
     }
 

@@ -88,6 +88,30 @@
         search:ignore="true" />
 
     <PreferenceScreen
+        android:key="pref_category_notifications"
+        android:title="@string/settings_notifications"
+        android:summary="@string/settings_notifications_summary">
+        <SwitchPreferenceCompat android:key="notify_subscriptions"
+            android:title="@string/notify_check_enabled" android:summary="@string/notify_interval_summary"
+            android:defaultValue="true" />
+        <SwitchPreferenceCompat android:key="notify_podcasts"
+            android:title="@string/notify_podcasts" android:defaultValue="true" android:dependency="notify_subscriptions" />
+        <SwitchPreferenceCompat android:key="notify_youtube"
+            android:title="@string/notify_youtube" android:summary="@string/notify_youtube_summary"
+            android:defaultValue="true" android:dependency="notify_subscriptions" />
+        <SwitchPreferenceCompat android:key="notify_youtube_music"
+            android:title="@string/notify_youtube_music" android:summary="@string/notify_music_summary"
+            android:defaultValue="true" android:dependency="notify_subscriptions" />
+        <ListPreference android:key="notify_subscription_interval"
+            android:title="@string/notify_interval" android:defaultValue="60"
+            android:entries="@array/notify_interval_labels" android:entryValues="@array/notify_interval_values"
+            android:dependency="notify_subscriptions" />
+        <Preference android:key="notify_android_settings"
+            android:title="@string/notify_android_settings"
+            android:summary="@string/notify_android_summary" />
+    </PreferenceScreen>
+
+    <PreferenceScreen
         android:key="pref_category_youtube_account"
         android:title="@string/youtube_account_title"
         android:summary="@string/youtube_account_summary">

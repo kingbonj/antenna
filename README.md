@@ -72,6 +72,12 @@ Open **Podcasts** from the bottom navigation bar. Use the magnifying glass to se
 
 Use **Share** on a station, episode, YouTube item or the Now Playing screen to copy its link or open the Android share sheet. Previously saved radio recordings are still available in the device's Music folder.
 
+## Subscription notifications
+
+Under **Settings → Notifications**, choose which updates to receive for podcasts, YouTube and YouTube Music. Checks run while Antenna is open or playing, once an hour by default. Choose an interval between 15 minutes and 12 hours or turn checks off. The first check for each subscription records existing releases silently. YouTube and YouTube Music alerts require a linked account. Antenna checks up to 24 subscribed YouTube channels per cycle and rotates through larger subscriptions lists.
+
+Tap the bell in the Settings toolbar to open the inbox and clear unread updates. **Android notification settings** controls device alerts and sounds. App icon badges depend on your launcher.
+
 ## Home-screen players
 
 Open your launcher’s widget picker and choose Antenna’s **Minibar**, **Medium player**, or **Large player**. Choose the station, YouTube item, podcast episode, podcast series, or Favorites to play. All three resize in both directions and adapt their layout to the space available. The artwork and Antenna logo open the app.

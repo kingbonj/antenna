@@ -14,6 +14,7 @@ internal data class Shelf(val kind: String, val title: String, val id: String = 
 internal data class LibraryTrack(val station: DataRadioStation) : LibraryEntry
 internal data class LibraryPage(val entries: List<LibraryEntry>, val next: String?)
 internal class LibraryFailure(val messageId: Int, val expired: Boolean = false) : IOException()
+internal data class YouTubeUpload(val id: String, val title: String, val channel: String, val music: Boolean)
 
 internal class YouTubeLibrary(private val http: OkHttpClient = OkHttpClient.Builder()
     .followRedirects(false).callTimeout(20, TimeUnit.SECONDS).build()) {
@@ -66,6 +67,53 @@ internal class YouTubeLibrary(private val http: OkHttpClient = OkHttpClient.Buil
         }
         return LibraryPage(entries, data.optString("nextPageToken").takeIf { it.isNotEmpty() })
     }
+
+    fun subscribedChannels(token: String): List<String> {
+        val channels = sortedSetOf<String>()
+        var page: String? = null
+        do {
+            val result = load(Shelf("subscriptions", ""), false, page, token)
+            result.entries.filterIsInstance<Shelf>().mapTo(channels) { it.id }
+            page = result.next
+        } while (page != null)
+        return channels.toList()
+    }
+
+    fun uploadPlaylists(channels: List<String>, token: String): Map<String, String> {
+        if (channels.isEmpty()) return emptyMap()
+        val items = get("channels", "contentDetails", "id", channels.joinToString(","), null, token)
+            .getJSONArray("items")
+        return buildMap {
+            for (index in 0 until items.length()) {
+                val item = items.getJSONObject(index)
+                val playlist = item.optJSONObject("contentDetails")?.optJSONObject("relatedPlaylists")
+                    ?.optString("uploads").orEmpty()
+                if (playlist.isNotEmpty()) put(item.getString("id"), playlist)
+            }
+        }
+    }
+
+    fun recentUploads(playlist: String, token: String): List<String> {
+        val items = get("playlistItems", "contentDetails", "playlistId", playlist, null, token)
+            .getJSONArray("items")
+        return (0 until items.length()).mapNotNull { index ->
+            items.optJSONObject(index)?.optJSONObject("contentDetails")?.optString("videoId")
+                ?.takeIf { it.matches(Regex("[A-Za-z0-9_-]{11}")) }
+        }.distinct()
+    }
+
+    fun uploadDetails(ids: Set<String>, token: String): List<YouTubeUpload> =
+        ids.chunked(50).flatMap { batch ->
+            val items = get("videos", "snippet,status", "id", batch.joinToString(","), null, token)
+                .getJSONArray("items")
+            (0 until items.length()).mapNotNull { index ->
+                val item = items.getJSONObject(index)
+                val snippet = item.optJSONObject("snippet") ?: return@mapNotNull null
+                if (item.optJSONObject("status")?.optString("privacyStatus") != "public") return@mapNotNull null
+                YouTubeUpload(item.getString("id"), snippet.getString("title"),
+                    snippet.optString("channelTitle"), snippet.optString("categoryId") == "10")
+            }
+        }
 
     private fun get(resource: String, part: String, filter: String, value: String,
                     page: String?, token: String): JSONObject {

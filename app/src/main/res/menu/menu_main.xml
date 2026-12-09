@@ -9,6 +9,12 @@
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="always" />
 
+    <item android:id="@+id/action_subscription_inbox"
+        android:title="@string/notify_inbox_title"
+        android:visible="false"
+        app:actionLayout="@layout/action_subscription_inbox"
+        app:showAsAction="always" />
+
     <item
         android:id="@+id/action_download_current"
         android:title="@string/offline_audio_save"

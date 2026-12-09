@@ -166,6 +166,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
     private SearchView mSearchView;
     private boolean toolbarCanDownload;
+    private View subscriptionBell;
 
     private AppBarLayout appBarLayout;
 
@@ -244,6 +245,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         final Toolbar myToolbar = findViewById(R.id.my_awesome_toolbar);
         setSupportActionBar(myToolbar);
+        SubscriptionNotifications.get(this).getUnread().observe(this, this::updateSubscriptionBell);
 
         selectedMenuItem = sharedPref.getInt("last_selectedMenuItem", -1);
         instanceStateWasSaved = savedInstanceState != null;
@@ -523,10 +525,12 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     protected void onStart() {
         super.onStart();
         PlayerServiceUtil.activityStarted(this);
+        SubscriptionNotifications.get(this).activityStarted();
     }
 
     @Override
     protected void onStop() {
+        SubscriptionNotifications.get(this).activityStopped();
         PlayerServiceUtil.activityStopped();
         super.onStop();
     }
@@ -594,6 +598,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
     private void handleIntent(@NonNull Intent intent) {
         String action = intent.getAction();
+        if (SubscriptionNotifications.OPEN_INBOX.equals(action)) {
+            showSubscriptionInbox();
+            return;
+        }
         final Bundle extras = intent.getExtras();
         if (extras == null) {
             return;
@@ -691,6 +699,13 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menuItemAddAlarm = menu.findItem(R.id.action_add_alarm);
         mSearchView = (SearchView) MenuItemCompat.getActionView(menuItemSearch);
         Fragment current = mFragmentManager.findFragmentById(R.id.containerView);
+        MenuItem inbox = menu.findItem(R.id.action_subscription_inbox);
+        inbox.setVisible(current instanceof FragmentSettings);
+        subscriptionBell = inbox.isVisible() ? inbox.getActionView() : null;
+        if (subscriptionBell != null) {
+            subscriptionBell.setOnClickListener(view -> showSubscriptionInbox());
+            updateSubscriptionBell(SubscriptionNotifications.get(this).getUnreadCount());
+        }
         boolean searchingFavorites = current instanceof FragmentStarred;
         boolean stations = current instanceof FragmentTabs;
         ToolbarSearch search = currentSearch();
@@ -766,7 +781,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
 
-        if (current instanceof OfflineAudioFragment) {
+        if (current instanceof SubscriptionInboxFragment) {
+            myToolbar.setTitle(R.string.notify_inbox_title);
+        } else if (current instanceof OfflineAudioFragment) {
             myToolbar.setTitle(R.string.offline_audio_title);
         } else if (current instanceof PodcastFragment) {
             menuItemSleepTimer.setVisible(true);
@@ -936,6 +953,24 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             return true;
         }
         return super.onOptionsItemSelected(menuItem);
+    }
+
+    private void updateSubscriptionBell(int unread) {
+        if (subscriptionBell == null) return;
+        TextView count = subscriptionBell.findViewById(R.id.subscriptionUnreadCount);
+        count.setVisibility(unread == 0 ? View.GONE : View.VISIBLE);
+        count.setText(unread > 99 ? getString(R.string.notify_badge_overflow)
+                : java.text.NumberFormat.getIntegerInstance().format(unread));
+        subscriptionBell.setContentDescription(unread == 0 ? getString(R.string.notify_inbox_title)
+                : getString(R.string.notify_bell_label,
+                getResources().getQuantityString(R.plurals.notification_unread, unread, unread)));
+    }
+
+    private void showSubscriptionInbox() {
+        if (playerBottomSheet.getState() == BottomSheetBehavior.STATE_EXPANDED) toggleBottomSheetState();
+        if (!(mFragmentManager.findFragmentById(R.id.containerView) instanceof SubscriptionInboxFragment)) {
+            openPage(new SubscriptionInboxFragment());
+        }
     }
 
     public void openPage(Fragment page) {

@@ -1,0 +1,171 @@
+package net.programmierecke.radiodroid2
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.map
+import androidx.preference.PreferenceManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.concurrent.TimeUnit
+
+class SubscriptionNotifications private constructor(private val app: RadioDroidApp) {
+    internal val inbox = SubscriptionInbox(app)
+    private val scanner = SubscriptionScanner(app, inbox)
+    private val settings = PreferenceManager.getDefaultSharedPreferences(app)
+    private val manager = app.getSystemService(NotificationManager::class.java)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var polling: Job? = null
+    private var visibleActivities = 0
+    private var playing = false
+    private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == MASTER || key == INTERVAL || UpdateKind.entries.any { it.preference == key }) {
+            for (kind in UpdateKind.entries) if (!enabled(kind)) manager.cancel(notificationId(kind))
+            restartChecking(checkSoon = key != INTERVAL)
+        }
+    }
+
+    init {
+        if (Build.VERSION.SDK_INT >= 26) {
+            manager.createNotificationChannels(UpdateKind.entries.map {
+                NotificationChannel(it.channel, app.getString(it.label), NotificationManager.IMPORTANCE_DEFAULT)
+                    .apply { setShowBadge(true) }
+            })
+        }
+        settings.registerOnSharedPreferenceChangeListener(preferenceListener)
+    }
+
+    fun activityStarted() {
+        visibleActivities++
+        updatePolling()
+    }
+
+    fun activityStopped() {
+        visibleActivities = (visibleActivities - 1).coerceAtLeast(0)
+        updatePolling()
+    }
+
+    fun playbackChanged(active: Boolean) {
+        if (playing == active) return
+        playing = active
+        updatePolling()
+    }
+
+    fun accountChanged() {
+        scanner.syncAccount()
+        refreshDeviceNotifications()
+        restartChecking(checkSoon = true)
+    }
+
+    private fun restartChecking(checkSoon: Boolean) {
+        polling?.cancel()
+        polling = null
+        if (checkSoon) settings.edit().remove(LAST_CHECK).apply()
+        updatePolling()
+    }
+
+    private fun updatePolling() {
+        if ((!playing && visibleActivities == 0) || UpdateKind.entries.none(::enabled)) {
+            polling?.cancel()
+            polling = null
+            return
+        }
+        if (polling?.isActive == true) return
+        polling = scope.launch {
+            while (isActive) {
+                val interval = settings.getString(INTERVAL, "60")?.toLongOrNull()?.coerceIn(15, 720) ?: 60
+                val intervalMs = TimeUnit.MINUTES.toMillis(interval)
+                val elapsed = System.currentTimeMillis() - settings.getLong(LAST_CHECK, 0)
+                if (elapsed in 0 until intervalMs) delay(intervalMs - elapsed)
+                val changed = withContext(Dispatchers.IO) { scanner.scan() }
+                settings.edit().putLong(LAST_CHECK, System.currentTimeMillis()).apply()
+                for (kind in changed) post(kind, quiet = false)
+                delay(intervalMs)
+            }
+        }
+    }
+
+    internal fun refreshDeviceNotifications() {
+        val active = manager.activeNotifications.mapTo(hashSetOf()) { it.id }
+        for (kind in UpdateKind.entries) {
+            if (notificationId(kind) in active) post(kind, quiet = true)
+        }
+    }
+
+    fun showUnreadOnDevice() {
+        for (kind in UpdateKind.entries) post(kind, quiet = true)
+    }
+
+    val unread = inbox.updates.map { items -> items.count { !it.read } }
+
+    val unreadCount: Int
+        get() = inbox.current().count { !it.read }
+
+    private fun enabled(kind: UpdateKind): Boolean =
+        settings.getBoolean(MASTER, true) && (kind == UpdateKind.PODCAST || BuildConfig.FLAVOR == "play")
+            && settings.getBoolean(kind.preference, true)
+
+    private fun notificationId(kind: UpdateKind) = 4720 + kind.ordinal
+
+    private fun post(kind: UpdateKind, quiet: Boolean) {
+        val unread = inbox.current().filter { it.kind == kind && !it.read }
+        val id = notificationId(kind)
+        if (!enabled(kind) || unread.isEmpty()) {
+            manager.cancel(id)
+            return
+        }
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(app, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED) return
+        if (!manager.areNotificationsEnabled()) return
+        val intent = PendingIntent.getActivity(app, id, Intent(app, ActivityMain::class.java)
+            .setAction(OPEN_INBOX).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val style = NotificationCompat.InboxStyle()
+        unread.take(5).forEach { style.addLine(it.title) }
+        if (unread.size > 5) style.setSummaryText(app.resources.getQuantityString(
+            R.plurals.notification_unread, unread.size, unread.size))
+        val notification = NotificationCompat.Builder(app, kind.channel)
+            .setSmallIcon(R.drawable.ic_notification_bell)
+            .setContentTitle(app.getString(kind.label))
+            .setContentText(unread.first().title)
+            .setStyle(style)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setNumber(unread.size)
+            .setContentIntent(intent)
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(quiet)
+            .build()
+        try {
+            manager.notify(id, notification)
+        } catch (_: SecurityException) {
+            // Notification permission can be revoked while a check is running.
+        }
+    }
+
+    companion object {
+        const val OPEN_INBOX = "net.programmierecke.radiodroid2.OPEN_SUBSCRIPTION_INBOX"
+        const val INTERVAL = "notify_subscription_interval"
+        private const val MASTER = "notify_subscriptions"
+        private const val LAST_CHECK = "notify_subscription_last_check"
+        @Volatile private var instance: SubscriptionNotifications? = null
+
+        @JvmStatic
+        fun get(context: Context): SubscriptionNotifications = instance ?: synchronized(this) {
+            instance ?: SubscriptionNotifications(context.applicationContext as RadioDroidApp).also { instance = it }
+        }
+    }
+}

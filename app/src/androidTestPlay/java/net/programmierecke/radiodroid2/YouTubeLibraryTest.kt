@@ -238,6 +238,43 @@ class YouTubeLibraryTest {
         }
     }
 
+    @Test fun readsSubscribedUploadsAndDistinguishesMusicFromVideo() {
+        val http = OkHttpClient.Builder().addInterceptor { chain ->
+            val request = chain.request()
+            val body = when (request.url.pathSegments.last()) {
+                "subscriptions" -> if (request.url.queryParameter("pageToken") == null)
+                    """{"items":[{"snippet":{"title":"News","resourceId":{"channelId":"news"}}}],"nextPageToken":"more"}"""
+                else """{"items":[{"snippet":{"title":"Artist","resourceId":{"channelId":"music"}}}]}"""
+                "channels" -> {
+                    assertEquals(setOf("music", "news"), request.url.queryParameter("id")!!.split(",").toSet())
+                    """{"items":[{"id":"news","contentDetails":{"relatedPlaylists":{"uploads":"newsUploads"}}}]}"""
+                }
+                "playlistItems" -> {
+                    assertEquals("newsUploads", request.url.queryParameter("playlistId"))
+                    """{"items":[{"contentDetails":{"videoId":"aaaaaaaaaaa"}},{"contentDetails":{"videoId":"bbbbbbbbbbb"}}]}"""
+                }
+                "videos" -> """{"items":[
+                    {"id":"aaaaaaaaaaa","snippet":{"title":"Song","channelTitle":"Artist","categoryId":"10"},"status":{"privacyStatus":"public"}},
+                    {"id":"bbbbbbbbbbb","snippet":{"title":"News","channelTitle":"News","categoryId":"25"},"status":{"privacyStatus":"public"}},
+                    {"id":"ccccccccccc","snippet":{"title":"Private","categoryId":"10"},"status":{"privacyStatus":"private"}}
+                ]}"""
+                else -> error("Unexpected endpoint")
+            }
+            Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK")
+                .body(body.toResponseBody("application/json".toMediaType())).build()
+        }.build()
+        val library = YouTubeLibrary(http)
+        val channels = library.subscribedChannels("test")
+        assertEquals(listOf("music", "news"), channels)
+        val playlist = library.uploadPlaylists(channels, "test").getValue("news")
+        val ids = library.recentUploads(playlist, "test")
+        assertEquals(listOf("aaaaaaaaaaa", "bbbbbbbbbbb"), ids)
+        val uploads = library.uploadDetails(ids.toSet(), "test")
+        assertEquals(listOf("Song", "News"), uploads.map { it.title })
+        assertTrue(uploads[0].music)
+        assertFalse(uploads[1].music)
+    }
+
     @Test fun followsChannelsAndPlaylistPagesAndFiltersMusicLikes() {
         val channel = """{"items":[{"snippet":{"title":"Artist","thumbnails":{"high":{"url":"https://example.com/channel.jpg"}},"resourceId":{"channelId":"ch1"}}}]}"""
         val uploads = """{"items":[{"contentDetails":{"relatedPlaylists":{"uploads":"uploads1"}}}]}"""

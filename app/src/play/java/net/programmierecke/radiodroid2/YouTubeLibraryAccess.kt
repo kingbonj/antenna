@@ -1,6 +1,7 @@
 package net.programmierecke.radiodroid2
 
 import android.accounts.Account
+import android.content.Context
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
@@ -12,11 +13,21 @@ import java.util.concurrent.TimeUnit
 
 internal class YouTubeLibraryAccess(fragment: Fragment) {
     private val model = ViewModelProvider(fragment.requireActivity())[YouTubeAccountViewModel::class.java]
-    private val client = Identity.getAuthorizationClient(fragment.requireContext().applicationContext)
+    private val tokens = YouTubeAccountTokens(fragment.requireContext())
 
     fun observe(fragment: Fragment, changed: (String?) -> Unit) {
         model.state.observe(fragment.viewLifecycleOwner) { changed(it.account) }
     }
+
+    fun token(email: String) = tokens.token(email)
+    fun invalidate(token: String) = tokens.invalidate(token)
+}
+
+internal class YouTubeAccountTokens(context: Context) {
+    private val app = context.applicationContext
+    private val client = Identity.getAuthorizationClient(app)
+
+    fun linkedAccount(): String? = YouTubeAccountViewModel.readLinkedAccount(app)
 
     // These calls run on the library IO dispatcher. Consent is only launched from Settings.
     fun token(email: String): String {

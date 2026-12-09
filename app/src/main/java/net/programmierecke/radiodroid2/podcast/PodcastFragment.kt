@@ -30,6 +30,7 @@ import net.programmierecke.radiodroid2.ActivityMain
 import net.programmierecke.radiodroid2.R
 import net.programmierecke.radiodroid2.RadioDroidApp
 import net.programmierecke.radiodroid2.StationSaveManager
+import net.programmierecke.radiodroid2.SubscriptionNotifications
 import net.programmierecke.radiodroid2.station.DataRadioStation
 import net.programmierecke.radiodroid2.ToolbarSearch
 import net.programmierecke.radiodroid2.Utils
@@ -239,7 +240,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
                 feed = value
                 feedError = false
                 if (requireArguments().getBoolean(ADD_FEED)) {
-                    library.subscribe(value.show)
+                    subscribe(value)
                     requireArguments().putBoolean(ADD_FEED, false)
                 } else if (library.isSubscribed(show)) library.subscribe(value.show)
             },
@@ -327,19 +328,18 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
     private fun toggleSubscription() {
         val show = feed?.show ?: requestedShow ?: return
         if (library.isSubscribed(show)) library.unsubscribe(show)
-        else if (feed != null) library.subscribe(show)
+        else feed?.let(::subscribe)
         render()
     }
 
+    private fun subscribe(feed: PodcastFeed) {
+        SubscriptionNotifications.get(requireContext()).inbox.record("podcast:" + feed.show.feedUrl,
+            feed.episodes.map { it.id }, emptyList())
+        library.subscribe(feed.show)
+    }
+
     private fun openShow(show: PodcastShow, add: Boolean = false) {
-        (requireActivity() as ActivityMain).openPage(PodcastFragment().apply {
-            arguments = Bundle().apply {
-                putString(FEED_URL, show.feedUrl)
-                putString(FEED_TITLE, show.title)
-                putString(FEED_PUBLISHER, show.publisher)
-                putBoolean(ADD_FEED, add)
-            }
-        })
+        (requireActivity() as ActivityMain).openPage(forShow(show, add))
     }
 
     fun downloadsSelected() = pane == Pane.DOWNLOADS
@@ -421,6 +421,15 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
     }
 
     companion object {
+        fun forShow(show: PodcastShow, add: Boolean = false) = PodcastFragment().apply {
+            arguments = Bundle().apply {
+                putString(FEED_URL, show.feedUrl)
+                putString(FEED_TITLE, show.title)
+                putString(FEED_PUBLISHER, show.publisher)
+                putBoolean(ADD_FEED, add)
+            }
+        }
+
         private const val FEED_URL = "feed_url"
         private const val FEED_TITLE = "feed_title"
         private const val FEED_PUBLISHER = "feed_publisher"
