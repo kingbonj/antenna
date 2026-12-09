@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 | Release | Changes |
 | --- | --- |
+| [1.0.15](https://github.com/kingbonj/antenna/releases/tag/v1.0.15) | Added a theme-colored bell to the Notifications row in Settings. |
 | [1.0.14](https://github.com/kingbonj/antenna/releases/tag/v1.0.14) | Configurable podcast, YouTube and YouTube Music subscription alerts, with an unread inbox and Android notification channels. |
 | [1.0.11](https://github.com/kingbonj/antenna/releases/tag/v1.0.11) | Bundled cassette and vinyl illustrations for the YouTube Music library. |
 | [1.0.10](https://github.com/kingbonj/antenna/releases/tag/v1.0.10) | Station filters, podcast sections, YouTube Music and offline audio moved into the toolbar. |

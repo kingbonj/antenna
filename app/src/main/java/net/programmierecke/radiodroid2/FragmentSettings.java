@@ -93,6 +93,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         findPreference("pref_category_startup").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_flight_takeoff));
         findPreference("pref_category_interaction").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon.cmd_gesture_tap));
         findPreference("pref_category_player").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_play));
+        findPreference(NOTIFICATIONS_SETTINGS).setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_notifications));
         findPreference(YOUTUBE_ACCOUNT_SETTINGS).setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_person));
         Preference adBlocking = findPreference(NATIVE_ADBLOCK_SETTINGS);
         adBlocking.setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_block));
