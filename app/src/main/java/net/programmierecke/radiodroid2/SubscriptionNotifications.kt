@@ -20,7 +20,10 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import net.programmierecke.radiodroid2.podcast.PodcastLibrary
 import net.programmierecke.radiodroid2.signals.SignalCheck
 import net.programmierecke.radiodroid2.signals.Signals
 import java.util.concurrent.TimeUnit
@@ -28,6 +31,7 @@ import java.util.concurrent.TimeUnit
 class SubscriptionNotifications private constructor(private val app: RadioDroidApp) {
     internal val inbox = SubscriptionInbox(app)
     private val scanner = SubscriptionScanner(app, inbox)
+    private val subscriptionCheck = Mutex()
     private val settings = PreferenceManager.getDefaultSharedPreferences(app)
     private val manager = app.getSystemService(NotificationManager::class.java)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -102,9 +106,8 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
                 val intervalMs = TimeUnit.MINUTES.toMillis(interval)
                 val elapsed = System.currentTimeMillis() - settings.getLong(LAST_CHECK, 0)
                 if (elapsed in 0 until intervalMs) delay(intervalMs - elapsed)
-                val changed = withContext(Dispatchers.IO) { scanner.scan() }
+                checkSubscriptions()
                 settings.edit().putLong(LAST_CHECK, System.currentTimeMillis()).apply()
-                for (kind in changed) post(kind, quiet = false)
                 delay(intervalMs)
             }
         }
@@ -138,6 +141,25 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
         if (result.expiredFeeds) refreshDeviceNotifications()
         if (result.notified) post(UpdateKind.ARTICLE, quiet = false)
         return result
+    }
+
+    internal suspend fun refreshPodcasts(): Int {
+        val alerts = enabled(UpdateKind.PODCAST)
+        val result = withContext(Dispatchers.IO) { scanner.checkPodcasts(alerts) }
+        PodcastLibrary(app).updateSubscriptions(result.shows)
+        if (result.notified) post(UpdateKind.PODCAST, quiet = false)
+        return result.failures
+    }
+
+    internal suspend fun refreshInbox(): Boolean {
+        val signalsOk = !enabled(UpdateKind.ARTICLE) || checkSignals().failures == 0
+        if (UpdateKind.entries.any { it != UpdateKind.ARTICLE && enabled(it) }) checkSubscriptions()
+        return signalsOk
+    }
+
+    private suspend fun checkSubscriptions() = subscriptionCheck.withLock {
+        val changed = withContext(Dispatchers.IO) { scanner.scan() }
+        for (kind in changed) post(kind, quiet = false)
     }
 
     internal fun refreshDeviceNotifications() {

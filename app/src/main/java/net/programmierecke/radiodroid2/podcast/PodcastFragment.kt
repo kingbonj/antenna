@@ -17,6 +17,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.CancellationException
@@ -36,6 +37,7 @@ import net.programmierecke.radiodroid2.ToolbarSearch
 import net.programmierecke.radiodroid2.Utils
 import net.programmierecke.radiodroid2.players.selector.AudioOutputs
 import net.programmierecke.radiodroid2.sharing.PlaybackShare
+import net.programmierecke.radiodroid2.utils.refreshAtTopOf
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.util.concurrent.TimeUnit
 
@@ -51,6 +53,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
     private lateinit var subscribe: TextView
     private lateinit var feedHeader: View
     private lateinit var rows: RowAdapter
+    private lateinit var swipe: SwipeRefreshLayout
     private var episodeQueue: StationSaveManager? = null
     private var pane = Pane.SUBSCRIPTIONS
     private var results = emptyList<PodcastShow>()
@@ -106,10 +109,12 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         attribution = view.findViewById(R.id.podcastSearchCredit)
         subscribe = view.findViewById(R.id.podcastSubscribe)
         feedHeader = view.findViewById(R.id.podcastFeedHeader)
+        swipe = view.findViewById(R.id.swiperefresh)
         rows = RowAdapter()
         list.adapter = rows
         applyView(coversEnabled())
         list.addItemDecoration(DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL))
+        swipe.refreshAtTopOf(list, ::refreshPage)
 
         val show = requestedShow
         if (show == null) {
@@ -157,7 +162,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         val searching = show == null && query.isNotBlank()
         attribution.isVisible = searching && results.isNotEmpty()
         val busy = networkJob?.isActive == true
-        loading.isVisible = busy && show != null
+        loading.isVisible = busy && show != null && !swipe.isRefreshing
         val downloads = if (show != null || (!searching && pane == Pane.DOWNLOADS)) {
             library.downloads().associateBy { it.episode.id }
         } else emptyMap()
@@ -222,21 +227,39 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         if (searchError && text.isNotBlank()) searchFor(text.trim())
     }
 
-    private fun searchFor(text: String, debounce: Boolean = false) {
-        results = emptyList()
-        searchError = false
-        val locale = resources.configuration.locales[0]
-        request(
-            debounce = debounce,
-            load = { catalog.search(text, locale) },
-            success = { results = it },
-            failure = { searchError = true }
+    private fun refreshPage(): Job {
+        requestedShow?.let { return readFeed(it) }
+        if (query.isNotBlank()) return searchFor(query.trim(), fromSwipe = true)
+        if (pane == Pane.DOWNLOADS) return request(
+            load = { withContext(Dispatchers.IO) { library.states() } },
+            success = { downloadStates = it },
+            failure = { toast(R.string.podcast_refresh_failed) }
+        )
+        return request(
+            load = { SubscriptionNotifications.get(requireContext()).refreshPodcasts() },
+            success = { if (it > 0) toast(R.string.podcast_refresh_failed) },
+            failure = { toast(R.string.podcast_refresh_failed) }
         )
     }
 
-    private fun readFeed(show: PodcastShow) {
+    private fun searchFor(text: String, debounce: Boolean = false, fromSwipe: Boolean = false): Job {
+        if (!fromSwipe) results = emptyList()
+        searchError = false
+        val locale = resources.configuration.locales[0]
+        return request(
+            debounce = debounce,
+            load = { withContext(Dispatchers.IO) { catalog.search(text, locale) } },
+            success = { results = it },
+            failure = {
+                searchError = true
+                if (fromSwipe && results.isNotEmpty()) toast(R.string.podcast_search_error)
+            }
+        )
+    }
+
+    private fun readFeed(show: PodcastShow): Job =
         request(
-            load = { catalog.load(show) },
+            load = { withContext(Dispatchers.IO) { catalog.load(show) } },
             success = { value ->
                 feed = value
                 feedError = false
@@ -250,14 +273,18 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
                 if (feed != null) toast(R.string.podcast_feed_error)
             }
         )
-    }
 
-    private fun <T> request(debounce: Boolean = false, load: () -> T, success: (T) -> Unit, failure: () -> Unit) {
+    private fun <T> request(
+        debounce: Boolean = false,
+        load: suspend () -> T,
+        success: (T) -> Unit,
+        failure: () -> Unit
+    ): Job {
         networkJob?.cancel()
-        networkJob = viewLifecycleOwner.lifecycleScope.launch {
+        val request = viewLifecycleOwner.lifecycleScope.launch {
             if (debounce) delay(350)
             val result = try {
-                withContext(Dispatchers.IO) { load() }
+                load()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -271,7 +298,9 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
             success(result)
             render()
         }
+        networkJob = request
         render()
+        return request
     }
 
     private fun showRow(show: PodcastShow) = Row(show.title, show.publisher,

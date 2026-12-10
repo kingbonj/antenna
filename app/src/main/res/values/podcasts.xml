@@ -16,6 +16,7 @@
     <string name="podcast_no_results">No podcasts found for this search.</string>
     <string name="podcast_search_error">Podcast search is unavailable. Try again or add a podcast by RSS URL.</string>
     <string name="podcast_feed_error">Couldn’t load the podcast feed. Check the URL and connection, then tap Refresh.</string>
+    <string name="podcast_refresh_failed">Couldn’t refresh everything. Showing saved podcast information.</string>
     <string name="podcast_no_episodes">This feed has no audio episodes.</string>
     <string name="podcast_no_subscriptions">No subscriptions yet. Search for a podcast or add its RSS URL.</string>
     <string name="podcast_no_downloads">Downloaded episodes will appear here for offline playback.</string>

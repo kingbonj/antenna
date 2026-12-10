@@ -17,6 +17,7 @@ import androidx.test.uiautomator.Until;
 
 import net.programmierecke.radiodroid2.players.PlayState;
 import net.programmierecke.radiodroid2.podcast.PodcastLibrary;
+import net.programmierecke.radiodroid2.podcast.PodcastShow;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.tests.CustomTestRunner;
@@ -56,9 +57,10 @@ public class PodcastFlowsTest {
     @Test
     public void searchingStatusIsSeparateFromQuery() {
         CustomTestRunner runner = (CustomTestRunner) InstrumentationRegistry.getInstrumentation();
+        AtomicReference<String> title = new AtomicReference<>("Test show");
         runner.setCustomRequestDispatcher(path -> !path.startsWith("/search") ? null
                 : new MockResponse().setBodyDelay(5, TimeUnit.SECONDS)
-                        .setBody("{\"results\":[{\"collectionName\":\"Test show\","
+                        .setBody("{\"results\":[{\"collectionName\":\"" + title.get() + "\","
                                 + "\"feedUrl\":\"https://example.org/feed\"}]}"));
         try {
             activityRule.launchActivity(null);
@@ -78,11 +80,13 @@ public class PodcastFlowsTest {
             find(By.text("Test show"));
             assertFalse(ui.hasObject(label(R.string.podcast_searching)));
             assertFalse(ui.hasObject(control("podcastTabs")));
-            find(By.text("Test show")).click();
+            title.set("Refreshed show");
+            pullToRefresh();
+            find(By.text("Refreshed show")).click();
             find(control("podcastFeedHeader"));
             assertFalse(ui.hasObject(control("action_search")));
             ui.pressBack();
-            find(By.text("Test show"));
+            find(By.text("Refreshed show"));
             assertEquals("audio", find(control("search_src_text")).getText());
             ui.pressBack();
             assertTrue(ui.wait(Until.gone(control("search_src_text")), 5000));
@@ -90,6 +94,48 @@ public class PodcastFlowsTest {
             find(By.text(app.getString(R.string.podcast_downloads))).click();
         } finally {
             runner.setCustomRequestDispatcher(null);
+        }
+    }
+
+    private void pullToRefresh() {
+        Rect bounds = find(control("swiperefresh")).getVisibleBounds();
+        assertTrue(ui.swipe(bounds.centerX(), bounds.top + bounds.height() / 6,
+                bounds.centerX(), bounds.bottom - bounds.height() / 6, 35));
+    }
+
+    @Test
+    public void pullToRefreshReloadsSubscriptionsAndEpisodesWithAlertsOff() {
+        String path = "/podcast-pull-test.xml";
+        String url = "https://example.org" + path;
+        PodcastShow old = new PodcastShow("Before refresh", url, "", "");
+        PodcastLibrary library = new PodcastLibrary(app);
+        AtomicReference<String> episode = new AtomicReference<>("Before episode refresh");
+        CustomTestRunner runner = (CustomTestRunner) InstrumentationRegistry.getInstrumentation();
+        var preferences = androidx.preference.PreferenceManager.getDefaultSharedPreferences(app);
+        boolean alerts = preferences.getBoolean("notify_podcasts", true);
+        String section = preferences.getString("signals_section", null);
+        preferences.edit().putBoolean("notify_podcasts", false).putString("signals_section", "podcasts").commit();
+        library.subscribe(old);
+        runner.setCustomRequestDispatcher(request -> !path.equals(request) ? null
+                : new MockResponse().setHeader("Content-Type", "application/rss+xml")
+                    .setBody("<rss><channel><title>After refresh</title>"
+                            + "<item><guid>1</guid><title>" + episode.get() + "</title>"
+                            + "<enclosure url='https://example.org/audio.mp3' type='audio/mpeg'/></item>"
+                            + "</channel></rss>"));
+        try {
+            activityRule.launchActivity(null);
+            find(control("nav_item_podcasts")).click();
+            find(By.text("Before refresh"));
+            pullToRefresh();
+            find(By.text("After refresh")).click();
+            find(By.text("Before episode refresh"));
+            episode.set("After episode refresh");
+            pullToRefresh();
+            find(By.text("After episode refresh"));
+        } finally {
+            runner.setCustomRequestDispatcher(null);
+            library.unsubscribe(old);
+            preferences.edit().putBoolean("notify_podcasts", alerts).putString("signals_section", section).commit();
         }
     }
 

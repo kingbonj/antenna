@@ -39,6 +39,57 @@ class YouTubeLibraryTest {
     @get:Rule val temp = TemporaryFolder()
     @get:Rule val activity = ActivityTestRule(ActivityMain::class.java, false, false)
 
+    @Test fun pullToRefreshRetriesTheCurrentVideoAndMusicSearch() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+        val previous = prefs.getString("youtube_section", null)
+        // Initialize the production downloader before replacing it for this test.
+        net.programmierecke.radiodroid2.youtube.YouTubeAudio.fromLink("https://youtu.be/dQw4w9WgXcQ")
+        val original = org.schabi.newpipe.extractor.NewPipe.getDownloader()
+        val calls = java.util.concurrent.atomic.AtomicInteger()
+        val ui = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        val text = "refresh test query"
+        fun control(id: String) = requireNotNull(ui.wait(Until.findObject(By.res(app.packageName, id)), 12000))
+        fun assertSearchFailed(section: String) = assertTrue("$section search should finish with the test error",
+            ui.wait(Until.hasObject(By.text(app.getString(R.string.youtube_search_failed))), 12000))
+        prefs.edit().putString("youtube_section", "video").commit()
+        org.schabi.newpipe.extractor.NewPipe.init(object : org.schabi.newpipe.extractor.downloader.Downloader() {
+            override fun execute(request: org.schabi.newpipe.extractor.downloader.Request):
+                org.schabi.newpipe.extractor.downloader.Response {
+                calls.incrementAndGet()
+                throw java.io.IOException("Offline test response")
+            }
+        })
+        try {
+            activity.launchActivity(null)
+            control("nav_item_youtube").click()
+            control("action_search").click()
+            control("search_src_text").text = text
+            for (section in listOf("video", "music")) {
+                if (section == "music") {
+                    control("media_navigation").click()
+                    requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.youtube_music))), 8000)).click()
+                }
+                assertSearchFailed(section)
+                assertEquals(section, prefs.getString("youtube_section", null))
+                val before = calls.get()
+                val bounds = control("swiperefresh").visibleBounds
+                assertTrue(ui.swipe(bounds.centerX(), bounds.top + bounds.height() / 6,
+                    bounds.centerX(), bounds.bottom - bounds.height() / 6, 35))
+                val deadline = android.os.SystemClock.elapsedRealtime() + 8000
+                while (calls.get() == before && android.os.SystemClock.elapsedRealtime() < deadline) {
+                    android.os.SystemClock.sleep(100)
+                }
+                assertTrue("Swipe should retry the search in $section mode", calls.get() > before)
+                assertSearchFailed(section)
+                assertEquals(text, control("search_src_text").text)
+            }
+        } finally {
+            org.schabi.newpipe.extractor.NewPipe.init(original)
+            prefs.edit().putString("youtube_section", previous).commit()
+        }
+    }
+
     @Test fun allYouTubeMixesVideosAndSongsAndShowsSignedOutSearch() {
         fun track(id: String) = DataRadioStation().apply { StationUuid = id }
         val video = track("video")

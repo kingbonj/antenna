@@ -7,15 +7,21 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import net.programmierecke.radiodroid2.podcast.PodcastFragment
 import net.programmierecke.radiodroid2.podcast.PodcastShow
 import net.programmierecke.radiodroid2.signals.SignalArticleFragment
+import net.programmierecke.radiodroid2.utils.refreshAtTopOf
 import net.programmierecke.radiodroid2.youtube.YouTubeAudio
 
 class SubscriptionInboxFragment : Fragment(R.layout.fragment_subscription_inbox) {
@@ -43,6 +49,18 @@ class SubscriptionInboxFragment : Fragment(R.layout.fragment_subscription_inbox)
         }
         list.layoutManager = LinearLayoutManager(requireContext())
         list.adapter = adapter
+        view.findViewById<SwipeRefreshLayout>(R.id.swiperefresh).refreshAtTopOf(list) {
+            viewLifecycleOwner.lifecycleScope.launch {
+                val complete = try {
+                    notifications.refreshInbox()
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    false
+                }
+                if (!complete) Toast.makeText(requireContext(), R.string.notify_refresh_failed, Toast.LENGTH_SHORT).show()
+            }
+        }
         markAll.setOnClickListener {
             inbox.markRead()
             notifications.refreshDeviceNotifications()

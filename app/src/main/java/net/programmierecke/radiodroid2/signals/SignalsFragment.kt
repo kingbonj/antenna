@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.CheckBox
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.PopupMenu
@@ -22,11 +23,15 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,6 +45,7 @@ import net.programmierecke.radiodroid2.podcast.PodcastFragment
 import net.programmierecke.radiodroid2.podcast.PodcastLibrary
 import net.programmierecke.radiodroid2.podcast.PodcastShow
 import net.programmierecke.radiodroid2.sharing.PlaybackShare
+import net.programmierecke.radiodroid2.utils.refreshAtTopOf
 import java.util.concurrent.TimeUnit
 
 class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
@@ -56,9 +62,11 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     private lateinit var unread: TextView
     private lateinit var older: View
     private lateinit var progress: View
+    private lateinit var swipe: SwipeRefreshLayout
     private lateinit var searchTabs: TabLayout
     private lateinit var feedControls: View
     private lateinit var removeFeeds: View
+    private lateinit var saveTopicButton: TextView
     private var query = ""
     private var selectedFeed: String? = null
     private var unreadOnly = false
@@ -71,6 +79,10 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     val savedSelected: Boolean get() = arguments?.getBoolean(SAVED) == true
     val allSelected: Boolean get() = arguments?.getBoolean(ALL) == true
     val managementSelected: Boolean get() = arguments?.getBoolean(MANAGE) == true
+    private val topicsSelected: Boolean get() = arguments?.getBoolean(TOPICS) == true
+    private val topicId: Long get() = arguments?.getLong(TOPIC_ID) ?: 0L
+    val topicMode: Boolean get() = topicsSelected || topicId != 0L
+    val topicTitle: String? get() = arguments?.getString(TOPIC_TITLE)
 
     private val importFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) work {
@@ -97,6 +109,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         unread = view.findViewById(R.id.signalsUnread)
         older = view.findViewById(R.id.signalsOlder)
         progress = view.findViewById(R.id.signalsProgress)
+        swipe = view.findViewById(R.id.swiperefresh)
         feedControls = view.findViewById(R.id.signalsFeedControls)
         searchTabs = view.findViewById(R.id.signalsSearchTabs)
         val pages = if (allSelected) SearchPage.entries else SearchPage.entries.take(2)
@@ -119,11 +132,14 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         view.findViewById<View>(R.id.signalsManageAdd).setOnClickListener { addFeed() }
         removeFeeds = view.findViewById(R.id.signalsManageRemove)
         removeFeeds.setOnClickListener { removeSelectedFeeds() }
+        saveTopicButton = view.findViewById(R.id.signalsSaveTopic)
+        saveTopicButton.setOnClickListener { editTopic(null) }
         adapter = SignalRows()
-        view.findViewById<RecyclerView>(R.id.signalsList).apply {
+        val list = view.findViewById<RecyclerView>(R.id.signalsList).apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = this@SignalsFragment.adapter
         }
+        swipe.refreshAtTopOf(list, ::refreshPage)
         choose.isVisible = !savedSelected
         choose.setOnClickListener { chooseFeed() }
         choose.setOnLongClickListener {
@@ -142,7 +158,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                 model.changes.collect { render() }
             }
         }
-        if (!savedSelected && !managementSelected) viewLifecycleOwner.lifecycleScope.launch {
+        if (!savedSelected && !managementSelected && !topicMode) viewLifecycleOwner.lifecycleScope.launch {
             model.refreshDirectory(force = false)
         }
         if (savedInstanceState == null) arguments?.getString(SHARED)?.let { preview(it) }
@@ -163,6 +179,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         allSelected -> R.string.signals_search_all
         else -> R.string.signals_search
     }
+    override fun isSearchAvailable() = !topicsSelected
     override fun getSearchQuery() = query
     override fun onSearchChanged(text: String) {
         if (text == query) return
@@ -181,32 +198,166 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         if (!savedSelected && !managementSelected && address.isNotEmpty()) preview(address) else render()
     }
 
-    fun addFeed() {
+    fun addFeed() = addressDialog(R.string.signals_add_feed, R.string.signals_feed_url) { address ->
+        preview(address)
+    }
+
+    fun watchPage() = addressDialog(R.string.signals_watch_page, R.string.signals_watch_address) { address ->
+        previewPage(address)
+    }
+
+    private fun addressDialog(title: Int, hint: Int, onAccepted: (String) -> Unit) {
         val input = EditText(requireContext()).apply {
-            hint = getString(R.string.signals_feed_url)
+            setHint(hint)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
             setSingleLine()
         }
-        val dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.signals_add_feed)
+        val dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(title)
             .setView(input).setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.signals_preview, null).create()
         dialog.setOnShowListener {
             dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val url = SignalFeedClient.address(input.text.toString())
-                if (url.isEmpty()) input.error = getString(R.string.signals_invalid_url)
+                val address = SignalFeedClient.address(input.text.toString())
+                if (address.isEmpty()) input.error = getString(R.string.signals_invalid_url)
                 else {
                     dialog.dismiss()
-                    preview(url)
+                    onAccepted(address)
                 }
             }
         }
         dialog.show()
     }
 
-    fun refresh() = work {
-        val result = notifications.checkSignals(only = selectedFeed)
-        if (result.failures > 0) toast(getString(R.string.signals_refresh_partial))
-        else toast(getString(R.string.signals_checked))
+    private fun previewPage(url: String) = work {
+        val page = model.previewPage(url)
+        if (page == null || page.choices.isEmpty()) {
+            toast(getString(R.string.signals_watch_empty))
+            return@work
+        }
+        val choices = page.choices.map { it.text.lineSequence().take(2).joinToString(" · ").take(150) }
+        MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.signals_watch_choose_section)
+            .setItems(choices.toTypedArray()) { _, index -> confirmWatch(page, page.choices[index]) }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    private fun confirmWatch(page: PagePreview, choice: PageChoice) {
+        MaterialAlertDialogBuilder(requireContext()).setTitle(page.title)
+            .setMessage(getString(R.string.signals_watch_page_hint) + "\n\n" + choice.text.take(6000))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.signals_watch_follow) { _, _ ->
+                work {
+                    val source = model.subscribePage(page, choice, page.title)
+                    notifications.signalsChanged()
+                    if (managementSelected) render() else openFeed(source)
+                }
+            }.show()
+    }
+
+    private fun editTopic(existing: SignalTopic?) = work {
+        val sources = withContext(Dispatchers.IO) { model.store.subscriptions().map { it.source } }
+        val context = requireContext()
+        val form = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            val padding = (context.resources.displayMetrics.density * 20).toInt()
+            setPadding(padding, padding / 2, padding, padding)
+        }
+        fun textField(label: Int, value: String) = EditText(context).apply {
+            setHint(label)
+            setSingleLine()
+            setText(value)
+            form.addView(this)
+        }
+        fun checkbox(label: Int, checked: Boolean) = CheckBox(context).apply {
+            setText(label)
+            isChecked = checked
+            minHeight = (context.resources.displayMetrics.density * 48).toInt()
+            form.addView(this)
+        }
+        val initial = existing?.query ?: query.trim()
+        val name = textField(R.string.signals_topic_name, existing?.title ?: initial)
+        val words = textField(R.string.signals_topic_keywords, initial)
+        val exclude = textField(R.string.signals_topic_exclusions, existing?.exclude.orEmpty()).apply {
+            id = R.id.signalsTopicExclude
+        }
+        form.addView(TextView(context).apply { setText(R.string.signals_topic_keywords_hint) })
+        var source = existing?.source ?: selectedFeed.orEmpty()
+        val scope = MaterialButton(context, null, com.google.android.material.R.attr.borderlessButtonStyle)
+        fun labelScope() {
+            scope.text = if (source.isBlank()) getString(R.string.signals_all_feeds)
+                else sources.firstOrNull { it.url == source }?.title ?: getString(R.string.signals_topic_missing_source)
+        }
+        labelScope()
+        scope.setOnClickListener {
+            val labels = listOf(getString(R.string.signals_all_feeds)) + sources.map { it.title }
+            MaterialAlertDialogBuilder(context).setTitle(R.string.signals_feeds)
+                .setItems(labels.toTypedArray()) { _, index ->
+                    source = sources.getOrNull(index - 1)?.url.orEmpty()
+                    labelScope()
+                }.setNegativeButton(android.R.string.cancel, null).show()
+        }
+        form.addView(scope)
+        val alerts = checkbox(R.string.signals_topic_alert, existing?.alerts == true)
+        val save = checkbox(R.string.signals_topic_offline, existing?.autoSave == true)
+        val group = checkbox(R.string.signals_topic_group, existing?.groupStories ?: true)
+        val dialog = MaterialAlertDialogBuilder(context)
+            .setTitle(if (existing == null) R.string.signals_topic_save else R.string.signals_topic_edit)
+            .setView(ScrollView(context).apply { addView(form) }).setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.signals_topic_save, null).create()
+        dialog.setOnShowListener {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val keywords = words.text.toString().trim().take(200)
+                if (SignalStore.searchWords(keywords).isEmpty()) {
+                    words.error = getString(R.string.signals_topic_require_keywords)
+                    return@setOnClickListener
+                }
+                val topic = SignalTopic(existing?.id ?: 0, name.text.toString().trim().take(120).ifBlank { keywords },
+                    keywords, exclude.text.toString().trim().take(200), source, alerts.isChecked, save.isChecked, group.isChecked)
+                dialog.dismiss()
+                work {
+                    val id = withContext(Dispatchers.IO) { model.store.saveTopic(topic) }
+                    model.changed()
+                    if (existing == null && !topicsSelected && id > 0) host.openPage(forTopic(topic.copy(id = id)))
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun removeTopic(topic: SignalTopic) {
+        MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.signals_topic_delete)
+            .setMessage(getString(R.string.signals_topic_delete_message, topic.title))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.signals_topic_delete) { _, _ ->
+                work {
+                    withContext(Dispatchers.IO) { model.store.deleteTopic(topic.id) }
+                    model.changed()
+                }
+            }.show()
+    }
+
+    private fun refreshPage(): Job {
+        if (savedSelected || managementSelected || topicsSelected) return render()
+        return when (displayedPage()) {
+            SearchPage.FEEDS -> refreshDirectory()
+            SearchPage.PODCASTS -> render()
+            SearchPage.ARTICLES -> refreshArticles(
+                includePodcasts = allSelected && selectedFeed == null && query.isBlank() && !searchFocused && !unreadOnly
+            )
+        }
+    }
+
+    fun refresh() = refreshArticles(includePodcasts = false)
+
+    private fun refreshArticles(includePodcasts: Boolean) = work {
+        val feed = selectedFeed ?: withContext(Dispatchers.IO) {
+            model.store.topic(topicId)?.source?.takeIf(String::isNotEmpty)
+        }
+        val failures = coroutineScope {
+            val podcastFailures = if (includePodcasts) async { notifications.refreshPodcasts() } else null
+            notifications.checkSignals(only = feed).failures + (podcastFailures?.await() ?: 0)
+        }
+        render().join()
+        toast(getString(if (failures > 0) R.string.signals_refresh_partial else R.string.signals_checked))
     }
 
     fun browse() {
@@ -216,6 +367,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
 
     fun refreshDirectory() = work {
         val refreshed = model.refreshDirectory(force = true)
+        render().join()
         toast(getString(if (refreshed) R.string.signals_directory_updated else R.string.signals_directory_retained))
     }
 
@@ -341,7 +493,9 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     private fun preview(url: String) = work {
         val found = model.discover(url)
         when (found.size) {
-            0 -> toast(getString(R.string.signals_no_feeds))
+            0 -> MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.signals_no_feeds)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.signals_watch_page) { _, _ -> previewPage(url) }.show()
             1 -> previewFeed(found.first())
             else -> MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.signals_choose_feed)
                 .setItems(found.map { it.source.title.ifBlank { it.source.url } }.toTypedArray()) { _, index ->
@@ -408,20 +562,24 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         dialog.show()
     }
 
-    private fun render(debounce: Boolean = false) {
+    private fun displayedPage(): SearchPage = when {
+        savedSelected || topicMode -> SearchPage.ARTICLES
+        searchFocused || query.isNotBlank() -> searchPage
+        directoryBrowse -> SearchPage.FEEDS
+        else -> SearchPage.ARTICLES
+    }
+
+    private fun render(debounce: Boolean = false): Job {
         renderJob?.cancel()
         val term = query.trim()
         val feed = selectedFeed
         val searching = searchFocused || term.isNotEmpty()
-        val page = when {
-            savedSelected -> SearchPage.ARTICLES
-            searching -> searchPage
-            directoryBrowse -> SearchPage.FEEDS
-            else -> SearchPage.ARTICLES
-        }
+        val page = displayedPage()
         val manager = managementSelected
-        searchTabs.isVisible = searching && !savedSelected && !manager
-        feedControls.isVisible = !manager && page == SearchPage.ARTICLES
+        searchTabs.isVisible = searching && !savedSelected && !manager && !topicMode
+        feedControls.isVisible = !manager && !topicMode && page == SearchPage.ARTICLES
+        saveTopicButton.isVisible = topicsSelected || (!topicMode && !manager && !savedSelected &&
+            page == SearchPage.ARTICLES && SignalStore.searchWords(term).isNotEmpty())
         older.isVisible = false
         val saved = savedSelected
         val filter = unreadOnly
@@ -430,8 +588,25 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         val signals = model
         val podcasts = PodcastLibrary(requireContext())
         val relatedSearch = prefs.getBoolean("signals_related_search", false)
-        renderJob = viewLifecycleOwner.lifecycleScope.launch {
+        val job = viewLifecycleOwner.lifecycleScope.launch {
             if (debounce) delay(180)
+            if (topicsSelected) {
+                val topics = withContext(Dispatchers.IO) { signals.store.topics() }
+                showRows(topics.map { topic ->
+                    SignalRow(topic.title, topic.query, false, { host.openPage(forTopic(topic)) },
+                        listOf(R.string.signals_topic_edit to { editTopic(topic) },
+                            R.string.signals_topic_delete to { removeTopic(topic) }))
+                }, R.string.signals_topic_empty)
+                return@launch
+            }
+            if (topicId != 0L) {
+                val topic = withContext(Dispatchers.IO) { signals.store.topic(topicId) }
+                val articles = if (topic == null) emptyList() else withContext(Dispatchers.IO) {
+                    signals.store.articles(null, saved = false, query = term, topic = topic)
+                }
+                showRows(articleRows(articles, canGroup = topic?.groupStories == true), R.string.signals_topic_matches_empty)
+                return@launch
+            }
             if (manager) {
                 val subscriptions = withContext(Dispatchers.IO) { signals.store.subscriptions() }
                 removeFeeds.isEnabled = subscriptions.isNotEmpty()
@@ -450,10 +625,11 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                 }
                 showRows(sources.map { source ->
                     val subscribed = source.url in followed
+                    val address = if (source.url.startsWith(PageWatch.PREFIX)) source.site else source.url
                     SignalRow(source.title, if (subscribed) getString(R.string.signals_following)
-                        else source.topic.ifBlank { source.url }, false,
+                        else source.topic.ifBlank { address }, false,
                         { if (subscribed) openFeed(source.url) else preview(source.url) },
-                        listOf(R.string.playback_share to { PlaybackShare.show(requireContext(), source.title, source.url) }))
+                        listOf(R.string.playback_share to { PlaybackShare.show(requireContext(), source.title, address) }))
                 }, R.string.signals_no_matching_feeds)
                 return@launch
             }
@@ -518,6 +694,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                 else -> R.string.signals_empty
             }, failed)
         }
+        renderJob = job
+        return job
     }
 
     private fun showRows(rows: List<SignalRow>, message: Int, showMessage: Boolean = false) {
@@ -545,7 +723,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             val date = DateUtils.formatDateTime(requireContext(), it, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR)
             getString(R.string.signals_expiry_date, date)
         }
-        return SignalRow(source.title, listOfNotNull(source.site.ifBlank { source.url }, expiry).joinToString(" · "),
+        val kind = if (source.url.startsWith(PageWatch.PREFIX)) getString(R.string.signals_watch_source) else null
+        return SignalRow(source.title, listOfNotNull(kind, source.site.ifBlank { source.url }, expiry).joinToString(" · "),
             false, { configureFeed(source.url) }, remove = { confirmUnsubscribe(source) })
     }
 
@@ -590,10 +769,10 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         }
     }
 
-    private fun work(action: suspend () -> Unit) {
-        if (operation?.isActive == true) return
-        operation = viewLifecycleOwner.lifecycleScope.launch {
-            progress.isVisible = true
+    private fun work(action: suspend () -> Unit): Job {
+        operation?.takeIf { it.isActive }?.let { return it }
+        val job = viewLifecycleOwner.lifecycleScope.launch {
+            progress.isVisible = !swipe.isRefreshing
             try {
                 action()
             } catch (error: Exception) {
@@ -603,6 +782,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                 progress.isVisible = false
             }
         }
+        operation = job
+        return job
     }
 
     private fun toast(message: String) = Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
@@ -617,6 +798,9 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         private const val SEARCH_PAGE = "search_page"
         private const val ALL = "all"
         private const val MANAGE = "manage"
+        private const val TOPICS = "topics"
+        private const val TOPIC_ID = "topic_id"
+        private const val TOPIC_TITLE = "topic_title"
 
         @JvmStatic fun forSection(saved: Boolean) = SignalsFragment().apply {
             arguments = Bundle().apply { putBoolean(SAVED, saved) }
@@ -624,6 +808,17 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
 
         @JvmStatic fun forAll() = SignalsFragment().apply {
             arguments = Bundle().apply { putBoolean(ALL, true) }
+        }
+
+        @JvmStatic fun forTopics() = SignalsFragment().apply {
+            arguments = Bundle().apply { putBoolean(TOPICS, true) }
+        }
+
+        private fun forTopic(topic: SignalTopic) = SignalsFragment().apply {
+            arguments = Bundle().apply {
+                putLong(TOPIC_ID, topic.id)
+                putString(TOPIC_TITLE, topic.title)
+            }
         }
 
         private fun forManagement() = SignalsFragment().apply {

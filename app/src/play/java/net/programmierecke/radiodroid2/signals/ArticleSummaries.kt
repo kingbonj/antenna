@@ -12,18 +12,6 @@ import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 
 internal object ArticleSummaries {
-    suspend fun available(context: Context): Boolean = withContext(Dispatchers.IO) {
-        if (Build.VERSION.SDK_INT < 26) return@withContext false
-        runCatching {
-            val client = client(context)
-            try {
-                client.checkFeatureStatus().get(5, TimeUnit.SECONDS) == FeatureStatus.AVAILABLE
-            } finally {
-                client.close()
-            }
-        }.getOrDefault(false)
-    }
-
     suspend fun summarize(context: Context, article: String): String? = withContext(Dispatchers.IO) {
         if (Build.VERSION.SDK_INT < 26) return@withContext null
         runCatching {

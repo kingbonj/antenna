@@ -4,15 +4,21 @@ import androidx.preference.PreferenceManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import net.programmierecke.radiodroid2.podcast.PodcastCatalog
 import net.programmierecke.radiodroid2.podcast.PodcastLibrary
+import net.programmierecke.radiodroid2.podcast.PodcastShow
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
 internal class SubscriptionScanner(private val app: RadioDroidApp, private val inbox: SubscriptionInbox) {
+    data class PodcastCheck(val shows: List<PodcastShow>, val failures: Int, val notified: Boolean)
+
     private val settings = PreferenceManager.getDefaultSharedPreferences(app)
     private val tokens by lazy { YouTubeAccountTokens(app) }
     private val youtube = YouTubeLibrary()
+    private val podcastLock = Mutex()
 
     fun syncAccount() {
         val account = tokens.linkedAccount()
@@ -25,23 +31,38 @@ internal class SubscriptionScanner(private val app: RadioDroidApp, private val i
 
     suspend fun scan(): Set<UpdateKind> {
         val changed = mutableSetOf<UpdateKind>()
-        if (enabled(UpdateKind.PODCAST)) {
-            val catalog = PodcastCatalog(app.httpClient.newBuilder().callTimeout(25, TimeUnit.SECONDS).build())
-            for (show in PodcastLibrary(app).subscriptions()) {
-                currentCoroutineContext().ensureActive()
-                val feed = attempt { catalog.load(show) } ?: continue
-                currentCoroutineContext().ensureActive()
-                val episodes = feed.episodes.map {
-                    SubscriptionUpdate(it.id, UpdateKind.PODCAST, it.title, it.show.title, it.show.feedUrl)
-                }
-                changed += inbox.record("podcast:" + show.feedUrl, episodes.map { it.id }, episodes)
-            }
-        }
+        if (enabled(UpdateKind.PODCAST) && checkPodcasts(alerts = true).notified) changed += UpdateKind.PODCAST
 
         if (enabled(UpdateKind.VIDEO) || enabled(UpdateKind.MUSIC)) {
             attempt { scanYouTube(changed) }
         }
         return changed
+    }
+
+    suspend fun checkPodcasts(alerts: Boolean): PodcastCheck = podcastLock.withLock {
+        val catalog = PodcastCatalog(app.httpClient.newBuilder().callTimeout(25, TimeUnit.SECONDS).build())
+        val shows = mutableListOf<PodcastShow>()
+        var failures = 0
+        var notified = false
+        for (show in PodcastLibrary(app).subscriptions()) {
+            currentCoroutineContext().ensureActive()
+            val feed = attempt { catalog.load(show) }
+            if (feed == null) {
+                failures++
+                continue
+            }
+            currentCoroutineContext().ensureActive()
+            shows += feed.show
+            if (alerts) {
+                val episodes = feed.episodes.map {
+                    SubscriptionUpdate(it.id, UpdateKind.PODCAST, it.title, it.show.title, it.show.feedUrl)
+                }
+                if (inbox.record("podcast:" + show.feedUrl, episodes.map { it.id }, episodes).isNotEmpty()) {
+                    notified = true
+                }
+            }
+        }
+        PodcastCheck(shows, failures, notified)
     }
 
     private suspend fun scanYouTube(changed: MutableSet<UpdateKind>) {

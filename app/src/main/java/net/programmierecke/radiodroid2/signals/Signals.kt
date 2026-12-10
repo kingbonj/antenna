@@ -3,6 +3,7 @@ package net.programmierecke.radiodroid2.signals
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Uri
+import android.text.TextUtils
 import android.util.AtomicFile
 import android.util.Base64
 import android.util.Xml
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import net.programmierecke.radiodroid2.R
 import net.programmierecke.radiodroid2.RadioDroidApp
 import net.programmierecke.radiodroid2.SubscriptionInbox
 import net.programmierecke.radiodroid2.SubscriptionNotifications
@@ -54,6 +56,13 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
     fun changed() = changes.update { it + 1 }
 
     suspend fun discover(url: String) = withContext(Dispatchers.IO) { client.discover(url) }
+
+    suspend fun previewPage(url: String) = withContext(Dispatchers.IO) { client.previewPage(url) }
+
+    suspend fun subscribePage(preview: PagePreview, choice: PageChoice, title: String): String =
+        withContext(Dispatchers.IO) {
+            store.subscribePage(preview, choice, title, defaultExpiry()).also { changed() }
+        }
 
     suspend fun subscribe(feed: SignalFeed): Boolean = withContext(Dispatchers.IO) {
         store.subscribe(feed, expiresAt = defaultExpiry()).also { if (it) changed() }
@@ -96,17 +105,19 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
                 for (source in due) {
                     currentCoroutineContext().ensureActive()
                     val url = source.source.url
-                    val feed = try {
-                        client.fetch(url, source.etag, source.modified)
+                    val result = try {
+                        fetch(source, now)
                     } catch (error: IOException) {
                         failures++
                         store.failed(source, (error as? FeedHttpError)?.retryAfterMs ?: 0)
                         continue
                     }
                     currentCoroutineContext().ensureActive()
-                    val added = store.checked(url, feed, alerts)
-                    if (prefs.getBoolean(AUTO_SAVE, false) && canDownload()) {
-                        for (id in added.take(3)) {
+                    val (added, topicSaves) = store.checked(url, result.feed, alerts, result.snapshot)
+                    val automaticSaves = if (prefs.getBoolean(AUTO_SAVE, false)) added.take(3) else emptyList()
+                    val toSave = topicSaves + automaticSaves
+                    if (toSave.isNotEmpty() && canDownload()) {
+                        for (id in toSave) {
                             currentCoroutineContext().ensureActive()
                             save(id, pin = null)
                         }
@@ -140,6 +151,34 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
         return maxOf(feed.retryAt, feed.lastSuccess + TimeUnit.MINUTES.toMillis(minutes.toLong()))
     }
 
+    private data class RefreshResult(val feed: SignalFeed?, val snapshot: String? = null)
+
+    private fun fetch(subscription: SignalSubscription, now: Long): RefreshResult {
+        val source = subscription.source
+        if (!source.url.startsWith(PageWatch.PREFIX)) {
+            return RefreshResult(client.fetch(source.url, subscription.etag, subscription.modified))
+        }
+        val watch = store.pageWatch(source.url) ?: throw IOException("Missing page watch")
+        val page = client.fetchPage(watch, subscription.etag, subscription.modified) ?: return RefreshResult(null)
+        val changes = SignalPageWatch.diff(watch.text, page.text)
+        val entries = if (changes.changed) listOf(pageUpdate(source, watch, page, changes, now)) else emptyList()
+        return RefreshResult(SignalFeed(source, entries, etag = page.etag, modified = page.modified), page.text)
+    }
+
+    private fun pageUpdate(source: SignalSource, watch: PageWatch, page: PageSnapshot, changes: PageDiff, now: Long): SignalEntry {
+        val sections = listOf(
+            app.getString(R.string.signals_watch_added) to changes.added,
+            app.getString(R.string.signals_watch_removed) to changes.removed
+        ).filter { it.second.isNotEmpty() }
+        val html = sections.joinToString("") { (heading, lines) ->
+            "<h3>${TextUtils.htmlEncode(heading)}</h3><ul>" +
+                lines.joinToString("") { "<li>${TextUtils.htmlEncode(it)}</li>" } + "</ul>"
+        }
+        val text = sections.joinToString("\n\n") { (heading, lines) -> "$heading\n${lines.joinToString("\n")}" }
+        return SignalEntry(SignalFeedClient.hash("$now\n${watch.text}\n${page.text}"),
+            app.getString(R.string.signals_watch_update, source.title), watch.url, now, html, text)
+    }
+
     suspend fun saved(id: String): OfflineArticle? = withContext(Dispatchers.IO) {
         archiveLock.withLock {
             runCatching { gson.fromJson(offlineFile(id).readFully().decodeToString(), OfflineArticle::class.java) }.getOrNull()
@@ -149,7 +188,7 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
     suspend fun save(id: String, pin: Boolean?): Boolean = withContext(Dispatchers.IO) {
         val article = store.article(id) ?: return@withContext false
         val network = canDownload()
-        val full = if (network && article.url.isNotEmpty() && prefs.getBoolean(FULL_ARTICLE, false)) {
+        val full = if (network && !article.isPageUpdate && article.url.isNotEmpty() && prefs.getBoolean(FULL_ARTICLE, false)) {
             runCatching { client.fullArticle(article.url) }.getOrNull()?.takeIf { it.second.length > article.text.length }
         } else null
         val text = full?.second ?: article.text
@@ -310,6 +349,7 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
             writer.startTag(null, "body")
             for (feed in store.subscriptions()) {
                 val source = feed.source
+                if (source.url.startsWith(PageWatch.PREFIX)) continue
                 writer.startTag(null, "outline").attribute(null, "type", "rss").attribute(null, "text", source.title)
                     .attribute(null, "title", source.title).attribute(null, "xmlUrl", source.url)
                 if (source.site.isNotEmpty()) writer.attribute(null, "htmlUrl", source.site)

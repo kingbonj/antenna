@@ -36,6 +36,7 @@ import net.programmierecke.radiodroid2.ActivityMain
 import net.programmierecke.radiodroid2.R
 import net.programmierecke.radiodroid2.SubscriptionNotifications
 import net.programmierecke.radiodroid2.sharing.PlaybackShare
+import java.text.BreakIterator
 
 class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
     private lateinit var model: Signals
@@ -48,7 +49,7 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
     private val focusChange = AudioManager.OnAudioFocusChangeListener { change ->
         if (change < 0) engine?.stop()
     }
-    private var summarizingAvailable = false
+    private var cachedSummary: Pair<String, String>? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         model = Signals.get(requireContext())
@@ -70,11 +71,6 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
             display(item)
             val related = withContext(Dispatchers.IO) { model.store.related(item) }
             displayRelated(related)
-            val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
-            if (prefs.getBoolean("signals_local_summary", false) && bodyText().length >= 250) {
-                summarizingAvailable = ArticleSummaries.available(requireContext())
-                requireActivity().invalidateOptionsMenu()
-            }
         }
     }
 
@@ -110,7 +106,11 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
             })
         }
         view.findViewById<TextView>(R.id.signalArticleNotice).apply {
-            setText(if (saved?.full == true) R.string.signals_offline_ready else R.string.signals_excerpt)
+            setText(when {
+                item.isPageUpdate -> R.string.signals_summary_changes
+                saved?.full == true -> R.string.signals_offline_ready
+                else -> R.string.signals_excerpt
+            })
         }
         view.findViewById<View>(R.id.signalArticleRevision).apply {
             isVisible = item.previous.isNotEmpty()
@@ -141,7 +141,7 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
     fun hasArticle() = article != null
     fun hasLink() = !article?.url.isNullOrEmpty()
     fun isSaved() = snapshot != null
-    fun canSummarize() = summarizingAvailable
+    fun canSummarize() = article != null && bodyText().isNotBlank()
 
     fun share() {
         val item = article ?: return
@@ -168,10 +168,42 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
     }
 
     fun summarize() = runAction {
-        val summary = ArticleSummaries.summarize(requireContext(), bodyText())
-        if (summary.isNullOrBlank()) toast(R.string.signals_summary_unavailable)
-        else MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.signals_summary_title).setMessage(summary)
+        val item = article ?: return@runAction
+        val text = if (item.isPageUpdate) item.text else bodyText()
+        if (text.isBlank()) {
+            toast(R.string.signals_summary_unavailable)
+            return@runAction
+        }
+        val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        val summary = if (text.length > 400 && prefs.getBoolean("signals_local_summary", true)) {
+            cachedSummary?.takeIf { it.first == text }?.second ?: ArticleSummaries.summarize(requireContext(), text)
+                ?.takeIf(String::isNotBlank)?.also { cachedSummary = text to it }
+        } else null
+        val title = when {
+            summary != null -> R.string.signals_summary_title
+            item.isPageUpdate -> R.string.signals_summary_changes
+            else -> R.string.signals_summary_excerpts
+        }
+        val scope = if (item.isPageUpdate) R.string.signals_summary_diff_text else R.string.signals_summary_feed_text
+        val body = summary ?: if (item.isPageUpdate) item.text else keyExcerpts(text)
+        val message = if (item.isPageUpdate || snapshot?.full != true) getString(scope) + "\n\n" + body else body
+        MaterialAlertDialogBuilder(requireContext()).setTitle(title).setMessage(message)
             .setPositiveButton(android.R.string.ok, null).show()
+    }
+
+    private fun keyExcerpts(text: String): String {
+        val sample = text.take(6000)
+        val sentences = BreakIterator.getSentenceInstance(resources.configuration.locales[0]).apply { setText(sample) }
+        val excerpts = mutableListOf<String>()
+        var start = sentences.first()
+        var end = sentences.next()
+        while (end != BreakIterator.DONE && excerpts.size < 3) {
+            val sentence = sample.substring(start, end).trim()
+            if (sentence.length >= 24) excerpts.add(sentence.take(450))
+            start = end
+            end = sentences.next()
+        }
+        return excerpts.ifEmpty { listOf(sample.trim().take(450)) }.joinToString("\n\n") { "• $it" }
     }
 
     private fun runAction(action: suspend () -> Unit) {
@@ -272,7 +304,7 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
         stopReading()
         article = null
         snapshot = null
-        summarizingAvailable = false
+        cachedSummary = null
         super.onDestroyView()
     }
 

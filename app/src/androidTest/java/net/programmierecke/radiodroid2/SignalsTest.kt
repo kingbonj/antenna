@@ -156,7 +156,7 @@ class SignalsTest {
                     .setBody("<rss version='2.0'><channel><title>Signals test journal</title>" +
                         (if (published.get() > 0) item("new", "A new report",
                             "<p>Antenna Linux bluetooth listening test.</p><img src='https://example.org/signals-fixture.png'>") else "") +
-                        item("old", "A previous report",
+                        item("old", if (published.get() > 2) "Updated during refresh" else "A previous report",
                             if (published.get() > 1) "<p>Updated original article.</p>" else "<p>Original article.</p>") +
                         "</channel></rss>")
                 "/signals-fixture.png" -> MockResponse().setHeader("Content-Type", "image/png").setBody(Buffer().write(
@@ -212,6 +212,11 @@ class SignalsTest {
             requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.signals_all))), 10000)).click()
             assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 12000))
             assertTrue(ui.hasObject(By.text("Followed podcast")))
+            published.set(3)
+            val timeline = control("swiperefresh").visibleBounds
+            assertTrue(ui.swipe(timeline.centerX(), timeline.top + timeline.height() / 6,
+                timeline.centerX(), timeline.bottom - timeline.height() / 6, 35))
+            assertTrue(ui.wait(Until.hasObject(By.text("Updated during refresh")), 15000))
             control("signalsManageFeeds").click()
             assertTrue(ui.wait(Until.hasObject(By.text("Signals test journal")), 10000))
             val remove = By.desc(app.getString(R.string.signals_remove_feed_action, "Signals test journal"))

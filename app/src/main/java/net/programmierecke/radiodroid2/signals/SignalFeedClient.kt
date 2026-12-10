@@ -66,6 +66,15 @@ internal class SignalFeedClient(client: OkHttpClient) {
         }.orEmpty()
     }
 
+    fun previewPage(url: String): PagePreview? = request(url) { page, address, tag, time ->
+        SignalPageWatch.preview(page, address, tag, time)
+    }
+
+    fun fetchPage(watch: PageWatch, etag: String, modified: String): PageSnapshot? =
+        request(watch.url, etag, modified) { page, address, tag, time ->
+            PageSnapshot(SignalPageWatch.snapshot(page, address, watch.selector), tag, time)
+        }
+
     fun fullArticle(url: String): Pair<String, String>? = request(url) { page, base, _, _ ->
         val document = Jsoup.parse(page, base)
         document.select("nav, footer, aside, form, dialog, script, style, iframe, [role=navigation]").remove()

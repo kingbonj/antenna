@@ -785,8 +785,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         boolean video = current instanceof YouTubeFragment;
         boolean podcasts = current instanceof PodcastFragment podcast && podcast.isSearchAvailable();
         boolean manageFeeds = current instanceof SignalsFragment feedManager && feedManager.getManagementSelected();
-        boolean signals = current instanceof SignalsFragment && !manageFeeds;
-        boolean feedList = current instanceof SignalsFragment feeds && !feeds.getSavedSelected();
+        boolean topicMode = current instanceof SignalsFragment topics && topics.getTopicMode();
+        boolean signals = current instanceof SignalsFragment && !manageFeeds && !topicMode;
+        boolean feedList = current instanceof SignalsFragment feeds && !feeds.getSavedSelected() && !topicMode;
         SignalArticleFragment article = current instanceof SignalArticleFragment reader ? reader : null;
         MenuItem sections = menu.findItem(R.id.media_navigation);
         boolean showAntennaMark = (podcasts && !((PodcastFragment) current).downloadsSelected()) || (signals && feedList);
@@ -803,6 +804,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menu.findItem(R.id.page_signal_all).setVisible(podcasts || signals);
         menu.findItem(R.id.page_signal_feeds).setVisible(podcasts || signals);
         menu.findItem(R.id.page_signal_saved).setVisible(podcasts || signals);
+        menu.findItem(R.id.page_signal_topics).setVisible(podcasts || signals);
         menu.findItem(R.id.signalShare).setVisible(article != null && article.hasLink());
         menu.findItem(R.id.signalBrowser).setVisible(article != null && article.hasLink());
         menu.findItem(R.id.action_mpd).setVisible(article == null);
@@ -812,6 +814,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 .setTitle(article != null && article.isListening() ? R.string.signals_stop_listening : R.string.signals_listen);
         menu.findItem(R.id.signalSummarize).setVisible(article != null && article.canSummarize());
         menu.findItem(R.id.signalAddFeed).setVisible(feedList && !manageFeeds);
+        menu.findItem(R.id.signalWatchPage).setVisible(feedList);
         menu.findItem(R.id.signalCheckNow).setVisible(feedList && !manageFeeds);
         menu.findItem(R.id.signalFeedSettings).setVisible(feedList && !manageFeeds && ((SignalsFragment) current).hasFeedSelected());
         menu.findItem(R.id.signalBrowse).setVisible(feedList && !manageFeeds);
@@ -851,6 +854,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             myToolbar.setTitle(R.string.offline_audio_title);
         } else if (manageFeeds) {
             myToolbar.setTitle(R.string.signals_manage_feeds);
+        } else if (topicMode && current instanceof SignalsFragment topics) {
+            String title = topics.getTopicTitle();
+            myToolbar.setTitle(title == null ? getString(R.string.signals_topics) : title);
         } else if (signals && current instanceof SignalsFragment feeds) {
             myToolbar.setTitle(feeds.getAllSelected() ? R.string.signals_all
                     : feedList ? R.string.signals : R.string.signals_saved);
@@ -925,8 +931,13 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 return true;
             }
         }
+        if (itemId == R.id.page_signal_topics) {
+            openPage(SignalsFragment.forTopics());
+            return true;
+        }
         if (current instanceof SignalsFragment feeds) {
             if (itemId == R.id.signalAddFeed) { feeds.addFeed(); return true; }
+            if (itemId == R.id.signalWatchPage) { feeds.watchPage(); return true; }
             if (itemId == R.id.signalCheckNow) { feeds.refresh(); return true; }
             if (itemId == R.id.signalFeedSettings) { feeds.configureFeed(); return true; }
             if (itemId == R.id.signalBrowse) { feeds.browse(); return true; }

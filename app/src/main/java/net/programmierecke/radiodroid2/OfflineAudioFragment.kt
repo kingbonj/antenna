@@ -20,12 +20,16 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import net.programmierecke.radiodroid2.players.selector.AudioOutputs
 import net.programmierecke.radiodroid2.station.StationArtwork
+import net.programmierecke.radiodroid2.utils.refreshAtTopOf
 
 class OfflineAudioFragment : Fragment(R.layout.fragment_offline_audio) {
     private data class Row(val entry: OfflineYouTube.Entry, val progress: OfflineYouTube.Progress)
@@ -55,14 +59,21 @@ class OfflineAudioFragment : Fragment(R.layout.fragment_offline_audio) {
         )
         list.layoutManager = LinearLayoutManager(requireContext())
         list.adapter = adapter
+        val reading = Mutex()
+        suspend fun reload() = reading.withLock {
+            val rows = withContext(Dispatchers.IO) {
+                store.entries().map { Row(it, store.progress(it)) }
+            }
+            empty.isVisible = rows.isEmpty()
+            adapter.submitList(rows)
+        }
+        view.findViewById<SwipeRefreshLayout>(R.id.swiperefresh).refreshAtTopOf(list) {
+            viewLifecycleOwner.lifecycleScope.launch { reload() }
+        }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (true) {
-                    val rows = withContext(Dispatchers.IO) {
-                        store.entries().map { Row(it, store.progress(it)) }
-                    }
-                    empty.isVisible = rows.isEmpty()
-                    adapter.submitList(rows)
+                    reload()
                     delay(750)
                 }
             }

@@ -27,9 +27,18 @@ internal data class SignalArticle(
     val id: String, val feed: String, val publisher: String, val title: String, val url: String,
     val date: Long, val html: String, val text: String, val image: String, val read: Boolean,
     val pinned: Boolean, val offlineBytes: Long, val previous: String, val updatedAt: Long
+) {
+    val isPageUpdate get() = feed.startsWith(PageWatch.PREFIX)
+}
+
+internal data class SignalTopic(
+    val id: Long, val title: String, val query: String, val exclude: String, val source: String,
+    val alerts: Boolean, val autoSave: Boolean, val groupStories: Boolean
 )
 
-internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signals.db", null, 2) {
+internal data class CheckedArticles(val added: List<String>, val topicSaves: Set<String>)
+
+internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signals.db", null, 3) {
     override fun onConfigure(db: SQLiteDatabase) = db.setForeignKeyConstraintsEnabled(true)
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -51,10 +60,70 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         db.execSQL("CREATE INDEX signal_article_link ON articles(feed,canonical)")
         db.execSQL("CREATE VIRTUAL TABLE article_search USING fts4(id, title, body, notindexed=id, tokenize=unicode61)")
         db.execSQL("CREATE TRIGGER signal_delete AFTER DELETE ON articles BEGIN DELETE FROM article_search WHERE id = old.id; END")
+        createTopicAndWatchTables(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) db.execSQL("ALTER TABLE feeds ADD COLUMN expiresAt INTEGER NOT NULL DEFAULT 0")
+        if (oldVersion < 3) createTopicAndWatchTables(db)
+    }
+
+    private fun createTopicAndWatchTables(db: SQLiteDatabase) {
+        db.execSQL("""CREATE TABLE signal_topics (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, query TEXT NOT NULL, excluded TEXT NOT NULL,
+            source TEXT NOT NULL, alerts INTEGER NOT NULL, autoSave INTEGER NOT NULL, groupStories INTEGER NOT NULL
+        )""")
+        db.execSQL("""CREATE TABLE page_watches (
+            source TEXT PRIMARY KEY REFERENCES feeds(url) ON DELETE CASCADE, url TEXT NOT NULL,
+            selector TEXT NOT NULL, snapshot TEXT NOT NULL
+        )""")
+    }
+
+    fun topics(): List<SignalTopic> = readableDatabase.query(
+        "signal_topics", null, null, null, null, null, "title COLLATE NOCASE"
+    ).use { rows -> generateSequence { if (rows.moveToNext()) rows.topic() else null }.toList() }
+
+    fun topic(id: Long): SignalTopic? = readableDatabase.query(
+        "signal_topics", null, "id=?", arrayOf(id.toString()), null, null, null
+    ).use { if (it.moveToFirst()) it.topic() else null }
+
+    fun saveTopic(topic: SignalTopic): Long {
+        require(searchWords(topic.query).isNotEmpty())
+        val values = ContentValues().apply {
+            put("title", topic.title)
+            put("query", topic.query)
+            put("excluded", topic.exclude)
+            put("source", topic.source)
+            put("alerts", topic.alerts)
+            put("autoSave", topic.autoSave)
+            put("groupStories", topic.groupStories)
+        }
+        if (topic.id == 0L) return writableDatabase.insertOrThrow("signal_topics", null, values)
+        return if (writableDatabase.update("signal_topics", values, "id=?", arrayOf(topic.id.toString())) > 0)
+            topic.id else 0
+    }
+
+    fun deleteTopic(id: Long) {
+        writableDatabase.delete("signal_topics", "id=?", arrayOf(id.toString()))
+    }
+
+    fun pageWatch(source: String): PageWatch? = readableDatabase.query(
+        "page_watches", null, "source=?", arrayOf(source), null, null, null
+    ).use { if (it.moveToFirst()) PageWatch(source, it.string("url"), it.string("selector"), it.string("snapshot")) else null }
+
+    fun subscribePage(preview: PagePreview, choice: PageChoice, title: String, expiresAt: Long): String = write { db ->
+        val key = PageWatch.PREFIX + SignalFeedClient.hash("${preview.url}\n${choice.selector}")
+        val feed = SignalFeed(SignalSource(key, title, preview.url), emptyList(),
+            etag = preview.etag, modified = preview.modified)
+        if (subscribe(feed, expiresAt = expiresAt)) {
+            db.replaceOrThrow("page_watches", null, ContentValues().apply {
+                put("source", key)
+                put("url", preview.url)
+                put("selector", choice.selector)
+                put("snapshot", choice.text)
+            })
+        }
+        key
     }
 
     fun subscriptions(): List<SignalSubscription> = readableDatabase.query(
@@ -135,8 +204,8 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         return ids
     }
 
-    fun checked(url: String, feed: SignalFeed?, alerts: Boolean): List<String> = write { db ->
-        val subscription = subscription(url) ?: return@write emptyList()
+    fun checked(url: String, feed: SignalFeed?, alerts: Boolean, snapshot: String? = null): CheckedArticles = write { db ->
+        val subscription = subscription(url) ?: return@write CheckedArticles(emptyList(), emptySet())
         db.update("feeds", ContentValues().apply {
             put("lastSuccess", System.currentTimeMillis())
             put("retryAt", 0)
@@ -147,6 +216,8 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
                 if (feed.next.isNotEmpty()) put("next", feed.next)
             }
         }, "url=?", arrayOf(url))
+        if (snapshot != null) db.update("page_watches", ContentValues().apply { put("snapshot", snapshot) },
+            "source=?", arrayOf(url))
         val entries = feed?.entries.orEmpty()
         val matches = when {
             !alerts || subscription.lastSuccess == 0L || subscription.mode == "silent" -> emptySet()
@@ -157,7 +228,26 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
             }
             else -> entries.mapTo(hashSetOf()) { it.key }
         }
-        insertEntries(db, url, entries, true, subscription.mode == "digest", matches)
+        val added = insertEntries(db, url, entries, true, subscription.mode == "digest", matches)
+        val saves = linkedSetOf<String>()
+        if (added.isNotEmpty()) {
+            val rules = topics().filter { (it.source.isEmpty() || it.source == url) && (it.autoSave || alerts && it.alerts) }
+            val pending = linkedSetOf<String>()
+            for (rule in rules) {
+                val where = mutableListOf("a.id IN (${added.joinToString(",") { "?" }})")
+                val args = added.toMutableList()
+                filterTopic(rule, where, args)
+                val ids = db.rawQuery("SELECT a.id FROM articles a WHERE ${where.joinToString(" AND ")}",
+                    args.toTypedArray()).use { rows ->
+                    generateSequence { if (rows.moveToNext()) rows.getString(0) else null }.toList()
+                }
+                if (rule.autoSave) saves.addAll(ids)
+                if (alerts && rule.alerts && subscription.lastSuccess != 0L) pending.addAll(ids)
+            }
+            if (pending.isNotEmpty()) db.update("articles", ContentValues().apply { put("pending", 1) },
+                "id IN (${pending.joinToString(",") { "?" }})", pending.toTypedArray())
+        }
+        CheckedArticles(added, saves)
     }
 
     fun failed(feed: SignalSubscription, frontOff: Long) {
@@ -180,7 +270,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
     fun article(id: String): SignalArticle? = articles("a.id=?", listOf(id), 1).firstOrNull()
 
     fun articles(feed: String?, saved: Boolean, query: String, unread: Boolean = false,
-                 includeUnfollowedSaved: Boolean = false): List<SignalArticle> {
+                 includeUnfollowedSaved: Boolean = false, topic: SignalTopic? = null): List<SignalArticle> {
         val where = mutableListOf<String>()
         val args = mutableListOf<String>()
         if (feed != null) {
@@ -193,12 +283,27 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
             else -> "f.followed=1"
         }
         if (unread) where += "a.read=0"
-        val words = WORD.findAll(query).map { it.value.lowercase(Locale.ROOT) }.take(12).toList()
+        if (topic != null) filterTopic(topic, where, args)
+        val words = searchWords(query)
         if (words.isNotEmpty()) {
             where += "a.id IN (SELECT id FROM article_search WHERE article_search MATCH ?)"
             args += words.joinToString(" ") { "\"$it*\"" }
         }
         return articles(where.joinToString(" AND ") { "($it)" }, args, 240)
+    }
+
+    private fun filterTopic(topic: SignalTopic, where: MutableList<String>, args: MutableList<String>) {
+        if (topic.source.isNotEmpty()) {
+            where += "a.feed=?"
+            args += topic.source
+        }
+        where += "a.id IN (SELECT id FROM article_search WHERE article_search MATCH ?)"
+        args += searchWords(topic.query).joinToString(" ") { "\"$it*\"" }
+        val exclusions = searchWords(topic.exclude)
+        if (exclusions.isNotEmpty()) {
+            where += "a.id NOT IN (SELECT id FROM article_search WHERE article_search MATCH ?)"
+            args += exclusions.joinToString(" OR ") { "\"$it*\"" }
+        }
     }
 
     fun related(story: SignalArticle): List<SignalArticle> =
@@ -275,7 +380,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         for (entry in entries.distinctBy { it.key }) {
             val canonical = SignalFeedClient.articleKey(entry.url)
             val hash = SignalFeedClient.hash("$feed\n${entry.key}")
-            val id = if (canonical.isEmpty() || article(hash) != null) hash
+            val id = if (canonical.isEmpty() || feed.startsWith(PageWatch.PREFIX) || article(hash) != null) hash
             else db.query("articles", arrayOf("id"), "feed=? AND canonical=?", arrayOf(feed, canonical),
                 null, null, null, "1").use { if (it.moveToFirst()) it.getString(0) else hash }
             val old = article(id)
@@ -334,14 +439,19 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         string("url"), long("date"), string("html"), string("text"), string("image"), long("read") != 0L,
         long("pinned") != 0L, long("offlineBytes"), string("previous"), long("updatedAt"))
 
+    private fun Cursor.topic() = SignalTopic(long("id"), string("title"), string("query"), string("excluded"),
+        string("source"), long("alerts") != 0L, long("autoSave") != 0L, long("groupStories") != 0L)
+
     companion object {
         val DAY = TimeUnit.DAYS.toMillis(1)
         private val WORD = Regex("[\\p{L}\\p{N}]+")
+
+        fun searchWords(query: String) = WORD.findAll(query).map { it.value.lowercase(Locale.ROOT) }.take(12).toList()
         private val common = setOf("about", "after", "from", "have", "into", "more", "that", "their",
             "there", "these", "this", "what", "when", "where", "will", "with", "your")
 
         fun sameStory(a: SignalArticle, b: SignalArticle): Boolean {
-            if (a.feed == b.feed) return false
+            if (a.feed == b.feed || a.isPageUpdate || b.isPageUpdate) return false
             val link = SignalFeedClient.articleKey(a.url)
             if (link.isNotEmpty() && link == SignalFeedClient.articleKey(b.url)) return true
             val left = headlineWords(a.title)

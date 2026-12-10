@@ -37,6 +37,13 @@ internal class PodcastLibrary(context: Context) {
         write(library.copy(subscriptions = library.subscriptions - show.feedUrl))
     }
 
+    fun updateSubscriptions(refreshed: List<PodcastShow>) {
+        val library = read()
+        val updates = refreshed.filter { it.feedUrl in library.subscriptions }.associateBy { it.feedUrl }
+        val subscriptions = library.subscriptions + updates
+        if (subscriptions != library.subscriptions) write(library.copy(subscriptions = subscriptions))
+    }
+
     fun downloads() = read().downloads.values.toList().asReversed()
 
     fun download(episode: PodcastEpisode) {

@@ -13,6 +13,7 @@ import androidx.preference.PreferenceManager
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -27,6 +28,7 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType
 import net.programmierecke.radiodroid2.station.DataRadioStation
 import net.programmierecke.radiodroid2.station.StationActions
 import net.programmierecke.radiodroid2.station.StationArtwork
+import net.programmierecke.radiodroid2.utils.refreshAtTopOf
 import net.programmierecke.radiodroid2.youtube.YouTubeAudio
 import java.util.Locale
 
@@ -94,6 +96,9 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         }
         applyView(coversEnabled())
         list.adapter = adapter
+        view.findViewById<SwipeRefreshLayout>(R.id.swiperefresh).refreshAtTopOf(list) {
+            refreshSearch(fromSwipe = true)
+        }
 
         refreshSearch()
         access.observe(this) { linked ->
@@ -131,7 +136,7 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         }
     }
 
-    private fun refreshSearch(debounce: Boolean = false) {
+    private fun refreshSearch(debounce: Boolean = false, fromSwipe: Boolean = false): Job? {
         val text = query.trim()
         val searchMusic = music
         val searchAll = all
@@ -139,18 +144,19 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         job?.cancel()
         heading.isVisible = false
         action.isVisible = false
-        queue = null
-        adapter.replace(emptyList())
+        if (!fromSwipe) {
+            queue = null
+            adapter.replace(emptyList())
+        }
         val email = account
         if (text.isEmpty() && email != null) {
             if (searchAll && path.isEmpty()) {
                 showAllCollections()
-                return
+                return null
             }
             val shelf = path.lastOrNull() ?: startShelf()
             if (shelf != null) {
-                displayShelf(email, shelf)
-                return
+                return displayShelf(email, shelf, fromSwipe = fromSwipe)
             }
         }
         if (text.isEmpty() || YouTubeAudio.fromLink(text) != null) {
@@ -161,11 +167,11 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
                 else -> R.string.youtube_search_prompt
             })
             status.isVisible = true
-            return
+            return null
         }
-        loading.isVisible = true
+        loading.isVisible = !fromSwipe
         status.isVisible = false
-        job = viewLifecycleOwner.lifecycleScope.launch {
+        val search = viewLifecycleOwner.lifecycleScope.launch {
             if (debounce) delay(350)
             val results = if (searchAll) coroutineScope {
                 val videos = async { searchResults(text, false, locale) }
@@ -174,6 +180,10 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
             } else searchResults(text, searchMusic, locale)
             loading.isVisible = false
             if (results.isNullOrEmpty()) {
+                if (results != null) {
+                    queue = null
+                    adapter.replace(emptyList())
+                }
                 status.setText(if (results == null) R.string.youtube_search_failed else R.string.youtube_no_results)
                 status.isVisible = true
             } else {
@@ -182,6 +192,8 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
                 list.scrollToPosition(0)
             }
         }
+        job = search
+        return search
     }
 
     private suspend fun searchResults(text: String, music: Boolean, locale: Locale): List<DataRadioStation>? = try {
@@ -225,7 +237,7 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         }
     }
 
-    private fun displayShelf(email: String, shelf: Shelf, page: String? = null) {
+    private fun displayShelf(email: String, shelf: Shelf, page: String? = null, fromSwipe: Boolean = false): Job? {
         heading.text = shelf.title
         heading.isVisible = true
         action.isVisible = false
@@ -234,12 +246,12 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
             loading.isVisible = false
             adapter.replace(listOf(Shelf("playlists", getString(R.string.youtube_playlists)),
                 Shelf("likes", getString(R.string.youtube_liked_music))))
-            return
+            return null
         }
 
         val musicMode = shelf.musicMode ?: music
-        loading.isVisible = true
-        job = viewLifecycleOwner.lifecycleScope.launch {
+        loading.isVisible = !fromSwipe
+        val load = viewLifecycleOwner.lifecycleScope.launch {
             val result = try {
                 withContext(Dispatchers.IO) {
                     val token = access.token(email)
@@ -289,6 +301,8 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
                 action.isVisible = true
             }
         }
+        job = load
+        return load
     }
 
     fun isMusicMode() = music

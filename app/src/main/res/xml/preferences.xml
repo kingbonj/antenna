@@ -114,7 +114,7 @@
         <SwitchPreferenceCompat android:key="signals_related_search" android:title="@string/signals_related_search"
             android:summary="@string/signals_related_search_summary" android:defaultValue="false" />
         <SwitchPreferenceCompat android:key="signals_local_summary" android:title="@string/signals_summary_setting"
-            android:summary="@string/signals_summary_setting_description" android:defaultValue="false" />
+            android:summary="@string/signals_summary_setting_description" android:defaultValue="true" />
     </PreferenceScreen>
 
     <PreferenceScreen
