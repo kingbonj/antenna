@@ -22,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.regex.Pattern
 
 @RunWith(AndroidJUnit4::class)
 class SignalsTopicsTest {
@@ -78,7 +79,7 @@ class SignalsTopicsTest {
             find(By.text(recent.title)).click()
             control("signalSummarize").click()
             find(By.text(app.getString(R.string.signals_summary_excerpts)))
-            find(By.textContains("extra inputs"))
+            assertTrue(find(By.res("android", "message")).text.contains("extra inputs"))
         } finally {
             model.store.topics().filter { it.query == "Linux audio" }.forEach { model.store.deleteTopic(it.id) }
             model.unsubscribe(url)
@@ -107,7 +108,8 @@ class SignalsTopicsTest {
             find(By.res("android", "button1")).click()
             find(By.textContains("Version 1 arrives today")).click()
             find(By.res("android", "button1")).click()
-            find(By.res(app.packageName, "signalsChooseFeed").text("Widget releases"))
+            find(By.res(app.packageName, "signalsChooseFeed")
+                .text(Pattern.compile("Widget releases", Pattern.CASE_INSENSITIVE)))
             source = model.store.subscriptions().single { it.source.url.startsWith(PageWatch.PREFIX) }.source.url
             outside.set(2)
             SubscriptionNotifications.get(app).checkSignals(only = source)
@@ -116,12 +118,17 @@ class SignalsTopicsTest {
             pull()
             find(By.text("Widget releases updated")).click()
             control("signalSummarize").click()
-            val diff = find(By.textContains("Version 2 arrives today")).text
+            val diff = find(By.res("android", "message")).text
+            assertTrue(diff.contains("Version 2 arrives today"))
             assertTrue(diff.contains("Version 1 arrives today"))
             assertFalse(diff.contains("Unrelated event"))
             assertEquals(1, model.store.articles(source, false, "").size)
         } finally {
-            source?.let { model.unsubscribe(it) }
+            val fixtureUrl = "https://example.org$path"
+            val watch = source ?: model.store.subscriptions().firstOrNull {
+                model.store.pageWatch(it.source.url)?.url == fixtureUrl
+            }?.source?.url
+            watch?.let { model.unsubscribe(it) }
             runner.setCustomRequestDispatcher(null)
         }
     }
