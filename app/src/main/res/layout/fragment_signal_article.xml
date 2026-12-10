@@ -11,6 +11,14 @@
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/signalArticleProgress" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+        <ImageView
+            android:id="@+id/signalArticleLead"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
         <TextView android:id="@+id/signalArticleBody" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="18dp"
             android:textAppearance="?attr/textAppearanceBody1" android:lineSpacingExtra="3dp"

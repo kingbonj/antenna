@@ -90,7 +90,7 @@ internal class SignalFeedClient(client: OkHttpClient) {
             val body = response.body ?: return null
             val type = body.contentType()?.toString()?.substringBefore(';')
             if (!response.isSuccessful || type !in IMAGE_TYPES) return null
-            return requireNotNull(type) to body.bytesLimited(256 * 1024)
+            return requireNotNull(type) to body.bytesLimited(2 * 1024 * 1024)
         }
     }
 
@@ -124,7 +124,8 @@ internal class SignalFeedClient(client: OkHttpClient) {
     }
 
     companion object {
-        private val IMAGE_TYPES = setOf("image/jpeg", "image/png", "image/webp", "image/gif", "image/avif")
+        private val IMAGE_TYPES = setOf("image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif", "image/avif")
+        private val IMAGE_SUFFIXES = setOf("jpg", "jpeg", "png", "webp", "gif", "avif")
         private val markup = Safelist.relaxed().removeTags("table", "tbody", "td", "tfoot", "th", "thead", "tr")
             .addTags("figure", "figcaption", "hr")
             .addProtocols("img", "src", "http", "https")
@@ -165,18 +166,20 @@ internal class SignalFeedClient(client: OkHttpClient) {
                 "rss", "rdf:rdf" -> {
                     val channel = root.child("channel") ?: return null
                     val items = if (root.normalName() == "rss") channel else root
-                    SignalFeed(SignalSource(base, channel.childText("title"), url(channel.childText("link"), base)),
+                    val channelBase = channel.xmlBase(base)
+                    SignalFeed(SignalSource(base, channel.childText("title"), url(channel.childText("link"), channelBase)),
                         items.children().asSequence().filter { it.normalName() == "item" }.take(200).mapNotNull { item ->
-                            val link = url(item.childText("link"), base)
+                            val entryBase = item.xmlBase(base)
+                            val link = url(item.childText("link"), entryBase)
                             entry(item.childText("guid").ifBlank { item.attr("rdf:about") }, item.childText("title"), link,
                                 date(item.childText("pubdate").ifBlank { item.childText("dc:date") }),
-                                item.content("content:encoded").ifBlank { item.content("description") }, base,
-                                item.child("media:thumbnail")?.attr("url").orEmpty())
-                        }.toList(), channel.link("next", base))
+                                item.content("content:encoded").ifBlank { item.content("description") }, entryBase,
+                                item.feedImage(base))
+                        }.toList(), channel.link("next", channelBase))
                 }
-                "feed" -> SignalFeed(SignalSource(base, root.childText("title"), root.link("alternate", base)),
+                "feed" -> SignalFeed(SignalSource(base, root.childText("title"), root.link("alternate", root.xmlBase(base))),
                     root.children().asSequence().filter { it.normalName() == "entry" }.take(200).mapNotNull { item ->
-                        val entryBase = url(item.attr("xml:base"), base).ifBlank { base }
+                        val entryBase = item.xmlBase(base)
                         val content = item.child("content") ?: item.child("summary")
                         val html = when (content?.attr("type")) {
                             null -> ""
@@ -184,8 +187,9 @@ internal class SignalFeedClient(client: OkHttpClient) {
                             else -> content.raw()
                         }
                         entry(item.childText("id"), item.childText("title"), item.link("alternate", entryBase),
-                            date(item.childText("published").ifBlank { item.childText("updated") }), html, entryBase)
-                    }.toList(), root.link("next", base))
+                            date(item.childText("published").ifBlank { item.childText("updated") }), html, entryBase,
+                            item.feedImage(base), content?.xmlBase(base) ?: entryBase)
+                    }.toList(), root.link("next", root.xmlBase(base)))
                 else -> null
             }
         }
@@ -201,16 +205,67 @@ internal class SignalFeedClient(client: OkHttpClient) {
                         item.string("external_url")
                     }, base), date(item.string("date_published").ifBlank { item.string("date_modified") }),
                         item.string("content_html").ifBlank { Element("p").text(text).outerHtml() }, base,
-                        item.string("image").ifBlank { item.string("banner_image") })
+                        item.feedImage(base))
                 }, url(feed.string("next_url"), base))
         }
 
         private fun JsonObject.string(key: String) = get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }
             ?.asString.orEmpty()
 
+        private fun JsonObject.feedImage(base: String): String {
+            for (field in listOf("image", "banner_image")) {
+                url(string(field), base).takeIf(String::isNotEmpty)?.let { return it }
+            }
+            return get("attachments")?.takeIf { it.isJsonArray }?.asJsonArray?.asSequence()
+                ?.filter { it.isJsonObject }?.map { it.asJsonObject }?.firstNotNullOfOrNull {
+                    val address = url(it.string("url"), base)
+                    address.takeIf { value -> isImage(value, it.string("mime_type")) }
+                }.orEmpty()
+        }
+
+        private fun Element.feedImage(base: String): String {
+            val media = allElements.asSequence().filter { it.isMediaTag("thumbnail") || it.isMediaTag("content") }.toList()
+            return media.firstNotNullOfOrNull {
+                if (it.isMediaTag("thumbnail")) url(it.attr("url"), it.xmlBase(base)).takeIf(String::isNotEmpty)
+                else null
+            } ?: media.firstNotNullOfOrNull { element ->
+                if (!element.isMediaTag("content")) return@firstNotNullOfOrNull null
+                val address = url(element.attr("url"), element.xmlBase(base))
+                address.takeIf { isImage(it, element.attr("type"), element.attr("medium")) }
+            } ?: children().firstNotNullOfOrNull { element ->
+                val attribute = when {
+                    element.normalName() == "enclosure" -> "url"
+                    element.normalName() in setOf("link", "atom:link") &&
+                        element.attr("rel").equals("enclosure", true) -> "href"
+                    else -> return@firstNotNullOfOrNull null
+                }
+                val address = url(element.attr(attribute), element.xmlBase(base))
+                address.takeIf { isImage(it, element.attr("type")) }
+            }.orEmpty()
+        }
+
+        private fun Element.isMediaTag(localName: String): Boolean {
+            val name = normalName()
+            if (name.substringAfter(':') != localName) return false
+            val prefix = name.substringBefore(':', "")
+            val namespace = if (prefix.isEmpty()) "xmlns" else "xmlns:$prefix"
+            val declared = (sequenceOf(this) + parents().asSequence()).firstOrNull { it.hasAttr(namespace) }
+                ?.attr(namespace).orEmpty().trimEnd('/')
+            return declared == "http://search.yahoo.com/mrss" || (prefix == "media" && declared.isEmpty())
+        }
+
+        private fun isImage(address: String, type: String, medium: String = ""): Boolean {
+            if (address.isEmpty()) return false
+            val mime = type.substringBefore(';').trim().lowercase(Locale.ROOT)
+            if (medium.equals("image", true) || mime.startsWith("image/")) return true
+            if (medium.isNotBlank() || mime.isNotEmpty() && mime != "application/octet-stream") return false
+            return address.toHttpUrlOrNull()?.pathSegments?.lastOrNull()
+                ?.substringAfterLast('.', "")?.lowercase(Locale.ROOT) in IMAGE_SUFFIXES
+        }
+
         private fun entry(key: String, title: String, link: String, date: Long, body: String, base: String,
-                          image: String = ""): SignalEntry? {
-            val html = clean(body, link.ifBlank { base })
+                          image: String = "", bodyBase: String = link.ifBlank { base }): SignalEntry? {
+            val html = clean(body, bodyBase)
             val document = Jsoup.parseBodyFragment(html)
             val text = document.text().take(160_000)
             val headline = Jsoup.parse(title).text().ifBlank { text.take(88) }.take(400)
@@ -220,8 +275,40 @@ internal class SignalFeedClient(client: OkHttpClient) {
                 url(image, base).ifBlank { document.selectFirst("img[src]")?.attr("src").orEmpty() })
         }
 
-        fun clean(html: String, base: String): String = Jsoup.clean(html.take(220_000), base, markup,
-            org.jsoup.nodes.Document.OutputSettings().prettyPrint(false)).take(240_000)
+        fun clean(html: String, base: String): String {
+            val document = Jsoup.parseBodyFragment(html.take(220_000), base)
+            for (image in document.select("img")) {
+                val sources = sequenceOf(image.attr("data-src"), image.attr("data-original"), image.attr("data-lazy-src")) +
+                    srcset(image.attr("data-srcset")) + sequenceOf(image.attr("src")) + srcset(image.attr("srcset")) +
+                    image.parent()?.takeIf { it.normalName() == "picture" }?.children().orEmpty().asSequence()
+                        .filter { it.normalName() == "source" }.flatMap { srcset(it.attr("srcset")) }
+                val address = sources.firstNotNullOfOrNull { url(it, base).takeIf(String::isNotEmpty) }
+                val small = image.attr("width").toIntOrNull()?.let { it <= 2 } == true &&
+                    image.attr("height").toIntOrNull()?.let { it <= 2 } == true
+                if (address == null || small) image.remove()
+                else image.attr("src", address)
+            }
+            return Jsoup.clean(document.body().html(), base, markup,
+                org.jsoup.nodes.Document.OutputSettings().prettyPrint(false)).take(240_000)
+        }
+
+        private fun srcset(value: String) = sequence {
+            var index = 0
+            while (index < value.length) {
+                while (index < value.length && (value[index].isWhitespace() || value[index] == ',')) index++
+                val start = index
+                while (index < value.length && !value[index].isWhitespace()) index++
+                val candidate = value.substring(start, index)
+                if (candidate.isNotEmpty()) yield(candidate.trimEnd(','))
+                if (!candidate.endsWith(',')) {
+                    while (index < value.length && value[index] != ',') index++
+                }
+            }
+        }
+
+        fun articleImages(html: String, lead: String): List<String> =
+            (sequenceOf(lead) + Jsoup.parseBodyFragment(html).select("img[src]").asSequence().map { it.attr("src") })
+                .map { url(it) }.filter(String::isNotEmpty).distinct().take(4).toList()
 
         private fun date(value: String): Long = sequenceOf(
             { Instant.parse(value).toEpochMilli() },
@@ -234,6 +321,10 @@ internal class SignalFeedClient(client: OkHttpClient) {
         private fun Element.childText(tag: String) = child(tag)?.text().orEmpty()
         private fun Element.content(tag: String) = child(tag)?.raw().orEmpty()
         private fun Element.raw() = childNodes().joinToString("") { if (it is TextNode) it.wholeText else it.outerHtml() }
+        private fun Element.xmlBase(base: String): String =
+            (parents().asReversed().asSequence() + sequenceOf(this)).fold(base) { address, element ->
+                url(element.attr("xml:base"), address).ifBlank { address }
+            }
         private fun Element.link(rel: String, base: String) = children().firstNotNullOfOrNull {
             val name = it.normalName()
             val relation = it.attr("rel").ifEmpty { "alternate" }

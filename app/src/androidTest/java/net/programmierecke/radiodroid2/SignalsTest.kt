@@ -4,7 +4,11 @@ import android.Manifest
 import android.app.NotificationManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 import android.os.Build
+import android.os.SystemClock
+import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
@@ -30,6 +34,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.ByteArrayOutputStream
 import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(AndroidJUnit4::class)
@@ -75,24 +80,151 @@ class SignalsTest {
     @Test
     fun supportsAtomArchivesJsonFeedsAndSanitizesArticleMarkup() {
         val atom = SignalFeedClient.parse(
-            """<feed xmlns="http://www.w3.org/2005/Atom"><title>Atom journal</title>
-            <link rel="next" href="/older"/><entry><id>alpha</id><title>New story</title>
+            """<feed xmlns="http://www.w3.org/2005/Atom" xml:base="/journal/"><title>Atom journal</title>
+            <link rel="next" href="/older"/><entry xml:base="issue/"><id>alpha</id><title>New story</title>
             <link href="/stories/one"/><updated>2026-12-01T11:00:00Z</updated>
-            <content type="html">&lt;p onclick="alert(1)"&gt;Readable text&lt;/p&gt;&lt;script&gt;alert(1)&lt;/script&gt;</content>
+            <link rel="enclosure" type="image/webp" href="cover.webp"/>
+            <content type="html" xml:base="../photos/">&lt;p onclick="alert(1)"&gt;Readable text&lt;/p&gt;&lt;script&gt;alert(1)&lt;/script&gt;
+            &lt;img src="https://example.org/placeholder.png" data-srcset="image.webp 480w, wide.webp 960w"&gt;</content>
             </entry></feed>""".trimIndent(), "https://example.org/atom.xml")
         assertEquals("https://example.org/older", atom?.next)
         val story = requireNotNull(atom).entries.single()
         assertEquals("https://example.org/stories/one", story.url)
         assertEquals("Readable text", story.text)
+        assertEquals("https://example.org/journal/issue/cover.webp", story.image)
+        assertTrue(story.html.contains("https://example.org/journal/photos/image.webp"))
+        assertFalse(story.html.contains("placeholder.png"))
         assertFalse(story.html.contains("onclick"))
         assertFalse(story.html.contains("script"))
         val json = SignalFeedClient.parse(
             """{"version":"https://jsonfeed.org/version/1.1","title":"JSON notes","next_url":"/page/2",
-               "items":[{"id":"1","content_text":"Plain text & links","url":"/notes/1"}]}""",
+               "items":[{"id":"1","content_text":"Plain text & links","url":"/notes/1",
+                 "attachments":[{"url":"/clip.mp3","mime_type":"audio/mpeg"},
+                                {"url":"/images/notes.jpg","mime_type":"image/jpeg"}]}]}""",
             "https://example.org/news.json")
         assertEquals("JSON notes", json?.source?.title)
         assertEquals("https://example.org/page/2", json?.next)
         assertEquals("Plain text & links", json?.entries?.single()?.text)
+        assertEquals("https://example.org/images/notes.jpg", json?.entries?.single()?.image)
+
+        val rss = requireNotNull(SignalFeedClient.parse(
+            """<rss xmlns:m="http://search.yahoo.com/mrss/"><channel><title>Art</title>
+                <item><title>Thumbnail</title><m:group>
+                    <m:content url="/movie.mp4" medium="video">
+                        <m:thumbnail url="/thumb.jpg"/>
+                    </m:content>
+                </m:group></item>
+                <item><title>Media photo</title><m:content url="/photo-web" type="image/png"/></item>
+                <item><title>RSS enclosure</title><enclosure url="/cover.jpeg" /></item>
+                <item><title>Audio enclosure</title><enclosure url="/audio.mp3" type="audio/mpeg"/></item>
+            </channel></rss>""", "https://example.org/rss.xml"))
+        assertEquals(listOf("https://example.org/thumb.jpg", "https://example.org/photo-web",
+            "https://example.org/cover.jpeg", ""), rss.entries.map { it.image })
+    }
+
+    @Test
+    fun loadsPublisherArtworkAndUsesTheSavedImagesOffline() = runBlocking<Unit> {
+        val app = ApplicationProvider.getApplicationContext<RadioDroidApp>()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+        val runner = InstrumentationRegistry.getInstrumentation() as CustomTestRunner
+        val ui = UiDevice.getInstance(runner)
+        val model = Signals.get(app)
+        val url = "https://example.org/signal-art-fixture.xml"
+        val leadUrl = "https://example.org/lead-art.png"
+        val inlineUrl = "https://example.org/inline-art.png"
+        val showLead = AtomicInteger(0)
+        val leadColour = AtomicInteger(Color.BLUE)
+        fun png(color: Int) = Bitmap.createBitmap(32, 24, Bitmap.Config.ARGB_8888).let { image ->
+            image.eraseColor(color)
+            ByteArrayOutputStream().use { output ->
+                image.compress(Bitmap.CompressFormat.PNG, 100, output)
+                image.recycle()
+                MockResponse().setHeader("Content-Type", "image/png").setHeader("Cache-Control", "no-store")
+                    .setBody(Buffer().write(output.toByteArray()))
+            }
+        }
+        runner.setCustomRequestDispatcher { path ->
+            when (path) {
+                "/signal-art-fixture.xml" -> MockResponse().setHeader("Content-Type", "application/rss+xml")
+                    .setBody("""<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Artwork fixture</title>
+                        <item><guid>art-1</guid><title>News with artwork</title>
+                        <description><![CDATA[<p>The article text.</p><img data-src="$inlineUrl">]]></description>
+                        ${if (showLead.get() != 0) "<media:group><media:thumbnail url='$leadUrl'/></media:group>" else ""}
+                        </item></channel></rss>""".trimIndent())
+                "/lead-art.png" -> png(leadColour.get())
+                "/inline-art.png" -> png(Color.GREEN)
+                else -> null
+            }
+        }
+        val oldInterval = prefs.getString(Signals.INTERVAL, null)
+        val oldSection = prefs.getString("signals_section", null)
+        val oldImages = prefs.getBoolean(Signals.IMAGES, false)
+        val oldUnmetered = prefs.getBoolean(Signals.UNMETERED, true)
+        val oldFormat = prefs.getString(Signals.FORMAT, null)
+        val emulator = ui.executeShellCommand("getprop ro.kernel.qemu").trim() == "1"
+        val airplaneMode = emulator && ui.executeShellCommand("settings get global airplane_mode_on").trim() == "1"
+        val wifiEnabled = emulator && ui.executeShellCommand("settings get global wifi_on").trim() != "0"
+        var offline = false
+        prefs.edit().putString(Signals.INTERVAL, "0").putString("signals_section", "feeds")
+            .putBoolean(Signals.IMAGES, true).putBoolean(Signals.UNMETERED, false)
+            .putString(Signals.FORMAT, "text").commit()
+        var offlineId: String? = null
+        fun control(id: String) = requireNotNull(ui.wait(Until.findObject(By.res(app.packageName, id)), 12000))
+        fun assertDisplayed(id: Int, expected: Int, gallery: Boolean = false) {
+            var actual: Int? = null
+            val deadline = SystemClock.elapsedRealtime() + 12000
+            do {
+                runner.runOnMainSync {
+                    val node = activity.activity.findViewById<android.view.View>(id)
+                    val image = (if (gallery) (node as? ViewGroup)?.getChildAt(0) else node) as? ImageView
+                    val bitmap = (image?.drawable as? BitmapDrawable)?.bitmap
+                    actual = bitmap?.getPixel(bitmap.width / 2, bitmap.height / 2)
+                }
+                if (actual != expected) SystemClock.sleep(80)
+            } while (actual != expected && SystemClock.elapsedRealtime() < deadline)
+            assertEquals(expected, actual)
+        }
+        try {
+            assertTrue(model.subscribe(model.discover(url).single()))
+            assertEquals(inlineUrl, model.store.articles(url, false, "").single().image)
+            showLead.set(1)
+            SubscriptionNotifications.get(app).checkSignals(only = url)
+            val article = model.store.articles(url, false, "").single()
+            assertEquals(leadUrl, article.image)
+            activity.launchActivity(null)
+            control("nav_item_podcasts").click()
+            assertDisplayed(R.id.signalRowArtwork, Color.BLUE)
+            requireNotNull(ui.wait(Until.findObject(By.text(article.title)), 12000)).click()
+            assertDisplayed(R.id.signalArticleLead, Color.BLUE)
+            assertDisplayed(R.id.signalArticleImages, Color.GREEN, gallery = true)
+
+            leadColour.set(Color.RED)
+            assertTrue(model.save(article.id, true))
+            offlineId = article.id
+            val archived = requireNotNull(model.saved(article.id)).images
+            assertEquals(setOf(leadUrl, inlineUrl), archived.keys)
+            if (emulator) {
+                offline = true
+                ui.executeShellCommand("cmd connectivity airplane-mode enable")
+                ui.executeShellCommand("svc wifi disable")
+            }
+            ui.pressBack()
+            assertDisplayed(R.id.signalRowArtwork, Color.RED)
+            requireNotNull(ui.wait(Until.findObject(By.text(article.title)), 12000)).click()
+            assertDisplayed(R.id.signalArticleLead, Color.RED)
+            assertDisplayed(R.id.signalArticleImages, Color.GREEN, gallery = true)
+        } finally {
+            if (offline) {
+                if (!airplaneMode) ui.executeShellCommand("cmd connectivity airplane-mode disable")
+                if (wifiEnabled) ui.executeShellCommand("svc wifi enable")
+            }
+            offlineId?.let { model.removeOffline(it) }
+            model.unsubscribe(url)
+            runner.setCustomRequestDispatcher(null)
+            prefs.edit().putString(Signals.INTERVAL, oldInterval).putString("signals_section", oldSection)
+                .putBoolean(Signals.IMAGES, oldImages).putBoolean(Signals.UNMETERED, oldUnmetered)
+                .putString(Signals.FORMAT, oldFormat).commit()
+        }
     }
 
     @Test

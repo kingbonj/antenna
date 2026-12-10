@@ -2,8 +2,6 @@ package net.programmierecke.radiodroid2.signals
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -14,7 +12,6 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.text.format.DateUtils
 import android.text.method.LinkMovementMethod
-import android.util.Base64
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -28,6 +25,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.squareup.picasso.Callback
+import com.squareup.picasso.Picasso
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -50,6 +49,7 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
         if (change < 0) engine?.stop()
     }
     private var cachedSummary: Pair<String, String>? = null
+    private val artworkTag = Any()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         model = Signals.get(requireContext())
@@ -90,21 +90,7 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
                 HtmlCompat.FROM_HTML_MODE_COMPACT)
         }
         body.movementMethod = LinkMovementMethod.getInstance()
-        val images = view.findViewById<LinearLayout>(R.id.signalArticleImages)
-        images.removeAllViews()
-        val bitmaps = withContext(Dispatchers.Default) {
-            saved?.images?.values.orEmpty().mapNotNull(::decodeImage)
-        }
-        for (bitmap in bitmaps) {
-            images.addView(ImageView(requireContext()).apply {
-                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT)
-                adjustViewBounds = true
-                scaleType = ImageView.ScaleType.FIT_START
-                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                setImageBitmap(bitmap)
-            })
-        }
+        displayImages(view, item, saved)
         view.findViewById<TextView>(R.id.signalArticleNotice).apply {
             setText(when {
                 item.isPageUpdate -> R.string.signals_summary_changes
@@ -120,6 +106,45 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
             }
         }
         requireActivity().invalidateOptionsMenu()
+    }
+
+    private suspend fun displayImages(view: View, item: SignalArticle, saved: OfflineArticle?) {
+        val picasso = Picasso.get()
+        picasso.cancelTag(artworkTag)
+        val lead = view.findViewById<ImageView>(R.id.signalArticleLead)
+        lead.isVisible = false
+        lead.setImageDrawable(null)
+        val gallery = view.findViewById<LinearLayout>(R.id.signalArticleImages)
+        gallery.removeAllViews()
+        val pictures = withContext(Dispatchers.Default) {
+            val html = saved?.html?.takeIf(String::isNotBlank) ?: item.html
+            val advertised = SignalFeedClient.articleImages(html, item.image)
+            val savedUrls = saved?.images?.keys.orEmpty()
+            val urls = (advertised.filter { it in savedUrls } + savedUrls + advertised).distinct()
+            urls.take(4).map { address ->
+                address to saved?.images?.get(address)?.let { SignalArtwork.decode(it, 1280) }
+            }
+        }
+        pictures.forEachIndexed { index, (address, bitmap) ->
+            val target = if (index == 0) lead else ImageView(view.context).apply {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT)
+                adjustViewBounds = true
+                isVisible = false
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                gallery.addView(this)
+            }
+            if (bitmap != null) {
+                target.setImageBitmap(bitmap)
+                target.isVisible = true
+            } else {
+                picasso.load(address).tag(artworkTag).resize(1280, 1280).centerInside().onlyScaleDown().into(target,
+                    object : Callback {
+                        override fun onSuccess() { target.isVisible = true }
+                        override fun onError(error: Exception) { target.isVisible = false }
+                    })
+            }
+        }
     }
 
     private fun displayRelated(items: List<SignalArticle>) {
@@ -301,6 +326,7 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
     }
 
     override fun onDestroyView() {
+        Picasso.get().cancelTag(artworkTag)
         stopReading()
         article = null
         snapshot = null
@@ -310,16 +336,6 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
 
     private fun bodyText() = snapshot?.text ?: article?.text.orEmpty()
     private fun toast(resource: Int) = Toast.makeText(requireContext(), resource, Toast.LENGTH_SHORT).show()
-
-    private fun decodeImage(data: String): Bitmap? = runCatching {
-        val bytes = Base64.decode(data, Base64.NO_WRAP)
-        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-        options.inJustDecodeBounds = false
-        options.inSampleSize = 1
-        while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > 1600) options.inSampleSize *= 2
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-    }.getOrNull()
 
     companion object {
         private const val ID = "signal_article"

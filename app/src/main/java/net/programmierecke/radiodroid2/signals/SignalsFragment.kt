@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.CheckBox
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.ScrollView
@@ -27,7 +28,10 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayout
+import com.squareup.picasso.Callback
+import com.squareup.picasso.Picasso
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -134,7 +138,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         removeFeeds.setOnClickListener { removeSelectedFeeds() }
         saveTopicButton = view.findViewById(R.id.signalsSaveTopic)
         saveTopicButton.setOnClickListener { editTopic(null) }
-        adapter = SignalRows()
+        adapter = SignalRows(viewLifecycleOwner.lifecycleScope, model::saved)
         val list = view.findViewById<RecyclerView>(R.id.signalsList).apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = this@SignalsFragment.adapter
@@ -171,6 +175,11 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         outState.putBoolean(BROWSE, directoryBrowse)
         outState.putInt(SEARCH_PAGE, searchPage.ordinal)
         super.onSaveInstanceState(outState)
+    }
+
+    override fun onDestroyView() {
+        view?.findViewById<RecyclerView>(R.id.signalsList)?.adapter = null
+        super.onDestroyView()
     }
 
     override fun getSearchHint() = when {
@@ -715,7 +724,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
 
     private fun podcastRow(show: PodcastShow) = SignalRow(show.title, show.publisher, false,
         { host.openPage(PodcastFragment.forShow(show)) },
-        listOf(R.string.podcast_share_feed to { PlaybackShare.show(requireContext(), show.title, show.feedUrl) }))
+        listOf(R.string.podcast_share_feed to { PlaybackShare.show(requireContext(), show.title, show.feedUrl) }),
+        artwork = SignalFeedClient.url(show.imageUrl))
 
     private fun managedRow(feed: SignalSubscription): SignalRow {
         val source = feed.source
@@ -765,7 +775,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                                 else if (!model.save(item.id, true)) toast(getString(R.string.signals_save_failed))
                             }
                         }
-                    ))
+                    ), artwork = item.image, offlineId = item.id.takeIf { item.offlineBytes > 0 })
         }
     }
 
@@ -836,9 +846,13 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
 
 private data class SignalRow(val title: String, val detail: String, val unread: Boolean,
                              val open: (() -> Unit)? = null, val actions: List<Pair<Int, () -> Unit>> = emptyList(),
-                             val heading: Boolean = false, val remove: (() -> Unit)? = null)
+                             val heading: Boolean = false, val remove: (() -> Unit)? = null,
+                             val artwork: String = "", val offlineId: String? = null)
 
-private class SignalRows : RecyclerView.Adapter<SignalRows.Holder>() {
+private class SignalRows(
+    private val viewScope: CoroutineScope,
+    private val savedArticle: suspend (String) -> OfflineArticle?
+) : RecyclerView.Adapter<SignalRows.Holder>() {
     private var rows = emptyList<SignalRow>()
     override fun getItemCount() = rows.size
 
@@ -847,6 +861,7 @@ private class SignalRows : RecyclerView.Adapter<SignalRows.Holder>() {
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val row = rows[position]
+        bindArtwork(holder, row)
         holder.title.text = row.title
         holder.title.setTypeface(null,
             if (row.unread || row.heading) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
@@ -871,6 +886,50 @@ private class SignalRows : RecyclerView.Adapter<SignalRows.Holder>() {
         }
     }
 
+    private fun bindArtwork(holder: Holder, row: SignalRow) {
+        clearArtwork(holder)
+        val view = holder.artwork
+        val size = view.layoutParams.width
+        if (row.artwork.isNotBlank()) view.visibility = View.INVISIBLE
+        fun loadThumbnail() {
+            if (row.artwork.isBlank()) return
+            Picasso.get().load(row.artwork).resize(size, size).centerCrop().into(view, object : Callback {
+                override fun onSuccess() { view.isVisible = true }
+                override fun onError(error: Exception) { view.isVisible = false }
+            })
+        }
+        val offlineId = row.offlineId
+        if (offlineId == null) {
+            loadThumbnail()
+        } else {
+            holder.artworkJob = viewScope.launch {
+                val images = savedArticle(offlineId)?.images.orEmpty()
+                val encoded = images[row.artwork] ?: images.values.firstOrNull()
+                val bitmap = withContext(Dispatchers.Default) {
+                    encoded?.let { SignalArtwork.decode(it, size) }
+                }
+                if (bitmap == null) loadThumbnail()
+                else {
+                    view.setImageBitmap(bitmap)
+                    view.isVisible = true
+                }
+            }
+        }
+    }
+
+    private fun clearArtwork(holder: Holder) {
+        holder.artworkJob?.cancel()
+        holder.artworkJob = null
+        Picasso.get().cancelRequest(holder.artwork)
+        holder.artwork.setImageDrawable(null)
+        holder.artwork.isVisible = false
+    }
+
+    override fun onViewRecycled(holder: Holder) {
+        clearArtwork(holder)
+        super.onViewRecycled(holder)
+    }
+
     fun replace(items: List<SignalRow>) {
         rows = items
         notifyDataSetChanged()
@@ -880,5 +939,7 @@ private class SignalRows : RecyclerView.Adapter<SignalRows.Holder>() {
         val title: TextView = view.findViewById(R.id.signalRowTitle)
         val detail: TextView = view.findViewById(R.id.signalRowDetail)
         val more: ImageButton = view.findViewById(R.id.signalRowMenu)
+        val artwork: ImageView = view.findViewById(R.id.signalRowArtwork)
+        var artworkJob: Job? = null
     }
 }

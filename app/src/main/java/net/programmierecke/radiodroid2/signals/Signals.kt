@@ -196,8 +196,7 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
         val html = full?.first ?: article.html
         val images = linkedMapOf<String, String>()
         if (network && prefs.getBoolean(IMAGES, false)) {
-            val urls = (Jsoup.parseBodyFragment(html).select("img[src]").map { it.attr("src") } + article.image)
-                .filter(String::isNotBlank).distinct().take(4)
+            val urls = SignalFeedClient.articleImages(html, article.image)
             for (url in urls) {
                 currentCoroutineContext().ensureActive()
                 val image = runCatching { client.image(url) }.getOrNull() ?: continue

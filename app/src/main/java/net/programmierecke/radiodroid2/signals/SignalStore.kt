@@ -38,7 +38,7 @@ internal data class SignalTopic(
 
 internal data class CheckedArticles(val added: List<String>, val topicSaves: Set<String>)
 
-internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signals.db", null, 3) {
+internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signals.db", null, 4) {
     override fun onConfigure(db: SQLiteDatabase) = db.setForeignKeyConstraintsEnabled(true)
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -66,6 +66,10 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) db.execSQL("ALTER TABLE feeds ADD COLUMN expiresAt INTEGER NOT NULL DEFAULT 0")
         if (oldVersion < 3) createTopicAndWatchTables(db)
+        if (oldVersion < 4) {
+            // Reparse followed feeds once so the new artwork fields populate existing articles.
+            db.execSQL("UPDATE feeds SET etag='', modified='' WHERE followed=1 AND url NOT LIKE 'page-watch:%'")
+        }
     }
 
     private fun createTopicAndWatchTables(db: SQLiteDatabase) {
@@ -384,7 +388,8 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
             else db.query("articles", arrayOf("id"), "feed=? AND canonical=?", arrayOf(feed, canonical),
                 null, null, null, "1").use { if (it.moveToFirst()) it.getString(0) else hash }
             val old = article(id)
-            if (old != null && (!update || (old.title == entry.title && old.html == entry.html && old.url == entry.url))) continue
+            if (old != null && (!update || (old.title == entry.title && old.html == entry.html &&
+                        old.url == entry.url && old.image == entry.image))) continue
             val values = ContentValues().apply {
                 put("title", entry.title)
                 put("url", entry.url)

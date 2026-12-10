@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 | Release | Changes |
 | --- | --- |
+| [1.0.20](https://github.com/kingbonj/antenna/releases/tag/v1.0.20) | Fixed publisher thumbnails in Signals lists and images in the article reader, with broader support for RSS, Atom and JSON Feed artwork. |
 | [1.0.19](https://github.com/kingbonj/antenna/releases/tag/v1.0.19) | Added topic feeds, public page watches, a one-tap Summary action and pull-to-refresh across media lists. |
 | [1.0.18](https://github.com/kingbonj/antenna/releases/tag/v1.0.18) | Improved text contrast across all Gruvbox themes, including the Signals unsubscribe dialog. |
 | [1.0.17](https://github.com/kingbonj/antenna/releases/tag/v1.0.17) | Branded Signals icons, separate feed and article search tabs, bulk feed management, optional feed expiry, and All views for Signals and YouTube. |
