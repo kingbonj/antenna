@@ -3,13 +3,14 @@ package net.programmierecke.radiodroid2;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.core.graphics.ColorUtils;
 import androidx.preference.PreferenceManager;
 import androidx.test.core.app.ApplicationProvider;
@@ -20,17 +21,16 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
 import androidx.test.runner.lifecycle.Stage;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.BySelector;
+import androidx.test.uiautomator.Direction;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.Until;
 
-import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-
-import java.util.ArrayList;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -54,13 +54,13 @@ public class ThemeAppearanceTest {
             assertEquals("dark", prefs.getString("theme_name", null));
             InstrumentationRegistry.getInstrumentation().runOnMainSync(
                     () -> assertPalette(initial, 0xff282828, 0xfffbf1c7));
-            checkTabScreens(0xfffbf1c7);
+            checkTabScreens();
 
             tap(By.res(app.getPackageName(), "nav_item_settings"));
             tap(By.text(app.getString(R.string.settings_appearance)));
             tap(By.text(app.getString(R.string.settings_theme_selection_title)));
             BySelector lightChoice = By.text(app.getString(R.string.theme_gruvbox_light)).checkable(true);
-            tap(lightChoice);
+            selectTheme(lightChoice);
             assertTrue(ui.wait(Until.gone(lightChoice), 5000));
             assertTrue(ui.wait(Until.hasObject(By.res(app.getPackageName(), "bottom_navigation")), 5000));
             assertEquals("light", prefs.getString("theme_name", null));
@@ -71,47 +71,118 @@ public class ThemeAppearanceTest {
                         .findFirst().orElseThrow(() -> new AssertionError("Themed activity did not resume"));
                 assertPalette(themed, 0xfffbf1c7, 0xff282828);
             });
-            checkTabScreens(0xff282828);
+            checkTabScreens();
         } finally {
             prefs.edit().putString("theme_name", original).commit();
         }
     }
 
     @Test
-    public void everyGruvboxVariantHasReadableMenusSettingsAndTabs() {
+    public void everyGruvboxVariantHasReadableTextAndDialogActions() {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(app);
+        String original = prefs.getString("theme_name", null);
+        ActivityMain host = activity.launchActivity(null);
+        try {
+            for (String key : app.getResources().getStringArray(R.array.theme_values)) {
+                prefs.edit().putString("theme_name", key).commit();
+                InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                    Context theme = new ContextThemeWrapper(host, Utils.getThemeResId(host));
+                    int window = color(theme, android.R.attr.colorBackground);
+                    int chrome = color(theme, R.attr.antennaToolbarBackground);
+                    int surface = color(theme, com.google.android.material.R.attr.colorSurface);
+                    int selection = color(theme, R.attr.antennaSelectionColor);
+                    int accent = color(theme, com.google.android.material.R.attr.colorPrimary);
+                    for (int paper : new int[]{window, chrome, surface, selection}) {
+                        assertContrast(key + " primary text", color(theme, android.R.attr.textColorPrimary), paper);
+                        assertContrast(key + " secondary text", color(theme, android.R.attr.textColorSecondary), paper);
+                    }
+                    for (int paper : new int[]{window, chrome, surface}) {
+                        assertContrast(key + " action text", accent, paper);
+                    }
+                    assertContrast(key + " filled button text",
+                            color(theme, com.google.android.material.R.attr.colorOnPrimary), accent);
+                    assertContrast(key + " notification count",
+                            color(theme, com.google.android.material.R.attr.colorOnSecondary),
+                            color(theme, com.google.android.material.R.attr.colorSecondary));
+
+                    AlertDialog material = new MaterialAlertDialogBuilder(theme)
+                            .setMessage("Unsubscribe from the feed?")
+                            .setPositiveButton(R.string.podcast_unsubscribe, null)
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .setNeutralButton(android.R.string.ok, null).create();
+                    assertDialogContrast(key + " Material", material, surface, accent);
+                    AlertDialog appCompat = new AlertDialog.Builder(theme)
+                            .setMessage("Unsubscribe from the feed?")
+                            .setPositiveButton(R.string.podcast_unsubscribe, null)
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .setNeutralButton(android.R.string.ok, null).create();
+                    assertDialogContrast(key + " AppCompat", appCompat, surface, accent);
+                });
+            }
+        } finally {
+            prefs.edit().putString("theme_name", original).commit();
+        }
+    }
+
+    private static void assertDialogContrast(String label, AlertDialog dialog, int background, int accent) {
+        dialog.show();
+        try {
+            TextView body = dialog.findViewById(android.R.id.message);
+            assertNotNull(body);
+            assertContrast(label + " body", body.getCurrentTextColor(), background);
+            for (int type : new int[]{AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL}) {
+                int ink = dialog.getButton(type).getCurrentTextColor();
+                assertEquals(label + " button " + type + " uses the selected accent", accent, ink);
+                assertContrast(label + " button " + type, ink, background);
+            }
+        } finally {
+            dialog.dismiss();
+        }
+    }
+
+    private static int color(Context context, int attribute) {
+        return Utils.themeAttributeToColor(attribute, context, Color.TRANSPARENT);
+    }
+
+    private static void assertContrast(String label, int ink, int paper) {
+        double contrast = ColorUtils.calculateContrast(ink, paper);
+        assertTrue(label + " contrast " + contrast, contrast >= 4.5);
+    }
+
+    @Test
+    public void lightAndDarkThemesRenderReadableMenusSettingsAndTabs() {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(app);
         String original = prefs.getString("theme_name", null);
         String[] keys = app.getResources().getStringArray(R.array.theme_values);
         String[] names = app.getResources().getStringArray(R.array.theme_entries);
-        int[] backgrounds = {0xfffbf1c7, 0xfff2e5bc, 0xfff9f5d7, 0xff282828, 0xff32302f, 0xff1d2021};
-        assertEquals(backgrounds.length, keys.length);
         activity.launchActivity(null);
         try {
-            for (int i = 0; i < keys.length; i++) {
+            for (String key : new String[]{"light", "dark"}) {
+                int index = java.util.Arrays.asList(keys).indexOf(key);
                 tap(By.res(app.getPackageName(), "nav_item_settings"));
                 tap(By.text(app.getString(R.string.settings_appearance)));
                 tap(By.text(app.getString(R.string.settings_theme_selection_title)));
-                tap(By.text(names[i]).checkable(true));
-                assertTrue(ui.wait(Until.gone(By.text(names[i]).checkable(true)), 6000));
-                assertEquals(keys[i], prefs.getString("theme_name", null));
+                selectTheme(By.text(names[index]).checkable(true));
+                assertTrue(ui.wait(Until.gone(By.text(names[index]).checkable(true)), 6000));
+                assertEquals(key, prefs.getString("theme_name", null));
                 tap(By.res(app.getPackageName(), "nav_item_stations"));
-                final int paper = backgrounds[i];
-                boolean dark = keys[i].startsWith("dark");
+                boolean dark = key.equals("dark");
+                int paper = dark ? 0xff282828 : 0xfffbf1c7;
                 int ink = dark ? 0xfffbf1c7 : 0xff282828;
                 InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> assertPalette(resumed(), paper, ink));
                 tap(By.desc(app.getString(androidx.appcompat.R.string.abc_action_menu_overflow_description)));
                 int[] titles = {R.string.nav_item_add_sleep, R.string.add_station_by_url, R.string.nav_item_history};
                 double lowest = Double.POSITIVE_INFINITY;
-                for (int title : titles) lowest = Math.min(lowest, renderedContrast(By.text(app.getString(title))));
-                Log.i("AntennaPalette", keys[i] + " minimum overflow contrast " + lowest);
+                for (int title : titles) lowest = Math.min(lowest, assertRenderedContrast(ui, By.text(app.getString(title))));
+                Log.i("AntennaPalette", key + " minimum overflow contrast " + lowest);
                 ui.pressBack();
-                checkTabScreens(ink);
+                checkTabScreens();
                 tap(By.res(app.getPackageName(), "nav_item_settings"));
-                renderedContrast(By.text(app.getString(R.string.settings_appearance)));
+                assertRenderedContrast(ui, By.text(app.getString(R.string.settings_appearance)));
                 tap(By.text(app.getString(R.string.settings_appearance)));
-                renderedContrast(By.text(app.getString(R.string.settings_theme_selection_title)));
+                assertRenderedContrast(ui, By.text(app.getString(R.string.settings_theme_selection_title)));
                 tap(By.text(app.getString(R.string.settings_theme_selection_title)));
-                for (String name : names) renderedContrast(By.text(name).checkable(true));
+                assertRenderedContrast(ui, By.text(names[index]).checkable(true));
                 ui.pressBack();
                 ui.pressBack();
                 tap(By.res(app.getPackageName(), "nav_item_stations"));
@@ -128,7 +199,7 @@ public class ThemeAppearanceTest {
     }
 
     // Sample the painted glyphs and the dominant background inside the label's screen bounds.
-    private double renderedContrast(BySelector label) {
+    static double assertRenderedContrast(UiDevice ui, BySelector label) {
         UiObject2 text = ui.wait(Until.findObject(label), 8000);
         assertNotNull("Missing label " + label, text);
         ui.waitForIdle();
@@ -198,7 +269,7 @@ public class ThemeAppearanceTest {
         assertTrue(play.getLayoutParams().height >= 48 * activity.getResources().getDisplayMetrics().density);
     }
 
-    private void checkTabScreens(int selectedInk) {
+    private void checkTabScreens() {
         for (String page : new String[]{"nav_item_podcasts", "nav_item_youtube"}) {
             tap(By.res(app.getPackageName(), page));
             tap(By.res(app.getPackageName(), "media_navigation"));
@@ -212,5 +283,18 @@ public class ThemeAppearanceTest {
         UiObject2 view = ui.wait(Until.findObject(selector), 8000);
         assertNotNull("Missing UI control " + selector, view);
         view.click();
+    }
+
+    private void selectTheme(BySelector choice) {
+        if (ui.wait(Until.hasObject(choice), 1500)) {
+            tap(choice);
+            return;
+        }
+        UiObject2 list = ui.wait(Until.findObject(By.clazz("android.widget.ListView")), 8000);
+        assertNotNull("Missing theme choices", list);
+        while (!ui.hasObject(choice) && list.scroll(Direction.UP, 1.0f)) {
+            // The dialog may open scrolled to the current choice.
+        }
+        tap(choice);
     }
 }

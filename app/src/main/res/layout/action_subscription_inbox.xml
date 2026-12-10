@@ -14,7 +14,7 @@
         android:layout_gravity="center"
         android:importantForAccessibility="no"
         app:srcCompat="@drawable/ic_notification_bell"
-        app:tint="?attr/colorOnPrimary" />
+        app:tint="?android:attr/textColorPrimary" />
 
     <TextView
         android:id="@+id/subscriptionUnreadCount"

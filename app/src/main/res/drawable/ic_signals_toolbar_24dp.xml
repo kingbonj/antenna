@@ -3,7 +3,7 @@
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
     <path
         android:pathData="@string/antenna_mark_stem_path"
-        android:strokeColor="?attr/colorOnPrimary"
+        android:strokeColor="?android:attr/textColorPrimary"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="2.35" />

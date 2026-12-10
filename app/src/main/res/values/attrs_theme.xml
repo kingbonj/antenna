@@ -18,6 +18,8 @@
     <attr name="swipeDeleteBackgroundColor" format="reference" />
 
     <attr name="colorAccentMy" format="reference" />
+    <attr name="antennaAccentColor" format="color|reference" />
+    <attr name="antennaToolbarBackground" format="color|reference" />
     <attr name="antennaToolbarTheme" format="reference" />
     <attr name="antennaPopupTheme" format="reference" />
     <attr name="antennaDividerColor" format="reference" />

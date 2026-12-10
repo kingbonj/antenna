@@ -16,6 +16,7 @@
         <item name="windowActionBar">false</item>
         <item name="dialogTheme">@style/DialogTheme</item>
         <item name="alertDialogTheme">@style/AlertTheme</item>
+        <item name="materialAlertDialogTheme">@style/AntennaMaterialAlert</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
         <item name="android:windowBackground">@color/windowBackground</item>
         <item name="android:colorBackground">@color/windowBackground</item>
@@ -23,13 +24,14 @@
         <item name="android:textColorPrimary">@color/textColorPrimary</item>
         <item name="android:textColorSecondary">@color/textColorSecondary</item>
         <item name="android:textColorHint">@color/textColorSecondary</item>
+        <item name="android:textColorLink">?attr/antennaAccentColor</item>
         <item name="android:listDivider">@drawable/antenna_divider</item>
         <item name="android:dividerVertical">@drawable/antenna_divider</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimary">?attr/antennaAccentColor</item>
         <item name="colorPrimaryDark">@color/gruvboxRaisedLight</item>
         <item name="colorPrimaryVariant">@color/gruvboxRaisedLight</item>
-        <item name="colorOnPrimary">@color/textColorPrimary</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorOnPrimary">@color/gruvboxSurfaceLight</item>
+        <item name="colorAccent">?attr/antennaAccentColor</item>
         <item name="android:colorAccent">?attr/colorAccent</item>
         <item name="colorSecondary">?attr/colorAccent</item>
         <item name="colorOnSecondary">@color/gruvboxSurfaceLight</item>
@@ -40,6 +42,8 @@
         <item name="colorControlActivated">?attr/colorAccent</item>
         <item name="colorControlHighlight">#22AF3A03</item>
         <item name="colorError">@color/gruvboxRedLight</item>
+        <item name="antennaAccentColor">@color/colorAccent</item>
+        <item name="antennaToolbarBackground">@color/colorPrimary</item>
         <item name="antennaToolbarTheme">@style/AntennaToolbar.Light</item>
         <item name="antennaPopupTheme">@style/AntennaPopup.Light</item>
         <item name="antennaDividerColor">@color/gruvboxRaisedLight</item>
@@ -71,7 +75,9 @@
         <item name="android:itemBackground">?android:attr/colorBackground</item>
         <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColor</item>
 
-        <item name="snackbarButtonStyle">@style/SnackBarButton</item>
+        <item name="snackbarStyle">@style/AntennaSnackbar</item>
+        <item name="snackbarTextViewStyle">@style/AntennaSnackbarText</item>
+        <item name="snackbarButtonStyle">@style/AntennaSnackbarButton</item>
 
         <!-- workaround for lower API -->
         <item name="colorAccentMy">?attr/colorAccent</item>
@@ -84,6 +90,7 @@
         <item name="windowActionBar">false</item>
         <item name="dialogTheme">@style/DialogTheme.Dark</item>
         <item name="alertDialogTheme">@style/AlertTheme.Dark</item>
+        <item name="materialAlertDialogTheme">@style/AntennaMaterialAlert</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme.Dark</item>
         <item name="android:windowBackground">@color/windowBackgroundDark</item>
         <item name="android:colorBackground">@color/windowBackgroundDark</item>
@@ -91,13 +98,14 @@
         <item name="android:textColorPrimary">@color/textColorPrimaryDark</item>
         <item name="android:textColorSecondary">@color/textColorSecondaryDark</item>
         <item name="android:textColorHint">@color/textColorSecondaryDark</item>
+        <item name="android:textColorLink">?attr/antennaAccentColor</item>
         <item name="android:listDivider">@drawable/antenna_divider</item>
         <item name="android:dividerVertical">@drawable/antenna_divider</item>
-        <item name="colorPrimary">@color/colorPrimaryDark</item>
+        <item name="colorPrimary">?attr/antennaAccentColor</item>
         <item name="colorPrimaryDark">@color/windowBackgroundDark</item>
         <item name="colorPrimaryVariant">@color/gruvboxRaisedDark</item>
-        <item name="colorOnPrimary">@color/textColorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccentDark</item>
+        <item name="colorOnPrimary">@color/textColorPrimary</item>
+        <item name="colorAccent">?attr/antennaAccentColor</item>
         <item name="android:colorAccent">?attr/colorAccent</item>
         <item name="colorSecondary">?attr/colorAccent</item>
         <item name="colorOnSecondary">@color/textColorPrimary</item>
@@ -108,6 +116,8 @@
         <item name="colorControlActivated">?attr/colorAccent</item>
         <item name="colorControlHighlight">#30FABD2F</item>
         <item name="colorError">@color/gruvboxWarningDark</item>
+        <item name="antennaAccentColor">@color/colorAccentDark</item>
+        <item name="antennaToolbarBackground">@color/colorPrimaryDark</item>
         <item name="antennaToolbarTheme">@style/AntennaToolbar.Dark</item>
         <item name="antennaPopupTheme">@style/AntennaPopup.Dark</item>
         <item name="antennaDividerColor">@color/gruvboxRaisedDark</item>
@@ -140,7 +150,9 @@
         <item name="android:itemBackground">?android:attr/colorBackground</item>
         <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColorDark</item>
 
-        <item name="snackbarButtonStyle">@style/SnackBarButtonDark</item>
+        <item name="snackbarStyle">@style/AntennaSnackbar</item>
+        <item name="snackbarTextViewStyle">@style/AntennaSnackbarText</item>
+        <item name="snackbarButtonStyle">@style/AntennaSnackbarButton</item>
 
         <!-- workaround for lower API -->
         <item name="colorAccentMy">?attr/colorAccent</item>
@@ -151,25 +163,25 @@
     <style name="MyMaterialTheme.LightSoft" parent="MyMaterialTheme">
         <item name="android:windowBackground">@color/gruvboxLightSoft</item>
         <item name="android:colorBackground">@color/gruvboxLightSoft</item>
-        <item name="colorAccent">@color/gruvboxFadedPurple</item>
+        <item name="antennaAccentColor">@color/gruvboxFadedPurple</item>
     </style>
 
     <style name="MyMaterialTheme.LightHard" parent="MyMaterialTheme">
         <item name="android:windowBackground">@color/gruvboxSurfaceLight</item>
         <item name="android:colorBackground">@color/gruvboxSurfaceLight</item>
-        <item name="colorAccent">@color/gruvboxFadedBlue</item>
+        <item name="antennaAccentColor">@color/gruvboxFadedBlue</item>
     </style>
 
     <style name="MyMaterialTheme.DarkSoft" parent="MyMaterialTheme.Dark">
         <item name="android:windowBackground">@color/gruvboxSurfaceDark</item>
         <item name="android:colorBackground">@color/gruvboxSurfaceDark</item>
-        <item name="colorAccent">@color/gruvboxBrightAqua</item>
+        <item name="antennaAccentColor">@color/gruvboxBrightAqua</item>
     </style>
 
     <style name="MyMaterialTheme.DarkHard" parent="MyMaterialTheme.Dark">
         <item name="android:windowBackground">@color/gruvboxDarkHard</item>
         <item name="android:colorBackground">@color/gruvboxDarkHard</item>
-        <item name="colorAccent">@color/gruvboxBrightOrange</item>
+        <item name="antennaAccentColor">@color/gruvboxBrightOrange</item>
     </style>
 
     <style name="IconButton" parent="Widget.MaterialComponents.Button.TextButton">
@@ -185,8 +197,11 @@
         <item name="android:textColorPrimary">@color/textColorPrimary</item>
         <item name="android:textColorSecondary">@color/textColorSecondary</item>
         <item name="colorSurface">@color/gruvboxSurfaceLight</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="colorPrimary">@color/colorAccent</item>
+        <item name="colorOnSurface">@color/textColorPrimary</item>
+        <item name="colorOnPrimary">@color/gruvboxSurfaceLight</item>
+        <item name="android:colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorPrimary">?attr/antennaAccentColor</item>
     </style>
 
     <style name="DialogTheme.Dark" parent="Theme.MaterialComponents.Dialog">
@@ -195,38 +210,49 @@
         <item name="android:textColorPrimary">@color/textColorPrimaryDark</item>
         <item name="android:textColorSecondary">@color/textColorSecondaryDark</item>
         <item name="colorSurface">@color/gruvboxSurfaceDark</item>
-        <item name="colorAccent">@color/colorAccentDark</item>
-        <item name="colorPrimary">@color/colorAccentDark</item>
+        <item name="colorOnSurface">@color/textColorPrimaryDark</item>
+        <item name="colorOnPrimary">@color/textColorPrimary</item>
+        <item name="android:colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorPrimary">?attr/antennaAccentColor</item>
     </style>
 
     <style name="AlertTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
         <item name="android:colorBackgroundFloating">@color/gruvboxSurfaceLight</item>
         <item name="android:textColorPrimary">@color/textColorPrimary</item>
         <item name="android:textColorSecondary">@color/textColorSecondary</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorPrimary">?attr/antennaAccentColor</item>
     </style>
 
     <style name="AlertTheme.Dark" parent="Theme.AppCompat.Dialog.Alert">
         <item name="android:colorBackgroundFloating">@color/gruvboxSurfaceDark</item>
         <item name="android:textColorPrimary">@color/textColorPrimaryDark</item>
         <item name="android:textColorSecondary">@color/textColorSecondaryDark</item>
-        <item name="colorAccent">@color/colorAccentDark</item>
+        <item name="android:colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorPrimary">?attr/antennaAccentColor</item>
     </style>
 
     <style name="BottomSheetDialogTheme" parent="Theme.MaterialComponents.Light.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/BottomSheetTheme</item>
-        <item name="colorPrimary">@color/colorAccent</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimary">?attr/antennaAccentColor</item>
+        <item name="colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorOnPrimary">@color/gruvboxSurfaceLight</item>
         <item name="colorSurface">@color/gruvboxSurfaceLight</item>
+        <item name="colorOnSurface">@color/textColorPrimary</item>
         <item name="android:textColorPrimary">@color/textColorPrimary</item>
         <item name="android:textColorSecondary">@color/textColorSecondary</item>
     </style>
 
     <style name="BottomSheetDialogTheme.Dark" parent="Theme.MaterialComponents.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/BottomSheetTheme.Dark</item>
-        <item name="colorPrimary">@color/colorAccentDark</item>
-        <item name="colorAccent">@color/colorAccentDark</item>
+        <item name="colorPrimary">?attr/antennaAccentColor</item>
+        <item name="colorAccent">?attr/antennaAccentColor</item>
+        <item name="colorOnPrimary">@color/textColorPrimary</item>
         <item name="colorSurface">@color/gruvboxSurfaceDark</item>
+        <item name="colorOnSurface">@color/textColorPrimaryDark</item>
         <item name="elevationOverlayEnabled">false</item>
         <item name="android:textColorPrimary">@color/textColorPrimaryDark</item>
         <item name="android:textColorSecondary">@color/textColorSecondaryDark</item>
@@ -249,19 +275,24 @@
 
     <style name="AntennaTextButton" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:minHeight">48dp</item>
-        <item name="android:textColor">?attr/colorAccent</item>
     </style>
 
-    <style name="StationArtworkAlert" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
-        <item name="colorSurface">@color/gruvboxSurfaceLight</item>
-        <item name="colorPrimary">@color/colorAccent</item>
+    <style name="AntennaMaterialAlert" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleTextStyle">@style/AntennaAlertTitle</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/AntennaAlertBody</item>
         <item name="elevationOverlayEnabled">false</item>
-        <item name="shapeAppearanceOverlay">@style/StationArtworkAlertShape</item>
     </style>
 
-    <style name="StationArtworkAlert.Dark" parent="StationArtworkAlert">
-        <item name="colorSurface">@color/gruvboxSurfaceDark</item>
-        <item name="colorPrimary">@color/colorAccentDark</item>
+    <style name="AntennaAlertTitle" parent="MaterialAlertDialog.MaterialComponents.Title.Text">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="AntennaAlertBody" parent="MaterialAlertDialog.MaterialComponents.Body.Text">
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="StationArtworkAlert" parent="AntennaMaterialAlert">
+        <item name="shapeAppearanceOverlay">@style/StationArtworkAlertShape</item>
     </style>
 
     <style name="StationArtworkAlertShape">
@@ -322,29 +353,83 @@
         <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
 
-    <style name="SnackBarButton" parent="@style/Widget.MaterialComponents.Button.TextButton.Snackbar">
-        <item name="android:textColor">@color/snackBarButtonColor</item>
+    <style name="AntennaSnackbar" parent="Widget.MaterialComponents.Snackbar">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="actionTextColorAlpha">1</item>
     </style>
 
-    <style name="SnackBarButtonDark" parent="@style/Widget.MaterialComponents.Button.TextButton.Snackbar">
-        <item name="android:textColor">@color/snackBarButtonColor</item>
+    <style name="AntennaSnackbarText" parent="Widget.MaterialComponents.Snackbar.TextView">
+        <item name="android:alpha">1</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
-<style name="MyMaterialTheme.DarkRed" parent="MyMaterialTheme.Dark"><item name="colorAccent">#fb4934</item></style>
-    <style name="MyMaterialTheme.DarkGreen" parent="MyMaterialTheme.Dark"><item name="colorAccent">#b8bb26</item></style>
-    <style name="MyMaterialTheme.DarkYellow" parent="MyMaterialTheme.Dark"><item name="colorAccent">#fabd2f</item></style>
-    <style name="MyMaterialTheme.DarkBlue" parent="MyMaterialTheme.Dark"><item name="colorAccent">#83a598</item></style>
-    <style name="MyMaterialTheme.DarkPurple" parent="MyMaterialTheme.Dark"><item name="colorAccent">#d3869b</item></style>
-    <style name="MyMaterialTheme.DarkAqua" parent="MyMaterialTheme.Dark"><item name="colorAccent">#8ec07c</item></style>
-    <style name="MyMaterialTheme.DarkGray" parent="MyMaterialTheme.Dark"><item name="colorAccent">#a89984</item></style>
-    <style name="MyMaterialTheme.DarkCream" parent="MyMaterialTheme.Dark"><item name="colorAccent">#ebdbb2</item></style>
-    <style name="MyMaterialTheme.LightRed" parent="MyMaterialTheme"><item name="colorAccent">#9d0006</item><item name="colorTabUnderline">@color/terminal_cc241d</item></style>
-<style name="MyMaterialTheme.LightGreen" parent="MyMaterialTheme"><item name="colorAccent">#79740e</item><item name="colorTabUnderline">@color/terminal_98971a</item></style>
-<style name="MyMaterialTheme.LightYellow" parent="MyMaterialTheme"><item name="colorAccent">#8f6200</item><item name="colorTabUnderline">@color/terminal_d79921</item></style>
-<style name="MyMaterialTheme.LightBlue" parent="MyMaterialTheme"><item name="colorAccent">#076678</item><item name="colorTabUnderline">@color/terminal_458588</item></style>
-<style name="MyMaterialTheme.LightPurple" parent="MyMaterialTheme"><item name="colorAccent">#8f3f71</item><item name="colorTabUnderline">@color/terminal_b16286</item></style>
-<style name="MyMaterialTheme.LightAqua" parent="MyMaterialTheme"><item name="colorAccent">#427b58</item><item name="colorTabUnderline">@color/terminal_689d6a</item></style>
-<style name="MyMaterialTheme.LightGray" parent="MyMaterialTheme"><item name="colorAccent">#665c54</item><item name="colorTabUnderline">@color/terminal_928374</item></style>
-<style name="MyMaterialTheme.LightCream" parent="MyMaterialTheme"><item name="colorAccent">#504945</item><item name="colorTabUnderline">@color/terminal_ebdbb2</item></style>
-<style name="MyMaterialTheme.LightOrange" parent="MyMaterialTheme"><item name="colorAccent">#af3a03</item><item name="colorTabUnderline">@color/terminal_d65d0e</item></style>
-<style name="MyMaterialTheme.DarkOrange" parent="MyMaterialTheme.Dark"><item name="colorAccent">#fe8019</item><item name="colorTabUnderline">@color/terminal_d65d0e</item></style>
+
+    <style name="AntennaSnackbarButton" parent="Widget.MaterialComponents.Button.TextButton.Snackbar">
+        <item name="android:textColor">?attr/antennaAccentColor</item>
+    </style>
+
+    <!-- Accents used for text are adjusted where the terminal shade is too close to the surface. -->
+    <style name="MyMaterialTheme.DarkRed" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">#FB826E</item>
+    </style>
+    <style name="MyMaterialTheme.DarkGreen" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">#B8BB26</item>
+    </style>
+    <style name="MyMaterialTheme.DarkYellow" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">@color/colorAccentDark</item>
+    </style>
+    <style name="MyMaterialTheme.DarkBlue" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">#89AE9E</item>
+    </style>
+    <style name="MyMaterialTheme.DarkPurple" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">#DA91A4</item>
+    </style>
+    <style name="MyMaterialTheme.DarkAqua" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">@color/gruvboxBrightAqua</item>
+    </style>
+    <style name="MyMaterialTheme.DarkGray" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">#B4A592</item>
+    </style>
+    <style name="MyMaterialTheme.DarkCream" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">@color/terminal_ebdbb2</item>
+    </style>
+    <style name="MyMaterialTheme.LightRed" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">@color/gruvboxRedLight</item>
+        <item name="colorTabUnderline">@color/terminal_cc241d</item>
+    </style>
+    <style name="MyMaterialTheme.LightGreen" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">#64600C</item>
+        <item name="colorTabUnderline">@color/terminal_98971a</item>
+    </style>
+    <style name="MyMaterialTheme.LightYellow" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">#785300</item>
+        <item name="colorTabUnderline">@color/terminal_d79921</item>
+    </style>
+    <style name="MyMaterialTheme.LightBlue" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">@color/gruvboxFadedBlue</item>
+        <item name="colorTabUnderline">@color/terminal_458588</item>
+    </style>
+    <style name="MyMaterialTheme.LightPurple" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">@color/gruvboxFadedPurple</item>
+        <item name="colorTabUnderline">@color/terminal_b16286</item>
+    </style>
+    <style name="MyMaterialTheme.LightAqua" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">#356749</item>
+        <item name="colorTabUnderline">@color/terminal_689d6a</item>
+    </style>
+    <style name="MyMaterialTheme.LightGray" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">#665C54</item>
+        <item name="colorTabUnderline">@color/terminal_928374</item>
+    </style>
+    <style name="MyMaterialTheme.LightCream" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">@color/textColorSecondary</item>
+        <item name="colorTabUnderline">@color/terminal_ebdbb2</item>
+    </style>
+    <style name="MyMaterialTheme.LightOrange" parent="MyMaterialTheme">
+        <item name="antennaAccentColor">@color/colorAccent</item>
+        <item name="colorTabUnderline">@color/terminal_d65d0e</item>
+    </style>
+    <style name="MyMaterialTheme.DarkOrange" parent="MyMaterialTheme.Dark">
+        <item name="antennaAccentColor">@color/gruvboxBrightOrange</item>
+        <item name="colorTabUnderline">@color/terminal_d65d0e</item>
+    </style>
 </resources>

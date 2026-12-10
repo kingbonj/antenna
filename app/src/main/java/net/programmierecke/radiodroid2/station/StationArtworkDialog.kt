@@ -96,8 +96,7 @@ class StationArtworkDialog : DialogFragment() {
         content.isFocusableInTouchMode = true
         content.requestFocus()
 
-        val alertStyle = if (Utils.isDarkTheme(context)) R.style.StationArtworkAlert_Dark else R.style.StationArtworkAlert
-        return MaterialAlertDialogBuilder(context, alertStyle)
+        return MaterialAlertDialogBuilder(context, R.style.StationArtworkAlert)
             .setTitle(R.string.station_artwork_edit)
             .setView(content)
             .setNegativeButton(android.R.string.cancel, null)

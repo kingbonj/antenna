@@ -63,8 +63,7 @@ class StationEditorDialog : DialogFragment() {
         }
         content.isFocusableInTouchMode = true
         content.requestFocus()
-        val style = if (Utils.isDarkTheme(requireContext())) R.style.StationArtworkAlert_Dark else R.style.StationArtworkAlert
-        return MaterialAlertDialogBuilder(requireContext(), style)
+        return MaterialAlertDialogBuilder(requireContext(), R.style.StationArtworkAlert)
             .setTitle(if (stationId == null) R.string.add_station_by_url else R.string.edit_private_station)
             .setView(content)
             .setNegativeButton(android.R.string.cancel, null)

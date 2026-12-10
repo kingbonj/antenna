@@ -711,7 +711,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         getMenuInflater().inflate(R.menu.menu_main, menu);
 
         final Toolbar myToolbar = (Toolbar) findViewById(R.id.my_awesome_toolbar);
-        int toolbarInk = Utils.themeAttributeToColor(com.google.android.material.R.attr.colorOnPrimary, this, Color.BLACK);
+        int toolbarInk = Utils.themeAttributeToColor(android.R.attr.textColorPrimary, this, Color.BLACK);
         for (int i = 0; i < menu.size(); i++) {
             MenuItem item = menu.getItem(i);
             if (item.getIcon() != null) MenuItemCompat.setIconTintList(item, ColorStateList.valueOf(toolbarInk));

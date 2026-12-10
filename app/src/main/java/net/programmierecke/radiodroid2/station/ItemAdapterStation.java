@@ -257,7 +257,7 @@ public class ItemAdapterStation
         Context context = getContext();
         boolean playing = playingStationPosition == position && PlayerServiceUtil.isPlaying();
         boolean hasWarning = station.DeletedOnServer || !station.Working;
-        int background = playing ? Utils.themeAttributeToColor(com.google.android.material.R.attr.colorPrimary, context, Color.TRANSPARENT)
+        int background = playing ? Utils.themeAttributeToColor(R.attr.antennaToolbarBackground, context, Color.TRANSPARENT)
                 : Color.TRANSPARENT;
         holder.itemView.setBackgroundColor(background);
 

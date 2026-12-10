@@ -139,6 +139,7 @@ class SignalsTest {
         val feed = "https://example.org/signals-fixture.xml"
         val podcasts = PodcastLibrary(app)
         val show = PodcastShow("Followed podcast", "https://example.org/signals-test-podcast.xml")
+        val previousTheme = prefs.getString("theme_name", null)
         val published = AtomicInteger(0)
         val emulator = ui.executeShellCommand("getprop ro.kernel.qemu").trim() == "1"
         val wasAirplaneMode = emulator && ui.executeShellCommand("settings get global airplane_mode_on").trim() == "1"
@@ -170,7 +171,8 @@ class SignalsTest {
                 .putBoolean("notify_signals", true).putBoolean("notify_podcasts", false)
                 .putBoolean("notify_youtube", false).putBoolean("notify_youtube_music", false)
                 .putString(Signals.FORMAT, "html").putBoolean(Signals.IMAGES, true)
-                .putBoolean(Signals.UNMETERED, false).putString("signals_section", "podcasts").commit()
+                .putBoolean(Signals.UNMETERED, false).putString("signals_section", "podcasts")
+                .putString("theme_name", "dark_red").commit()
             podcasts.subscribe(show)
         }
         try {
@@ -212,7 +214,13 @@ class SignalsTest {
             assertTrue(ui.hasObject(By.text("Followed podcast")))
             control("signalsManageFeeds").click()
             assertTrue(ui.wait(Until.hasObject(By.text("Signals test journal")), 10000))
-            assertTrue(ui.hasObject(By.desc(app.getString(R.string.signals_remove_feed_action, "Signals test journal"))))
+            val remove = By.desc(app.getString(R.string.signals_remove_feed_action, "Signals test journal"))
+            requireNotNull(ui.wait(Until.findObject(remove), 8000)).click()
+            ThemeAppearanceTest.assertRenderedContrast(ui, By.res("android", "button1"))
+            ThemeAppearanceTest.assertRenderedContrast(ui, By.res("android", "button2"))
+            ThemeAppearanceTest.assertRenderedContrast(ui, By.text(
+                app.getString(R.string.signals_remove_feed, "Signals test journal")))
+            ui.pressBack()
             control("signalsManageRemove").click()
             assertTrue(ui.wait(Until.hasObject(By.res("android", "button1")), 8000))
             ui.pressBack()
@@ -244,7 +252,7 @@ class SignalsTest {
             runner.setCustomRequestDispatcher(null)
             runner.runOnMainSync {
                 podcasts.unsubscribe(show)
-                prefs.edit().remove("signals_section").apply()
+                prefs.edit().remove("signals_section").putString("theme_name", previousTheme).apply()
             }
             model.unsubscribe(feed)
         }

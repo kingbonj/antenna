@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 | Release | Changes |
 | --- | --- |
+| [1.0.18](https://github.com/kingbonj/antenna/releases/tag/v1.0.18) | Improved text contrast across all Gruvbox themes, including the Signals unsubscribe dialog. |
 | [1.0.17](https://github.com/kingbonj/antenna/releases/tag/v1.0.17) | Branded Signals icons, separate feed and article search tabs, bulk feed management, optional feed expiry, and All views for Signals and YouTube. |
 | [1.0.16](https://github.com/kingbonj/antenna/releases/tag/v1.0.16) | Added Signals with account-free feed discovery, offline articles, RSS alerts, OPML and an updated podcast cover layout. |
 | [1.0.15](https://github.com/kingbonj/antenna/releases/tag/v1.0.15) | Added a theme-colored bell to the Notifications row in Settings. |

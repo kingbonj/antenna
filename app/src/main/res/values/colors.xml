@@ -12,9 +12,9 @@
     <color name="gruvboxRaisedDark">#504945</color>
     <color name="textColorPrimary">#282828</color>
     <color name="textColorPrimaryDark">#FBF1C7</color>
-    <color name="textColorSecondary">#665C54</color>
-    <color name="textColorSecondaryDark">#BDAE93</color>
-    <color name="colorAccent">#AF3A03</color>
+    <color name="textColorSecondary">#504945</color>
+    <color name="textColorSecondaryDark">#D5C4A1</color>
+    <color name="colorAccent">#A93A03</color>
     <color name="colorAccentDark">#FABD2F</color>
     <color name="gruvboxGreenLight">#427B58</color>
     <color name="gruvboxGreenDark">#8EC7A6</color>
@@ -46,7 +46,6 @@
     <color name="swipeDeleteIconColorDark">@color/textColorPrimary</color>
     <color name="swipeDeleteBackgroundColor">@color/gruvboxRedLight</color>
     <color name="swipeDeleteBackgroundColorDark">@color/gruvboxRedDark</color>
-    <color name="snackBarButtonColor">@color/colorAccentDark</color>
     <color name="gruvboxLightSoft">#F2E5BC</color>
     <color name="gruvboxDarkHard">#1D2021</color>
     <color name="gruvboxFadedPurple">#8F3F71</color>
