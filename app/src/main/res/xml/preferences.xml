@@ -88,6 +88,33 @@
         search:ignore="true" />
 
     <PreferenceScreen
+        android:key="pref_category_signals"
+        android:title="@string/signals"
+        android:summary="@string/signals_settings_summary">
+        <ListPreference android:key="signals_interval" android:title="@string/signals_frequency"
+            android:defaultValue="60" android:entries="@array/signals_interval_labels"
+            android:entryValues="@array/signals_interval_values" />
+        <ListPreference android:key="signals_format" android:title="@string/signals_download_format"
+            android:defaultValue="text" android:entries="@array/signals_format_labels"
+            android:entryValues="@array/signals_format_values" />
+        <SwitchPreferenceCompat android:key="signals_auto_save" android:title="@string/signals_auto_save"
+            android:summary="@string/signals_auto_save_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:key="signals_full_article" android:title="@string/signals_download_full"
+            android:summary="@string/signals_download_full_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:key="signals_images" android:title="@string/signals_download_images"
+            android:summary="@string/signals_download_images_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:key="signals_unmetered" android:title="@string/signals_unmetered"
+            android:defaultValue="true" />
+        <ListPreference android:key="signals_storage" android:title="@string/signals_storage"
+            android:defaultValue="64" android:entries="@array/signals_storage_labels"
+            android:entryValues="@array/signals_storage_values" />
+        <SwitchPreferenceCompat android:key="signals_related_search" android:title="@string/signals_related_search"
+            android:summary="@string/signals_related_search_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:key="signals_local_summary" android:title="@string/signals_summary_setting"
+            android:summary="@string/signals_summary_setting_description" android:defaultValue="false" />
+    </PreferenceScreen>
+
+    <PreferenceScreen
         android:key="pref_category_notifications"
         android:title="@string/settings_notifications"
         android:summary="@string/settings_notifications_summary">
@@ -96,6 +123,8 @@
             android:defaultValue="true" />
         <SwitchPreferenceCompat android:key="notify_podcasts"
             android:title="@string/notify_podcasts" android:defaultValue="true" android:dependency="notify_subscriptions" />
+        <SwitchPreferenceCompat android:key="notify_signals" android:title="@string/notify_signals"
+            android:defaultValue="true" android:dependency="notify_subscriptions" />
         <SwitchPreferenceCompat android:key="notify_youtube"
             android:title="@string/notify_youtube" android:summary="@string/notify_youtube_summary"
             android:defaultValue="true" android:dependency="notify_subscriptions" />

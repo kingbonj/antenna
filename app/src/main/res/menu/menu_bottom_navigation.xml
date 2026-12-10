@@ -14,9 +14,9 @@
 
     <item
             android:id="@+id/nav_item_podcasts"
-            android:icon="@drawable/ic_podcast_24dp"
-            android:title="@string/podcasts"
-            app:contentDescription="@string/podcasts" />
+            android:icon="@drawable/ic_signals_24dp"
+            android:title="@string/signals"
+            app:contentDescription="@string/signals" />
 
     <item
             android:id="@+id/nav_item_youtube"

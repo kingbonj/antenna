@@ -1,8 +1,9 @@
 <resources>
     <string name="settings_notifications">Notifications</string>
-    <string name="settings_notifications_summary">New episodes and videos, check frequency and Android alerts</string>
+    <string name="settings_notifications_summary">New articles, episodes and videos, check frequency and Android alerts</string>
     <string name="notify_check_enabled">Check for new subscription releases</string>
     <string name="notify_podcasts">New podcast episodes</string>
+    <string name="notify_signals">New RSS articles</string>
     <string name="notify_youtube">New YouTube videos</string>
     <string name="notify_youtube_music">New YouTube Music releases</string>
     <string name="notify_youtube_summary">Uploads from your linked account’s subscriptions</string>
@@ -13,7 +14,7 @@
     <string name="notify_android_summary">Manage Android alerts, sound and app icon badges</string>
     <string name="notify_android_enable">Enable Android notifications</string>
     <string name="notify_inbox_title">Subscription updates</string>
-    <string name="notify_inbox_empty">New episodes and videos from your subscriptions will appear here.</string>
+    <string name="notify_inbox_empty">New articles, episodes and videos from your subscriptions will appear here.</string>
     <string name="notify_mark_all_read">Mark all as read</string>
     <string name="notify_unread_entry">Unread</string>
     <string name="notify_entry_source">%1$s · %2$s</string>

@@ -16,6 +16,8 @@ Native ad filtering checks request URLs locally. Updating a filter list contacts
 
 ## Subscription notifications
 
+Signals stores article subscriptions, the reading index, read state and downloads on your device. It can download a public feed directory from GitHub. Article and directory searches run locally. Feed checks contact the publishers you follow. If you enable full article or image downloads, Antenna contacts the corresponding publishers and image hosts. Experimental summaries use an available on-device Android model.
+
 When subscription checks are enabled, Antenna periodically contacts subscribed podcast feeds while the app is open or playing. With a linked Google account and YouTube alerts enabled, it also sends the read-only access token to the YouTube Data API to check subscribed channels for new uploads. Antenna stores seen release IDs, inbox entries and their read status on the device. **Settings → Notifications** controls check frequency and lets you turn checks or Android alerts off.
 
 ## Permissions

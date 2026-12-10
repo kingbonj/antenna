@@ -14,4 +14,6 @@ Native YouTube audio includes TeamNewPipe's [NewPipeExtractor v0.27.1 source](ht
 
 Native YouTube request filtering can download [EasyList and EasyPrivacy](https://easylist.to/) from their publishers and the [Acceptable Ads list](https://acceptableads.com/) from Adblock Plus.
 
+Signals includes feed addresses from Plenary’s [CC0 feed directory](https://github.com/plenaryapp/awesome-rss-feeds) and parses and cleans markup with [jsoup 1.24.1](https://jsoup.org/news/release-1.24.1), published under the [MIT license](https://jsoup.org/license).
+
 The opt-in debug web player includes Mozilla's [GeckoView 161.0.20261130185826 source](https://hg.mozilla.org/releases/mozilla-release/rev/7a5e357cc05ed44e67d9b67ab2b68a53af1df835), licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). The web player installs the unmodified [Adblock Plus extension](https://addons.mozilla.org/en-US/android/addon/adblock-plus/) from Mozilla Add-ons when enabled. The EasyList authors maintain the [EasyList subscription](https://easylist.to/).

@@ -1,0 +1,96 @@
+<resources>
+    <string name="signals">Signals</string>
+    <string name="signals_feeds">Feeds</string>
+    <string name="signals_saved">Saved articles</string>
+    <string name="signals_search">Search articles or discover feeds</string>
+    <string name="signals_search_saved">Search saved articles</string>
+    <string name="signals_add_feed">Add feed or website</string>
+    <string name="signals_feed_url">Feed or website address</string>
+    <string name="signals_preview">Preview</string>
+    <string name="signals_invalid_url">Enter a valid feed or website address</string>
+    <string name="signals_no_feeds">No supported feeds were found at this address.</string>
+    <string name="signals_choose_feed">Choose a feed</string>
+    <string name="signals_all_feeds">All feeds</string>
+    <string name="signals_all_articles">All articles</string>
+    <string name="signals_unread_only">Unread only</string>
+    <string name="signals_empty">Follow a feed to see its articles here. Use search to find feeds or paste a website address.</string>
+    <string name="signals_saved_empty">Articles saved for offline reading will appear here.</string>
+    <string name="signals_no_results">No matching feeds or articles.</string>
+    <string name="signals_refresh">Check now</string>
+    <string name="signals_checked">Feeds checked</string>
+    <string name="signals_request_failed">Couldn’t complete the request. Check the address or try again.</string>
+    <string name="signals_refresh_partial">Some feeds couldn’t be checked. Showing saved articles.</string>
+    <string name="signals_directory">Browse feed directory</string>
+    <string name="signals_directory_refresh">Refresh feed directory</string>
+    <string name="signals_directory_updated">Feed directory updated</string>
+    <string name="signals_directory_retained">Using the last available feed directory</string>
+    <string name="signals_import">Import OPML</string>
+    <string name="signals_export">Export OPML</string>
+    <string name="signals_imported">Imported %d feeds</string>
+    <string name="signals_exported">Subscriptions exported</string>
+    <string name="signals_feed_settings">Feed settings</string>
+    <string name="signals_feed_name">Feed name</string>
+    <string name="signals_remove_feed">Unsubscribe from %1$s? Offline copies stay in Saved articles.</string>
+    <string name="signals_frequency">RSS check frequency</string>
+    <string name="signals_frequency_summary">Checks run while Antenna is open or playing</string>
+    <string name="signals_keywords_hint">Match words or phrases, separated by commas</string>
+    <string name="signals_alert_mode">Feed alerts</string>
+    <string name="signals_save">Save</string>
+    <string name="signals_older">Load older articles</string>
+    <string name="signals_updated">Updated</string>
+    <string name="signals_mark_read">Mark as read</string>
+    <string name="signals_mark_unread">Mark as unread</string>
+    <string name="signals_offline_ready">Saved offline</string>
+    <string name="signals_save_offline">Save offline</string>
+    <string name="signals_remove_download">Remove offline copy</string>
+    <string name="signals_save_failed">Couldn’t save the article. Check available storage.</string>
+    <string name="signals_open_browser">Open in browser</string>
+    <string name="signals_listen">Listen</string>
+    <string name="signals_stop_listening">Stop reading</string>
+    <string name="signals_no_voice">No offline voice is available for this language.</string>
+    <string name="signals_related_count">%d sources covering this story</string>
+    <string name="signals_related">More coverage</string>
+    <string name="signals_earlier_version">Earlier version</string>
+    <string name="signals_excerpt">Content supplied by the feed. Open the publisher’s page for the original article.</string>
+    <string name="signals_article_missing">This article is no longer in Signals.</string>
+    <string name="signals_summary">Summarize on device</string>
+    <string name="signals_summary_title">On-device summary</string>
+    <string name="signals_summary_unavailable">A summary is unavailable for this article.</string>
+    <string name="signals_settings_summary">RSS checks, article downloads and storage</string>
+    <string name="signals_download_format">Offline article format</string>
+    <string name="signals_auto_save">Save new articles offline</string>
+    <string name="signals_auto_save_summary">Save up to three new articles per feed check</string>
+    <string name="signals_download_full">Fetch the full article</string>
+    <string name="signals_download_full_summary">Use the publisher’s public page when it contains more text</string>
+    <string name="signals_download_images">Save article images</string>
+    <string name="signals_download_images_summary">Save up to four images per article</string>
+    <string name="signals_unmetered">Fetch full articles and images on unmetered connections</string>
+    <string name="signals_storage">Offline storage limit</string>
+    <string name="signals_related_search">Show related search results</string>
+    <string name="signals_related_search_summary">Use words that occur together in your article library</string>
+    <string name="signals_summary_setting">Experimental on-device summaries</string>
+    <string name="signals_summary_setting_description">Available when a supported summary model is already installed</string>
+
+    <string-array name="signals_interval_labels">
+        <item>Off</item><item>Every 15 minutes</item><item>Every 30 minutes</item><item>Every hour</item>
+        <item>Every 3 hours</item><item>Every 6 hours</item><item>Every 12 hours</item><item>Daily</item>
+    </string-array>
+    <string-array name="signals_interval_values" translatable="false">
+        <item>0</item><item>15</item><item>30</item><item>60</item><item>180</item><item>360</item><item>720</item><item>1440</item>
+    </string-array>
+    <string-array name="signals_feed_intervals">
+        <item>Use the Signals setting</item><item>Off</item><item>Every 15 minutes</item><item>Every 30 minutes</item>
+        <item>Every hour</item><item>Every 3 hours</item><item>Every 6 hours</item><item>Every 12 hours</item><item>Daily</item>
+    </string-array>
+    <string-array name="signals_feed_interval_values" translatable="false">
+        <item>-1</item><item>0</item><item>15</item><item>30</item><item>60</item><item>180</item><item>360</item>
+        <item>720</item><item>1440</item>
+    </string-array>
+    <string-array name="signals_alert_modes">
+        <item>Every new article</item><item>Matching keywords</item><item>Daily digest</item><item>Muted</item>
+    </string-array>
+    <string-array name="signals_format_labels"><item>Plain text</item><item>Formatted HTML</item></string-array>
+    <string-array name="signals_format_values" translatable="false"><item>text</item><item>html</item></string-array>
+    <string-array name="signals_storage_labels"><item>32 MB</item><item>64 MB</item><item>128 MB</item><item>256 MB</item></string-array>
+    <string-array name="signals_storage_values" translatable="false"><item>32</item><item>64</item><item>128</item><item>256</item></string-array>
+</resources>

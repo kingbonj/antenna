@@ -68,9 +68,19 @@ On the signed Play build, connect under **Settings → YouTube account**. The li
 
 ## Podcasts and sharing
 
-Open **Podcasts** from the bottom navigation bar. Use the magnifying glass to search Apple Podcasts. The toolbar section menu opens **Subscriptions**, **Downloads** and **Add by RSS**. Open a show to subscribe or browse its episodes. Use an episode's menu to download it, then play it under **Downloads**. Unsubscribing keeps episodes you've downloaded until you remove them.
+Open **Signals** from the bottom navigation bar. In the podcast section, use the magnifying glass to search Apple Podcasts. The toolbar section menu opens **Subscriptions**, **Downloads** and **Add by RSS**. Open a show to subscribe or browse its episodes. Use an episode's menu to download it, then play it under **Downloads**. Unsubscribing keeps episodes you've downloaded until you remove them.
 
 Use **Share** on a station, episode, YouTube item or the Now Playing screen to copy its link or open the Android share sheet. Previously saved radio recordings are still available in the device's Music folder.
+
+## Signals feeds
+
+Use the Signals toolbar menu to open **Feeds** or **Saved articles**. Search for articles and publishers on your device, or choose **Add feed or website** to preview RSS, Atom or JSON Feed links. The feed menu also imports and exports OPML and can refresh the public feed directory. The directory uses a validated snapshot of the CC0 Plenary catalog. [Plenary feed sources](https://github.com/plenaryapp/awesome-rss-feeds)
+
+Open an article to share it, visit its publisher or save it offline. **Settings → Signals** sets refresh frequency, plain-text or formatted downloads, automatic saving, full public article fetching, images, unmetered downloads and the storage limit. Offline voices support **Listen**. Optional related search uses local article text. Experimental summaries use a supported Android model only when it is already installed. [Android on-device summarization](https://developers.google.com/ml-kit/genai/summarization/android)
+
+Choose an individual feed under **All feeds**, then open **Feed settings** to rename it, set its own interval or choose alerts for every article, matching keywords, a daily digest or silence. The first check is silent. RSS alerts appear on the Settings bell and in the **New RSS articles** Android channel. Articles with similar headlines can show related coverage, and edited articles can show their previous version.
+
+To rebuild the public directory, clone the linked Plenary catalog and run `python tools/update_signals_directory.py <catalog-directory> --validate` from the Antenna checkout before committing the refreshed asset.
 
 ## Subscription notifications
 

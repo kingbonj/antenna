@@ -21,6 +21,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import net.programmierecke.radiodroid2.signals.SignalCheck
+import net.programmierecke.radiodroid2.signals.Signals
 import java.util.concurrent.TimeUnit
 
 class SubscriptionNotifications private constructor(private val app: RadioDroidApp) {
@@ -30,10 +32,16 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
     private val manager = app.getSystemService(NotificationManager::class.java)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var polling: Job? = null
+    private var signalPolling: Job? = null
     private var visibleActivities = 0
     private var playing = false
     private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == MASTER || key == INTERVAL || UpdateKind.entries.any { it.preference == key }) {
+        if (key == Signals.STORAGE) scope.launch { Signals.get(app).trim() }
+        if (key == MASTER || key == Signals.INTERVAL || key == UpdateKind.ARTICLE.preference) {
+            if (!enabled(UpdateKind.ARTICLE)) manager.cancel(notificationId(UpdateKind.ARTICLE))
+            signalsChanged()
+        }
+        if (key == MASTER || key == INTERVAL || UpdateKind.entries.any { it != UpdateKind.ARTICLE && it.preference == key }) {
             for (kind in UpdateKind.entries) if (!enabled(kind)) manager.cancel(notificationId(kind))
             restartChecking(checkSoon = key != INTERVAL)
         }
@@ -52,17 +60,20 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
     fun activityStarted() {
         visibleActivities++
         updatePolling()
+        updateSignalPolling()
     }
 
     fun activityStopped() {
         visibleActivities = (visibleActivities - 1).coerceAtLeast(0)
         updatePolling()
+        updateSignalPolling()
     }
 
     fun playbackChanged(active: Boolean) {
         if (playing == active) return
         playing = active
         updatePolling()
+        updateSignalPolling()
     }
 
     fun accountChanged() {
@@ -79,7 +90,7 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
     }
 
     private fun updatePolling() {
-        if ((!playing && visibleActivities == 0) || UpdateKind.entries.none(::enabled)) {
+        if ((!playing && visibleActivities == 0) || UpdateKind.entries.none { it != UpdateKind.ARTICLE && enabled(it) }) {
             polling?.cancel()
             polling = null
             return
@@ -99,6 +110,35 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
         }
     }
 
+    fun signalsChanged() {
+        signalPolling?.cancel()
+        signalPolling = null
+        updateSignalPolling()
+    }
+
+    private fun updateSignalPolling() {
+        if ((!playing && visibleActivities == 0) || settings.getString(Signals.INTERVAL, "60") == "0") {
+            signalPolling?.cancel()
+            signalPolling = null
+            return
+        }
+        if (signalPolling?.isActive == true) return
+        signalPolling = scope.launch {
+            while (isActive) {
+                val result = checkSignals(automatic = true)
+                val wait = result.nextAt - System.currentTimeMillis()
+                delay(if (result.nextAt == Long.MAX_VALUE) Long.MAX_VALUE
+                    else wait.coerceIn(5_000, TimeUnit.MINUTES.toMillis(15)))
+            }
+        }
+    }
+
+    internal suspend fun checkSignals(automatic: Boolean = false, only: String? = null): SignalCheck {
+        val result = Signals.get(app).check(inbox, automatic, only, enabled(UpdateKind.ARTICLE))
+        if (result.notified) post(UpdateKind.ARTICLE, quiet = false)
+        return result
+    }
+
     internal fun refreshDeviceNotifications() {
         val active = manager.activeNotifications.mapTo(hashSetOf()) { it.id }
         for (kind in UpdateKind.entries) {
@@ -116,7 +156,7 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
         get() = inbox.current().count { !it.read }
 
     private fun enabled(kind: UpdateKind): Boolean =
-        settings.getBoolean(MASTER, true) && (kind == UpdateKind.PODCAST || BuildConfig.FLAVOR == "play")
+        settings.getBoolean(MASTER, true) && (kind == UpdateKind.PODCAST || kind == UpdateKind.ARTICLE || BuildConfig.FLAVOR == "play")
             && settings.getBoolean(kind.preference, true)
 
     private fun notificationId(kind: UpdateKind) = 4720 + kind.ordinal
@@ -131,8 +171,12 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(app, Manifest.permission.POST_NOTIFICATIONS)
             != PackageManager.PERMISSION_GRANTED) return
         if (!manager.areNotificationsEnabled()) return
-        val intent = PendingIntent.getActivity(app, id, Intent(app, ActivityMain::class.java)
-            .setAction(OPEN_INBOX).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        val target = Intent(app, ActivityMain::class.java)
+            .setAction(OPEN_INBOX).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        if (kind == UpdateKind.ARTICLE && unread.size == 1) {
+            target.setAction(OPEN_SIGNAL).putExtra(SIGNAL_ID, unread.first().id)
+        }
+        val intent = PendingIntent.getActivity(app, id, target,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val style = NotificationCompat.InboxStyle()
         unread.take(5).forEach { style.addLine(it.title) }
@@ -158,6 +202,8 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
 
     companion object {
         const val OPEN_INBOX = "net.programmierecke.radiodroid2.OPEN_SUBSCRIPTION_INBOX"
+        const val OPEN_SIGNAL = "net.programmierecke.radiodroid2.OPEN_SIGNAL"
+        const val SIGNAL_ID = "signal_id"
         const val INTERVAL = "notify_subscription_interval"
         private const val MASTER = "notify_subscriptions"
         private const val LAST_CHECK = "notify_subscription_last_check"

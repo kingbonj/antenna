@@ -36,11 +36,30 @@
                 <item android:id="@+id/page_music" android:title="@string/youtube_music" android:icon="@drawable/ic_music_mode" />
                 <item android:id="@+id/page_subscriptions" android:title="@string/podcast_subscriptions" android:icon="@drawable/ic_podcast_24dp" />
                 <item android:id="@+id/page_downloads" android:title="@string/podcast_downloads" android:icon="@drawable/ic_download_mode" />
+                <item android:id="@+id/page_signal_podcasts" android:title="@string/podcasts" android:icon="@drawable/ic_podcast_24dp" />
+                <item android:id="@+id/page_signal_feeds" android:title="@string/signals_feeds" android:icon="@drawable/ic_signals_24dp" />
+                <item android:id="@+id/page_signal_saved" android:title="@string/signals_saved" android:icon="@drawable/ic_download_mode" />
             </group>
             <item android:id="@+id/offlineTracks" android:title="@string/offline_audio_title" android:icon="@drawable/ic_download_mode" />
             <item android:id="@+id/podcastAddFeed" android:title="@string/podcast_add_feed" />
         </menu>
     </item>
+
+    <item android:id="@+id/signalShare" android:title="@string/playback_share"
+        android:icon="@drawable/ic_share_24dp" android:visible="false" app:showAsAction="always" />
+    <item android:id="@+id/signalBrowser" android:title="@string/signals_open_browser"
+        android:icon="@drawable/ic_open_browser_24dp" android:visible="false" app:showAsAction="always" />
+    <item android:id="@+id/signalSave" android:title="@string/signals_save_offline"
+        android:icon="@drawable/ic_download_mode" android:visible="false" app:showAsAction="always" />
+    <item android:id="@+id/signalListen" android:title="@string/signals_listen" android:visible="false" />
+    <item android:id="@+id/signalSummarize" android:title="@string/signals_summary" android:visible="false" />
+    <item android:id="@+id/signalAddFeed" android:title="@string/signals_add_feed" android:visible="false" />
+    <item android:id="@+id/signalCheckNow" android:title="@string/signals_refresh" android:visible="false" />
+    <item android:id="@+id/signalFeedSettings" android:title="@string/signals_feed_settings" android:visible="false" />
+    <item android:id="@+id/signalBrowse" android:title="@string/signals_directory" android:visible="false" />
+    <item android:id="@+id/signalRefreshDirectory" android:title="@string/signals_directory_refresh" android:visible="false" />
+    <item android:id="@+id/signalImport" android:title="@string/signals_import" android:visible="false" />
+    <item android:id="@+id/signalExport" android:title="@string/signals_export" android:visible="false" />
 
     <item
         android:id="@+id/action_icons_view"

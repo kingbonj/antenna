@@ -94,6 +94,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         findPreference("pref_category_interaction").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon.cmd_gesture_tap));
         findPreference("pref_category_player").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_play));
         findPreference(NOTIFICATIONS_SETTINGS).setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_notifications));
+        findPreference("pref_category_signals").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_rss_feed));
         findPreference(YOUTUBE_ACCOUNT_SETTINGS).setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_person));
         Preference adBlocking = findPreference(NATIVE_ADBLOCK_SETTINGS);
         adBlocking.setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_block));
@@ -145,6 +146,12 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             SearchConfiguration config = searchPreference.getSearchConfiguration();
             config.setActivity((AppCompatActivity) getActivity());
             config.index(R.xml.preferences);
+        } else if (s.equals("pref_category_signals")) {
+            for (String key : new String[] {"signals_interval", "signals_format", "signals_storage"}) {
+                ListPreference preference = findPreference(key);
+                preference.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+            }
+            findPreference("signals_local_summary").setVisible(BuildConfig.FLAVOR.equals("play"));
         } else if (s.equals(NOTIFICATIONS_SETTINGS)) {
             findPreference("notify_youtube").setVisible(BuildConfig.FLAVOR.equals("play"));
             findPreference("notify_youtube_music").setVisible(BuildConfig.FLAVOR.equals("play"));

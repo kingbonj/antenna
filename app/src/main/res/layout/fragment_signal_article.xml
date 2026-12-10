@@ -1,0 +1,30 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+        <TextView android:id="@+id/signalArticleTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:accessibilityHeading="true"
+            android:textAppearance="?attr/textAppearanceHeadline5" />
+        <TextView android:id="@+id/signalArticlePublisher" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:textAppearance="?attr/textAppearanceBody2" android:textColor="?android:attr/textColorSecondary" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/signalArticleProgress" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+        <TextView android:id="@+id/signalArticleBody" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="18dp"
+            android:textAppearance="?attr/textAppearanceBody1" android:lineSpacingExtra="3dp"
+            android:textIsSelectable="true" />
+        <LinearLayout android:id="@+id/signalArticleImages" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+        <TextView android:id="@+id/signalArticleNotice" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:textAppearance="?attr/textAppearanceBody2" android:textColor="?android:attr/textColorSecondary" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/signalArticleRevision" style="@style/AntennaTextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"
+            android:text="@string/signals_earlier_version" />
+        <LinearLayout android:id="@+id/signalArticleRelated" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

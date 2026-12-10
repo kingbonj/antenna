@@ -9,7 +9,8 @@ import androidx.lifecycle.MutableLiveData
 internal enum class UpdateKind(val preference: String, val channel: String, val label: Int) {
     PODCAST("notify_podcasts", "new_podcast_episodes", R.string.notify_podcasts),
     VIDEO("notify_youtube", "new_youtube_videos", R.string.notify_youtube),
-    MUSIC("notify_youtube_music", "new_youtube_music", R.string.notify_youtube_music)
+    MUSIC("notify_youtube_music", "new_youtube_music", R.string.notify_youtube_music),
+    ARTICLE("notify_signals", "new_rss_articles", R.string.notify_signals)
 }
 
 internal data class SubscriptionUpdate(
@@ -33,7 +34,7 @@ internal class SubscriptionInbox(context: Context) {
         for (name in prefs.all.keys) {
             if (name.startsWith("seen:yt:")) editor.remove(name)
         }
-        val next = items.filter { it.kind == UpdateKind.PODCAST }
+        val next = items.filter { it.kind != UpdateKind.VIDEO && it.kind != UpdateKind.MUSIC }
         editor.putString("inbox", gson.toJson(next)).apply()
         publish(next)
     }
@@ -66,6 +67,25 @@ internal class SubscriptionInbox(context: Context) {
     @Synchronized
     fun markRead(id: String? = null) {
         val next = items.map { if (id == null || it.id == id) it.copy(read = true) else it }
+        if (next == items) return
+        prefs.edit().putString("inbox", gson.toJson(next)).apply()
+        publish(next)
+    }
+
+    @Synchronized
+    fun add(candidates: List<SubscriptionUpdate>): Boolean {
+        val existing = items.mapTo(hashSetOf()) { it.id }
+        val added = candidates.filter { existing.add(it.id) }
+        if (added.isEmpty()) return false
+        val next = (added + items).take(200)
+        prefs.edit().putString("inbox", gson.toJson(next)).apply()
+        publish(next)
+        return true
+    }
+
+    @Synchronized
+    fun remove(ids: Set<String>) {
+        val next = items.filterNot { it.id in ids }
         if (next == items) return
         prefs.edit().putString("inbox", gson.toJson(next)).apply()
         publish(next)

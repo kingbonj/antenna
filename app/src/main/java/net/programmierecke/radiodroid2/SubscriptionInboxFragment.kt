@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import net.programmierecke.radiodroid2.podcast.PodcastFragment
 import net.programmierecke.radiodroid2.podcast.PodcastShow
+import net.programmierecke.radiodroid2.signals.SignalArticleFragment
 import net.programmierecke.radiodroid2.youtube.YouTubeAudio
 
 class SubscriptionInboxFragment : Fragment(R.layout.fragment_subscription_inbox) {
@@ -30,6 +31,8 @@ class SubscriptionInboxFragment : Fragment(R.layout.fragment_subscription_inbox)
             val host = requireActivity() as ActivityMain
             if (item.kind == UpdateKind.PODCAST) {
                 host.openPage(PodcastFragment.forShow(PodcastShow(item.source, item.url)))
+            } else if (item.kind == UpdateKind.ARTICLE) {
+                host.openPage(SignalArticleFragment.forId(item.id))
             } else {
                 YouTubeAudio.fromLink(item.url)?.let { station ->
                     station.Name = item.title

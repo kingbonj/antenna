@@ -1,0 +1,35 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="8dp" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/signalsChooseFeed" style="@style/AntennaTextButton"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:ellipsize="end" android:maxLines="1" android:gravity="start|center_vertical"
+            android:text="@string/signals_all_feeds" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/signalsUnread" style="@style/AntennaTextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/signals_all_articles" />
+    </LinearLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/signalsProgress" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+
+    <TextView android:id="@+id/signalsStatus" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="16dp" android:accessibilityLiveRegion="polite"
+        android:textAppearance="?attr/textAppearanceBody2" android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/signalsList"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:paddingBottom="8dp" android:clipToPadding="false" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/signalsOlder" style="@style/AntennaTextButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/signals_older" android:visibility="gone" />
+</LinearLayout>

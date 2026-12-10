@@ -1,0 +1,3854 @@
+[
+  {
+    "url": "http://feeds.feedburner.com/ConservationInternationalBlog",
+    "title": "\"Human Nature\" Blog Feed",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "https://feeds2.feedburner.com/slashfilm",
+    "title": "/Film",
+    "site": "",
+    "topic": "Movies"
+  },
+  {
+    "url": "https://www.24-horas.mx/feed/",
+    "title": "24 Horas",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://iso.500px.com/feed/",
+    "title": "500px",
+    "site": "",
+    "topic": "Photography"
+  },
+  {
+    "url": "http://rss.sciam.com/sciam/60secsciencepodcast",
+    "title": "60-Second Science",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://8columnas.com.mx/feed/",
+    "title": "8 Columnas",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://9to5mac.com/feed",
+    "title": "9to5Mac",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://abeautifulmess.com/feed",
+    "title": "A Beautiful Mess",
+    "site": "",
+    "topic": "DIY"
+  },
+  {
+    "url": "https://alistapart.com/main/feed/",
+    "title": "A List Apart: The Full Feed",
+    "site": "",
+    "topic": "Web Development"
+  },
+  {
+    "url": "http://feeds.feedburner.com/archidose",
+    "title": "A Weekly Dose of Architecture Books",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "https://ayearofreadingtheworld.com/feed/",
+    "title": "A year of reading the world",
+    "site": "",
+    "topic": "Books"
+  },
+  {
+    "url": "https://www.abc.net.au/news/feed/1948/rss.xml",
+    "title": "ABC News",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "https://atp.fm/rss",
+    "title": "Accidental Tech Podcast",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.activewild.com/feed/",
+    "title": "Active Wild",
+    "site": "",
+    "topic": "Animal & Wildlife"
+  },
+  {
+    "url": "http://rss.adnkronos.com/RSS_PrimaPagina.xml",
+    "title": "Adnkronos - ultimoratop",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "http://adventure.com/feed/",
+    "title": "Adventure.com",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://aestasbookblog.com/feed/",
+    "title": "Aestas Book Blog",
+    "site": "",
+    "topic": "Books"
+  },
+  {
+    "url": "https://affordanything.com/feed/",
+    "title": "Afford Anything®",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://feeds.feedburner.com/AffordAnythingFeed",
+    "title": "Afford Anything®",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL5YbN5WLFD8dLIegT5QAbA",
+    "title": "agadmator's Chess Channel",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.aintitcool.com/node/feed/",
+    "title": "Ain't It Cool News Feed",
+    "site": "",
+    "topic": "Movies"
+  },
+  {
+    "url": "https://www.faz.net/rss/aktuell/",
+    "title": "Aktuell - FAZ.NET",
+    "site": "",
+    "topic": "Germany"
+  },
+  {
+    "url": "https://albertodebortoli.com/rss/",
+    "title": "Alberto De Bortoli",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://feeds.twit.tv/aaa.xml",
+    "title": "All About Android (Audio)",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.investing.com/rss/news.rss",
+    "title": "All News",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://feeds.breakingnews.ie/bntopstories",
+    "title": "All: BreakingNews.ie",
+    "site": "",
+    "topic": "Ireland"
+  },
+  {
+    "url": "https://www.relay.fm/analogue/feed",
+    "title": "Analog(ue)",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://blog.google/products/android/rss",
+    "title": "Android",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.androidauthority.com/feed",
+    "title": "Android Authority",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=AndroidAuthority",
+    "title": "Android Authority",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "http://feeds.feedburner.com/AndroidCentralPodcast",
+    "title": "Android Central Podcast",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=androiddevelopers",
+    "title": "Android Developers",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://medium.com/feed/androiddevelopers",
+    "title": "Android Developers - Medium",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "http://feeds.feedburner.com/blogspot/androiddevelopersbackstage",
+    "title": "Android Developers Backstage",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "http://feeds.feedburner.com/blogspot/hsDu",
+    "title": "Android Developers Blog",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://medium.com/feed/mindorks/tagged/android",
+    "title": "Android in MindOrks on Medium",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://medium.com/feed/airbnb-engineering/tagged/android",
+    "title": "Android in The Airbnb Tech Blog on Medium",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=Apple",
+    "title": "Apple",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://www.apple.com/newsroom/rss-feed.rss",
+    "title": "Apple Newsroom",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://appleinsider.com/rss/news/",
+    "title": "AppleInsider News",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "http://feeds.feedburner.com/Archdaily",
+    "title": "ArchDaily Global",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "https://www.architecturaldigest.com/feed/rss",
+    "title": "Architectural Digest",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=ArchitecturalDigest",
+    "title": "Architectural Digest",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "https://www.designboom.com/architecture/feed/",
+    "title": "architecture archives | designboom | architecture & design magazine",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "https://www.dezeen.com/architecture/feed/",
+    "title": "Architecture news and projects | Dezeen",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "http://feeds.arstechnica.com/arstechnica/index",
+    "title": "Ars Technica - All content",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.smashingmagazine.com/feed",
+    "title": "Articles on Smashing Magazine — For Web Designers And Developers",
+    "site": "",
+    "topic": "UI - UX"
+  },
+  {
+    "url": "https://www.atlasobscura.com/feeds/latest",
+    "title": "Atlas Obscura - Latest Articles and Places",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://augmentedcode.io/feed/",
+    "title": "Augmented Code",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://www.autocar.co.uk/rss",
+    "title": "Autocar RSS Feed",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "https://api.axios.com/feed/",
+    "title": "Axios",
+    "site": "",
+    "topic": "South Africa"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwmZiChSryoWQCZMIQezgTg",
+    "title": "BBC Earth",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "https://rss.acast.com/bbcearthpodcast",
+    "title": "BBC Earth Podcast",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "http://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "title": "BBC News",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+    "title": "BBC News",
+    "site": "",
+    "topic": "News"
+  },
+  {
+    "url": "http://feeds.bbci.co.uk/news/rss.xml",
+    "title": "BBC News - Home",
+    "site": "",
+    "topic": "United Kingdom"
+  },
+  {
+    "url": "http://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+    "title": "BBC News - India",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "http://feeds.bbci.co.uk/sport/cricket/rss.xml",
+    "title": "BBC Sport",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "http://feeds.bbci.co.uk/sport/rss.xml",
+    "title": "BBC Sport",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "http://feeds.bbci.co.uk/sport/tennis/rss.xml",
+    "title": "BBC Sport",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "https://feeds.bbci.co.uk/sport/football/rss.xml",
+    "title": "BBC Sport",
+    "site": "",
+    "topic": "Football"
+  },
+  {
+    "url": "https://www.bd24live.com/feed",
+    "title": "BD24Live.com",
+    "site": "",
+    "topic": "Bangladesh"
+  },
+  {
+    "url": "https://www.elle.com/rss/beauty.xml/",
+    "title": "Beauty - ELLE",
+    "site": "",
+    "topic": "Beauty"
+  },
+  {
+    "url": "https://benoitpasquier.com/index.xml",
+    "title": "Benoit Pasquier",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://betterchess.net/feed/",
+    "title": "Better Chess",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://medium.com/feed/better-programming",
+    "title": "Better Programming - Medium",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.bikeexif.com/feed",
+    "title": "BikeEXIF",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=bgfilms",
+    "title": "Binging with Babish",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://feeds.simplecast.com/j5Cx9jps",
+    "title": "Bitcoin & Crypto Trading: Ledger Cast",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://bitcoinaudible.com/feed/",
+    "title": "Bitcoin Audible",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://news.bitcoin.com/feed/",
+    "title": "Bitcoin News",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://anchor.fm/s/4495abac/podcast/rss",
+    "title": "Blind Android Users Podcast",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.decor8blog.com/blog?format=rss",
+    "title": "BLOG - decor8",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://feld.com/archives/tag/blog/feed",
+    "title": "Blog on Feld Thoughts",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://markavery.info/blog/feed/",
+    "title": "BLOG POSTS – Mark Avery",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "https://www.pbs.org/wnet/nature/blog/feed/",
+    "title": "Blog | Nature | PBS",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "https://hackaday.com/blog/feed/",
+    "title": "Blog – Hackaday",
+    "site": "",
+    "topic": "DIY"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=Bloomberg",
+    "title": "Bloomberg Originals",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://feeds.feedburner.com/BmwBlog",
+    "title": "BMWBLOG",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=BonAppetitDotCom",
+    "title": "Bon Appétit",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://bookriot.com/feed/",
+    "title": "BOOK RIOT",
+    "site": "",
+    "topic": "Books"
+  },
+  {
+    "url": "http://www.brasilwire.com/feed/",
+    "title": "Brasil Wire",
+    "site": "",
+    "topic": "Brazil"
+  },
+  {
+    "url": "https://seekingalpha.com/market_currents.xml",
+    "title": "Breaking News on Seeking Alpha",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "http://feeds.feedburner.com/SdJapan",
+    "title": "BRIDGE（ブリッジ）テクノロジー＆スタートアップ情報",
+    "site": "",
+    "topic": "Japan"
+  },
+  {
+    "url": "https://www.brisbanetimes.com.au/rss/feed.xml",
+    "title": "Brisbane Times - Latest News",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "https://swiftrocks.com/rss.xml",
+    "title": "Bruno Rocha",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "http://budgetbytes.blogspot.com/feeds/posts/default",
+    "title": "Budget Bytes",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://feeds2.feedburner.com/budgetsaresexy",
+    "title": "Budgets Are Sexy",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=businessinsider",
+    "title": "Business Insider",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://www.thehindubusinessline.com/feeder/default.rss",
+    "title": "Business Line - Home",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://www.businessnews.com.au/rssfeed/latest.rss",
+    "title": "Business News - Latest Headlines",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "https://www.bworldonline.com/feed/",
+    "title": "BusinessWorld",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://medium.com/feed/buyucoin-talks",
+    "title": "BuyUcoin Talks - Medium",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "http://feeds.feedburner.com/cantbowlcantthrow",
+    "title": "Can't Bowl Can't Throw Cricket Show",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://www.carscoops.com/feed/",
+    "title": "Carscoops",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "https://www.cbc.ca/cmlink/rss-topstories",
+    "title": "CBC | Top Stories News",
+    "site": "",
+    "topic": "Canada"
+  },
+  {
+    "url": "https://centsationalstyle.com/feed/",
+    "title": "Centsational Style",
+    "site": "",
+    "topic": "DIY"
+  },
+  {
+    "url": "https://en.chessbase.com/feed",
+    "title": "Chess News",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6HDXr-sNPnWLF_Q-y3KduA",
+    "title": "Chess Talk",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.theguardian.com/sport/chess/rss",
+    "title": "Chess | The Guardian",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=wwwChesscom",
+    "title": "Chess.com",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.chess.com/rss/news",
+    "title": "Chess.com News",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=chess24media",
+    "title": "chess24",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.chessable.com/blog/feed/",
+    "title": "Chessable Blog",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIsEhwBMPkRHsEgqYAPQHsA",
+    "title": "ChessBase India",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://cnz.to/feed/",
+    "title": "Chocolate & Zucchini",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://chrynan.codes/rss/",
+    "title": "Chris Keenan Codes",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://www.relay.fm/clockwise/feed",
+    "title": "Clockwise",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.cnet.com/rss/news/",
+    "title": "CNET",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=CNETTV",
+    "title": "CNET",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "http://rss.cnn.com/rss/edition.rss",
+    "title": "CNN.com - RSS Channel - App International Edition",
+    "site": "",
+    "topic": "United States"
+  },
+  {
+    "url": "http://rss.cnn.com/rss/cnn_travel.rss",
+    "title": "CNN.com - RSS Channel - App Travel Section",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "http://rss.cnn.com/rss/edition_sport.rss",
+    "title": "CNN.com - RSS Channel - Sport",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "http://rss.cnn.com/rss/edition_football.rss",
+    "title": "CNN.com - RSS Channel - Sport - Football",
+    "site": "",
+    "topic": "Football"
+  },
+  {
+    "url": "http://rss.cnn.com/rss/edition_tennis.rss",
+    "title": "CNN.com - RSS Channel - Sport - Tennis",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "http://rss.cnn.com/rss/edition_world.rss",
+    "title": "CNN.com - RSS Channel - World",
+    "site": "",
+    "topic": "News"
+  },
+  {
+    "url": "http://feeds.codenewbie.org/cnpodcast.xml",
+    "title": "CodeNewbie",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://feeds.feedburner.com/codinghorror",
+    "title": "Coding Horror",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://cointelegraph.com/rss",
+    "title": "Cointelegraph.com News",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://www.comingsoon.net/feed",
+    "title": "ComingSoon.net – Movie Trailers, TV & Streaming News, and More",
+    "site": "",
+    "topic": "Movies"
+  },
+  {
+    "url": "https://blog.jetbrains.com/blog/feed",
+    "title": "Company | The JetBrains Blog",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "http://consequenceofsound.net/feed",
+    "title": "Consequence",
+    "site": "",
+    "topic": "Music"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCam5sCp6mzGBcn8ZBB2RBJg",
+    "title": "Conservation International",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "http://feeds.feedburner.com/core77/blog",
+    "title": "Core77",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "http://feeds.feedburner.com/CrackedRSS",
+    "title": "Cracked: All Posts",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSRQXk5yErn4e14vN76upOw",
+    "title": "Cricbuzz",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "http://www.espncricinfo.com/rss/content/story/feeds/0.xml",
+    "title": "Cricket news from ESPN Cricinfo.com",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://timesofindia.indiatimes.com/rssfeeds/54829575.cms",
+    "title": "Cricket News Today, Latest Cricket Updates, Cricket Live Score, Upcoming Matches | Times of India",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://www.wisden.com/feed",
+    "title": "Cricket News: Stories, Features, Interviews, Opinion, Reports | Wisden",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://www.theguardian.com/sport/cricket/rss",
+    "title": "Cricket | The Guardian",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://indianexpress.com/section/sports/cricket/feed/",
+    "title": "Cricket | The Indian Express",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=cricketaustraliatv",
+    "title": "cricket.com.au",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://feeds.feedburner.com/com/rCTl",
+    "title": "Crikey",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "http://feeds.feedburner.com/TechCrunch",
+    "title": "Crunch Hype",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://techcrunch.com/tag/cryptocurrency/feed",
+    "title": "cryptocurrency | TechCrunch",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://www.financemagnates.com/cryptocurrency/feed/",
+    "title": "CryptoCurrency – Finance Magnates | Financial and business news",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://www.cryptoninjas.net/feed/",
+    "title": "CryptoNinjas",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://cryptopotato.com/feed/",
+    "title": "CryptoPotato",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://css-tricks.com/feed/",
+    "title": "CSS-Tricks",
+    "site": "",
+    "topic": "Web Development"
+  },
+  {
+    "url": "https://www.cultofandroid.com/feed",
+    "title": "Cult of Android",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.cultofmac.com/feed",
+    "title": "Cult of Mac",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://currentph.com/feed/",
+    "title": "Current PH",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://techcrunch.com/tag/cybersecurity/feed/",
+    "title": "cybersecurity | TechCrunch",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.dailymaverick.co.za/dmrss/",
+    "title": "Daily Maverick",
+    "site": "",
+    "topic": "South Africa"
+  },
+  {
+    "url": "https://dailypost.ng/feed",
+    "title": "Daily Post Nigeria",
+    "site": "",
+    "topic": "Nigeria"
+  },
+  {
+    "url": "https://dailycoin.com/feed/",
+    "title": "DailyCoin",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://feeds.feedburner.com/dancarlin/history?format=xml",
+    "title": "Dan Carlin's Hardcore History",
+    "site": "",
+    "topic": "History"
+  },
+  {
+    "url": "https://blog.danlew.net/rss/",
+    "title": "Dan Lew Codes",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://daringfireball.net/feeds/main",
+    "title": "Daring Fireball",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "http://feeds.feedburner.com/darknethackers",
+    "title": "Darknet – Hacking Tools, Hacker News & Cyber Security",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.davidlebovitz.com/feed/",
+    "title": "David Lebovitz",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://davidwalsh.name/feed",
+    "title": "David Walsh Blog",
+    "site": "",
+    "topic": "Web Development"
+  },
+  {
+    "url": "https://deadline.com/feed/",
+    "title": "Deadline",
+    "site": "",
+    "topic": "Movies"
+  },
+  {
+    "url": "https://www.deccanchronicle.com/rss_feed/",
+    "title": "Deccan Chronicle - Latest India news | Breaking news | Hyderabad News | World news | Business news | Politics | Technology news",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://www.designboom.com/design/feed",
+    "title": "design archives | designboom | architecture & design magazine",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://design-milk.com/category/architecture/feed/",
+    "title": "Design MilkArchitecture, Architectural Designs, and House Designs | Design Milk",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "https://design-milk.com/category/interior-design/feed/",
+    "title": "Design MilkInterior Design Ideas for Your Modern Home | Design Milk",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://rss.dw.com/rdf/rss-en-all",
+    "title": "Deutsche Welle",
+    "site": "",
+    "topic": "Germany"
+  },
+  {
+    "url": "https://feeds.simplecast.com/dLRotFGk",
+    "title": "Developer Tea",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://feeds.feedburner.com/DigitalPhotographySchool",
+    "title": "Digital Photography School",
+    "site": "",
+    "topic": "Photography"
+  },
+  {
+    "url": "http://www.dinneralovestory.com/feed/",
+    "title": "Dinner: A Love Story",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://podcasts.files.bbci.co.uk/p002w557.rss",
+    "title": "Discovery",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://www.droid-life.com/feed",
+    "title": "Droid Life – Opinionated Android news.",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKubKoe1CBw_-n_GXetEQbg",
+    "title": "droidcon SF",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "http://www.dvb.no/feed",
+    "title": "DVB Multimedia Group",
+    "site": "",
+    "topic": "Myanmar (Burma)"
+  },
+  {
+    "url": "http://rss.dziennik.pl/Dziennik-PL/",
+    "title": "Dziennik.pl Dziennik - dziennik.pl",
+    "site": "",
+    "topic": "Poland"
+  },
+  {
+    "url": "https://www.eaglenews.ph/feed/",
+    "title": "Eagle News",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://economictimes.indiatimes.com/rssfeedsdefault.cms",
+    "title": "Economic Times",
+    "site": "",
+    "topic": "Business & Economy, India"
+  },
+  {
+    "url": "https://feeds.simplecast.com/wgl4xEgL",
+    "title": "EconTalk",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+    "title": "El Financiero",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://www.informador.mx/rss/ultimas-noticias.xml",
+    "title": "El Informador :: Noticias de Jalisco, México, Deportes & Entretenimiento",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+    "title": "EL PAÍS: el periódico global",
+    "site": "",
+    "topic": "Spain"
+  },
+  {
+    "url": "https://www.eldiario.es/rss/",
+    "title": "ElDiario.es - ElDiario.es",
+    "site": "",
+    "topic": "Spain"
+  },
+  {
+    "url": "https://www.elnorte.com/rss/portada.xml",
+    "title": "ElNorte",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://www.engadget.com/rss.xml",
+    "title": "Engadget - Technology News & Expert Reviews",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://engineering.fb.com/feed/",
+    "title": "Engineering at Meta",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://slack.engineering/feed",
+    "title": "Engineering at Slack",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=ecbcricket",
+    "title": "England & Wales Cricket Board",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "http://feeds.feedburner.com/entrepreneur/latest",
+    "title": "Entrepreneur – Latest",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://theconversation.com/au/environment/articles.atom",
+    "title": "Environment + Energy – The Conversation",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "https://timesofindia.indiatimes.com/rssfeeds/2647163.cms",
+    "title": "Environment News, Earth News, Global Warming, Wild Life, Carbon Trading, Climate Business, Climate Change & Pollution News",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "https://www.theguardian.com/us/environment/rss",
+    "title": "Environment | The Guardian",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "https://feeds.simplecast.com/lKmQDG9R",
+    "title": "Epicenter - Learn about Crypto, Blockchain, Ethereum, Bitcoin and Distributed Technologies",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://rss.elconfidencial.com/espana/",
+    "title": "España",
+    "site": "",
+    "topic": "Spain"
+  },
+  {
+    "url": "https://feed.podbean.com/essentialtennis/feed.xml",
+    "title": "Essential Tennis Podcast - Instruction, Lessons, Tips",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "https://blog.ethereum.org/feed.xml",
+    "title": "Ethereum Foundation Blog",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://codeascraft.com/feed/atom/",
+    "title": "Etsy Engineering | Code as Craft",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.euroweeklynews.com/feed/",
+    "title": "Euro Weekly News Spain",
+    "site": "",
+    "topic": "Spain"
+  },
+  {
+    "url": "https://www.eurogamer.net/?format=rss",
+    "title": "Eurogamer.net Latest Articles Feed",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "http://feeds2.feedburner.com/EverythingEverywhere/",
+    "title": "Everything Everywhere",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSyg9cb3Iq-NtlbxqNB9wGw",
+    "title": "Explore Oceans",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "http://feeds.feedburner.com/Explosm",
+    "title": "Explosm.net",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "http://feeds.feedburner.com/failblog",
+    "title": "FAIL Blog",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.elle.com/rss/fashion.xml/",
+    "title": "Fashion - ELLE",
+    "site": "",
+    "topic": "Fashion"
+  },
+  {
+    "url": "https://www.theguardian.com/fashion/rss",
+    "title": "Fashion | The Guardian",
+    "site": "",
+    "topic": "Fashion"
+  },
+  {
+    "url": "https://fashionista.com/.rss/excerpt/",
+    "title": "Fashionista Full",
+    "site": "",
+    "topic": "Fashion"
+  },
+  {
+    "url": "https://fashionista.com/.rss/excerpt/beauty",
+    "title": "Fashionista Full",
+    "site": "",
+    "topic": "Beauty"
+  },
+  {
+    "url": "https://feld.com/feed",
+    "title": "Feld Thoughts",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://www.financialsamurai.com/feed/",
+    "title": "Financial Samurai",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.firstshowing.net/feed/",
+    "title": "FirstShowing.net",
+    "site": "",
+    "topic": "Movies"
+  },
+  {
+    "url": "https://feeds.twit.tv/floss.xml",
+    "title": "FLOSS Weekly (Audio)",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://flowingdata.com/feed",
+    "title": "FlowingData",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://focusingonwildlife.com/news/feed/",
+    "title": "Focusing on Wildlife",
+    "site": "",
+    "topic": "Animal & Wildlife"
+  },
+  {
+    "url": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+    "title": "Folha de S.Paulo - Em cima da hora - Principal",
+    "site": "",
+    "topic": "Brazil"
+  },
+  {
+    "url": "http://feeds.feedburner.com/food52-TheAandMBlog",
+    "title": "Food52",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.thehindu.com/sport/football/feeder/default.rss",
+    "title": "Football News, Football Scores, Premier League, La Liga, ISL | The Hindu",
+    "site": "",
+    "topic": "Football"
+  },
+  {
+    "url": "https://www.theguardian.com/football/rss",
+    "title": "Football | The Guardian",
+    "site": "",
+    "topic": "Football"
+  },
+  {
+    "url": "https://www.forbes.com/business/feed/",
+    "title": "Forbes - Business",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://fortune.com/feed",
+    "title": "Fortune | FORTUNE",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "http://feeds.foxnews.com/foxnews/latest",
+    "title": "FOX News",
+    "site": "",
+    "topic": "United States"
+  },
+  {
+    "url": "https://feeds.simplecast.com/LpAGSLnY",
+    "title": "Fragmented - AI Developer Podcast",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://www.france24.com/en/rss",
+    "title": "france24.com",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "https://www.francetvinfo.fr/titres.rss",
+    "title": "Franceinfo - Les Titres",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "https://www.freepressjournal.in/stories.rss",
+    "title": "Free Press Journal",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "http://feeds.feedburner.com/frmheadtotoe",
+    "title": "From Head To Toe",
+    "site": "",
+    "topic": "Beauty"
+  },
+  {
+    "url": "https://feeds.feedburner.com/Frugalwoods",
+    "title": "Frugalwoods",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "http://feeds.feedburner.com/fubiz",
+    "title": "Fubiz Media",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://www.gamespot.com/feeds/mashup/",
+    "title": "GameSpot - All Content",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=GaryVaynerchuk",
+    "title": "GaryVee",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://gazeta.ua/rss",
+    "title": "Gazeta.ua",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "http://rss.gazetaprawna.pl/GazetaPrawna",
+    "title": "GazetaPrawna.pl - biznes, podatki, prawo, finanse, wiadomości, praca",
+    "site": "",
+    "topic": "Poland"
+  },
+  {
+    "url": "https://about.gitlab.com/atom.xml",
+    "title": "GitLab",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://gizmodo.com/rss",
+    "title": "Gizmodo",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://globalnews.ca/feed/",
+    "title": "globalnews.ca",
+    "site": "",
+    "topic": "Canada"
+  },
+  {
+    "url": "https://data.gmanews.tv/gno/rss/news/feed.xml",
+    "title": "GMA News Online / News",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://www.goodfinancialcents.com/feed/",
+    "title": "Good Financial Cents®",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.goodgoodgood.co/articles/rss.xml",
+    "title": "Good Good Good",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "http://feeds.feedburner.com/GDBcode",
+    "title": "Google Developers Blog",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://googleonlinesecurity.blogspot.com/atom.xml",
+    "title": "Google Online Security Blog",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=GoogleTechTalks",
+    "title": "Google TechTalks",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://greenkitchenstories.com/feed/",
+    "title": "Green Kitchen Stories",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.gsmarena.com/rss-news-reviews.php3",
+    "title": "GSMArena.com - Latest articles",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://news.ycombinator.com/rss",
+    "title": "Hacker News",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://hnrss.org/frontpage",
+    "title": "Hacker News: Front Page",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://medium.com/feed/hackernoon",
+    "title": "HackerNoon.com - Medium",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://handstandsam.com/feed/",
+    "title": "Handstand Sam",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://feeds.simplecast.com/gvtxUiIf",
+    "title": "Hanselminutes with Scott Hanselman",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://rss.acast.com/harrypottersacredtext",
+    "title": "Harry Potter and the Sacred Text",
+    "site": "",
+    "topic": "Books"
+  },
+  {
+    "url": "http://feeds.harvardbusiness.org/harvardbusiness/ideacast",
+    "title": "HBR IdeaCast",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://feeds.npr.org/510308/podcast.xml",
+    "title": "Hidden Brain",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://www.historyisnowmagazine.com/blog?format=RSS",
+    "title": "History in 28-minutes",
+    "site": "",
+    "topic": "History"
+  },
+  {
+    "url": "http://www.historynet.com/feed",
+    "title": "HistoryNet",
+    "site": "",
+    "topic": "History"
+  },
+  {
+    "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
+    "title": "Home Page",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://www.dailymail.co.uk/home/index.rss",
+    "title": "Home | Mail Online",
+    "site": "",
+    "topic": "United Kingdom"
+  },
+  {
+    "url": "https://www.hongkongfp.com/feed/",
+    "title": "Hong Kong Free Press HKFP",
+    "site": "",
+    "topic": "Hong Kong SAR China"
+  },
+  {
+    "url": "http://feeds.hongkongnews.net/rss/b82693edf38ebff8",
+    "title": "hongkongnews.net latest rss headlines",
+    "site": "",
+    "topic": "Hong Kong SAR China"
+  },
+  {
+    "url": "https://www.howsweeteats.com/feed/",
+    "title": "How Sweet Eats",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.howtogeek.com/feed/",
+    "title": "How-To Geek",
+    "site": "",
+    "topic": "DIY"
+  },
+  {
+    "url": "https://www.rp.pl/rss/1019",
+    "title": "https://www.rp.pl",
+    "site": "",
+    "topic": "Poland"
+  },
+  {
+    "url": "https://www.huffingtonpost.es/feeds/index.xml",
+    "title": "huffingtonpost.es",
+    "site": "",
+    "topic": "Spain"
+  },
+  {
+    "url": "http://feeds.feedburner.com/icanhascheezburger",
+    "title": "I Can Has Cheezburger?",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "http://feeds.ign.com/ign/all",
+    "title": "IGN Articles",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://www.ikeahackers.net/feed",
+    "title": "IKEA Hackers",
+    "site": "",
+    "topic": "DIY"
+  },
+  {
+    "url": "https://www.ilmattino.it/?sez=XML&args&p=search&args[box]=Home&limit=20&layout=rss",
+    "title": "Il Mattino Web",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "http://feeds.feedburner.com/TheiPhoneBlog",
+    "title": "iMore - The #1 iPhone, iPad, and iPod touch blog",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://inmyownstyle.com/feed",
+    "title": "In My Own Style",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://www.inc.com/rss/",
+    "title": "Inc.com",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://incrypted.net/feed/",
+    "title": "INCRYPTED",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "http://feeds.feedburner.com/IndependentAustralia",
+    "title": "Independent Australia",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "https://www.theguardian.com/world/india/rss",
+    "title": "India | The Guardian",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://indianmemetemplates.com/feed/",
+    "title": "Indian Meme Templates",
+    "site": "",
+    "topic": "Memes"
+  },
+  {
+    "url": "https://indiegamesplus.com/feed",
+    "title": "Indie Games Plus",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://www.indiewire.com/feed",
+    "title": "IndieWire",
+    "site": "",
+    "topic": "Movies"
+  },
+  {
+    "url": "https://inessential.com/xml/rss.xml",
+    "title": "inessential.com",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://feed.infoq.com",
+    "title": "InfoQ",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.informationng.com/feed",
+    "title": "Information Nigeria",
+    "site": "",
+    "topic": "Nigeria"
+  },
+  {
+    "url": "https://www.inquirer.net/fullfeed",
+    "title": "INQUIRER.net",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://www.interaksyon.com/feed/",
+    "title": "Interaksyon",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://www.interiordesign.net/rss/",
+    "title": "Interior Design",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "http://www.home-designing.com/feed",
+    "title": "Interior Design Ideas",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://www.dezeen.com/interiors/feed/",
+    "title": "Interior design | Dezeen",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+    "title": "International: Top News And Analysis",
+    "site": "",
+    "topic": "News"
+  },
+  {
+    "url": "https://www.internazionale.it/sitemaps/rss.xml",
+    "title": "Internazionale",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "https://feed.podbean.com/nuggetsnews/feed.xml",
+    "title": "Interviews",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://feeds.feedburner.com/intothegloss/oqoU",
+    "title": "Into The Gloss - Beauty Tips, Trends, And Product Reviews",
+    "site": "",
+    "topic": "Beauty"
+  },
+  {
+    "url": "https://feeds.npr.org/510307/podcast.xml",
+    "title": "Invisibilia",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "http://rss.iol.io/iol/news",
+    "title": "IOL section feed for News",
+    "site": "",
+    "topic": "South Africa"
+  },
+  {
+    "url": "https://www.irishmirror.ie/?service=rss",
+    "title": "Irish Mirror - Home",
+    "site": "",
+    "topic": "Ireland"
+  },
+  {
+    "url": "https://feeds.feedburner.com/IrishCentral",
+    "title": "IrishCentral.com - Top Stories",
+    "site": "",
+    "topic": "Ireland"
+  },
+  {
+    "url": "https://feeds.feedburner.com/ietopstories",
+    "title": "IrishExaminer.com",
+    "site": "",
+    "topic": "Ireland"
+  },
+  {
+    "url": "https://audioboom.com/channels/4991893.rss",
+    "title": "ISF Podcast",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.theguardian.com/world/italy/rss",
+    "title": "Italy | The Guardian",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "https://www.jagonews24.com/rss/rss.xml",
+    "title": "jagonews24.com | rss Feed",
+    "site": "",
+    "topic": "Bangladesh"
+  },
+  {
+    "url": "https://jakewharton.com/atom.xml",
+    "title": "Jake Wharton",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://jalopnik.com/rss",
+    "title": "Jalopnik - Obsessed with the culture of cars",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "https://www.japantimes.co.jp/feed/topstories/",
+    "title": "Japan Times latest articles",
+    "site": "",
+    "topic": "Japan"
+  },
+  {
+    "url": "https://blog.jooq.org/feed",
+    "title": "Java, SQL and jOOQ.",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.joelonsoftware.com/feed/",
+    "title": "Joel on Software",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://jornaldebrasilia.com.br/feed/",
+    "title": "Jornal de Brasília",
+    "site": "",
+    "topic": "Brazil"
+  },
+  {
+    "url": "https://feeds.feedburner.com/JustCreativeDesignBlog",
+    "title": "JUST™ Creative",
+    "site": "",
+    "topic": "UI - UX"
+  },
+  {
+    "url": "https://www.kirkusreviews.com/feeds/rss/",
+    "title": "Kirkus Reviews",
+    "site": "",
+    "topic": "Books"
+  },
+  {
+    "url": "https://www.thekitchn.com/main.rss",
+    "title": "Kitchn | Inspiring cooks, nourishing homes",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://knowyourmeme.com/newsfeed.rss",
+    "title": "Know Your Meme Newsfeed",
+    "site": "",
+    "topic": "Memes"
+  },
+  {
+    "url": "https://kotaku.com/rss",
+    "title": "Kotaku",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=PLQ176FUIyIUa6SChjajjVc-LMzxWiz6dy",
+    "title": "Kotlin",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://blog.kraken.com/feed/",
+    "title": "Kraken Blog",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "http://krebsonsecurity.com/feed/",
+    "title": "Krebs on Security",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.nouvelobs.com/a-la-une/rss.xml",
+    "title": "L'Obs - A la une",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "https://www.ladepeche.fr/rss.xml",
+    "title": "La Dépêche du Midi : actualités et info en direct de la région Occitanie et des environs - ladepeche.fr",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "https://www.lapresse.ca/actualites/rss",
+    "title": "LaPresse.ca - Actualités",
+    "site": "",
+    "topic": "Canada"
+  },
+  {
+    "url": "https://www.amarujala.com/rss/breaking-news.xml",
+    "title": "Latest And Breaking Hindi News Headlines, News In Hindi | अमर उजाला हिंदी न्यूज़ | - Amar Ujala",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://www.caranddriver.com/rss/all.xml/",
+    "title": "Latest Content - Car and Driver",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "http://feeds.androidcentral.com/androidcentral",
+    "title": "Latest from Android Central",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.idealhome.co.uk/feed",
+    "title": "Latest from Ideal Home in News",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://www.space.com/feeds/all",
+    "title": "Latest from Space.com",
+    "site": "",
+    "topic": "Space"
+  },
+  {
+    "url": "https://www.whowhatwear.com/rss",
+    "title": "Latest from Who What Wear",
+    "site": "",
+    "topic": "Fashion"
+  },
+  {
+    "url": "https://www.zdnet.com/topic/security/rss.xml",
+    "title": "Latest news",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://developer.apple.com/news/rss/news.rss",
+    "title": "Latest News - Apple Developer",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://www.sciencedaily.com/rss/all.xml",
+    "title": "Latest Science News -- ScienceDaily",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=LauraVitalesKitchen",
+    "title": "Laura in the Kitchen",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.huffingtonpost.fr/feeds/index.xml",
+    "title": "Le Huffington Post",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "https://www.lemonde.fr/rss/une.xml",
+    "title": "Le Monde.fr - Actualités et Infos en France et dans le monde",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "https://www.learntotradethemarket.com/feed",
+    "title": "Learn To Trade The Market",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.legit.ng/rss/all.rss",
+    "title": "Legit.ng",
+    "site": "",
+    "topic": "Nigeria"
+  },
+  {
+    "url": "https://lichess.org/blog.atom",
+    "title": "Lichess's Blog",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://lifehacker.com/rss",
+    "title": "Lifehacker",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.lightstalking.com/feed/",
+    "title": "Light Stalking",
+    "site": "",
+    "topic": "Photography"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=LinusTechTips",
+    "title": "Linus Tech Tips",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://feed.livehindustan.com/rss/3127",
+    "title": "Live Hindustan Rss feed",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://www.livelifetravel.world/feed/",
+    "title": "Live Life Travel",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=livingbigtinyhouse",
+    "title": "Living Big In A Tiny House",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "https://vanguardia.com.mx/rss.xml",
+    "title": "Lo último en Vanguardia MX",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "http://www.loveandlemons.com/feed/",
+    "title": "Love and Lemons",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.loveandoliveoil.com/feed",
+    "title": "Love and Olive Oil",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRZPkuHwaoKwTP3CYPdVldg",
+    "title": "Love Nature",
+    "site": "",
+    "topic": "Animal & Wildlife"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=macrumors",
+    "title": "MacRumors",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "http://feeds.macrumors.com/MacRumors-Mac",
+    "title": "MacRumors: Mac News and Rumors - Mac Blog",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://www.macstories.net/feed",
+    "title": "MacStories",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://www.macworld.com/index.rss",
+    "title": "Macworld",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://www.makeupandbeautyblog.com/feed/",
+    "title": "Makeup and Beauty Blog | Makeup Reviews, Swatches and How-To Makeup",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://www.makeuseof.com/feed/",
+    "title": "MakeUseOf",
+    "site": "",
+    "topic": "DIY"
+  },
+  {
+    "url": "https://www.makingsenseofcents.com/feed",
+    "title": "Making Sense Of Cents",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://malicious.life/feed/podcast/",
+    "title": "Malicious Life",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://marco.org/rss",
+    "title": "Marco.org",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=marieforleo",
+    "title": "Marie Forleo",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=marquesbrownlee",
+    "title": "Marques Brownlee",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://martinfowler.com/feed.atom",
+    "title": "Martin Fowler",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://feeds.mashable.com/Mashable",
+    "title": "Mashable",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://rss.art19.com/masters-of-scale",
+    "title": "Masters of Scale",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://www.mediapart.fr/articles/feed",
+    "title": "Mediapart",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "https://memebase.cheezburger.com/rss",
+    "title": "Memebase",
+    "site": "",
+    "topic": "Memes"
+  },
+  {
+    "url": "http://feeds.feedburner.com/metalinjection",
+    "title": "Metal Injection",
+    "site": "",
+    "topic": "Music"
+  },
+  {
+    "url": "https://mexiconewsdaily.com/feed/",
+    "title": "Mexico News Daily",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://www.theguardian.com/world/mexico/rss",
+    "title": "Mexico | The Guardian",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://www.milannews.it/rss/",
+    "title": "Milan News",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "https://millennialmoney.com/feed/",
+    "title": "Millennial Money",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "http://feeds.feedburner.com/MillionMileSecrets",
+    "title": "Million Mile Secrets",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://mobilea11y.com/index.xml",
+    "title": "Mobile A11y",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://www.moneycrashers.com/feed/",
+    "title": "Money Crashers",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://rss.art19.com/money-for-the-rest-of-us",
+    "title": "Money For the Rest of Us",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://moneysavingmom.com/feed/",
+    "title": "Money Saving Mom®",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.moneyunder30.com/feed",
+    "title": "Money Under 30",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "http://feeds.feedburner.com/MoneyNing",
+    "title": "MoneyNing",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.moneyweb.co.za/feed/",
+    "title": "Moneyweb",
+    "site": "",
+    "topic": "South Africa"
+  },
+  {
+    "url": "https://www.bleedingcool.com/movies/feed/",
+    "title": "Movies",
+    "site": "",
+    "topic": "Movies"
+  },
+  {
+    "url": "https://www.musicbusinessworldwide.com/feed/",
+    "title": "Music Business Worldwide",
+    "site": "",
+    "topic": "Music"
+  },
+  {
+    "url": "https://mywifequitherjob.com/feed/",
+    "title": "MyWifeQuitHerJob.com",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "http://feeds.feedburner.com/wPolitycepl",
+    "title": "Najnowsze",
+    "site": "",
+    "topic": "Poland"
+  },
+  {
+    "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+    "title": "NASA",
+    "site": "",
+    "topic": "Space"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpVm7bg6pXKo1Pr6k5kxG9A",
+    "title": "National Geographic",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "http://feeds.nature.com/nature/rss/current?x=1",
+    "title": "Nature",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "https://www.nature.com/nature.rss",
+    "title": "Nature",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCcBp_9YPyma4c3HTadmRJ3Q",
+    "title": "Nature on PBS",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7c8mE90qCtu11z47U0KErg",
+    "title": "nature video",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "https://feeds.feedburner.com/ndtvnews-top-stories",
+    "title": "NDTV News -   Topstories",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "http://feeds.feedburner.com/ndtvnews-world-news",
+    "title": "NDTV News Search Records Found 1000",
+    "site": "",
+    "topic": "News"
+  },
+  {
+    "url": "http://feeds.feedburner.com/ndtvsports-cricket",
+    "title": "NDTV News Search Records Found 1000",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "http://feeds.feedblitz.com/kitcesnerdseyeview&x=1",
+    "title": "Nerd's Eye View | Kitces.com",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.nerdwallet.com/blog/feed/",
+    "title": "NerdWallet",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.newscientist.com/subject/space/feed/",
+    "title": "New Scientist - Space",
+    "site": "",
+    "topic": "Space"
+  },
+  {
+    "url": "https://www.newinbooks.com/feed/",
+    "title": "NewInBooks",
+    "site": "",
+    "topic": "Books"
+  },
+  {
+    "url": "https://cryptonews.com/news/feed",
+    "title": "News - Cryptonews",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://rss.unian.net/site/news_eng.rss",
+    "title": "News Agency UNIAN",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "https://newsnblogs.com/feed/",
+    "title": "News Blog",
+    "site": "",
+    "topic": "Pakistan"
+  },
+  {
+    "url": "https://www.oneindia.com/rss/news-fb.xml",
+    "title": "News, Latest News, Today's News Headlines, Breaking News, LIVE News - Oneindia",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://www.newsbtc.com/feed/",
+    "title": "NewsBTC",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://www.newsweek.pl/rss.xml",
+    "title": "Newsweek Polska",
+    "site": "",
+    "topic": "Poland"
+  },
+  {
+    "url": "http://feeds.feedburner.com/Nigerianeye",
+    "title": "Nigerian News. Latest Nigeria News. Your online Nigerian Newspaper.",
+    "site": "",
+    "topic": "Nigeria"
+  },
+  {
+    "url": "https://www.nngroup.com/feed/rss/",
+    "title": "NN/g latest articles and announcements",
+    "site": "",
+    "topic": "UI - UX"
+  },
+  {
+    "url": "https://feeds.npr.org/1025/rss.xml",
+    "title": "NPR Topics: Environment",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml",
+    "title": "NYT > Climate and Environment",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/DiningandWine.xml",
+    "title": "NYT > Food",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.nytimes.com/svc/collections/v1/publish/http://www.nytimes.com/topic/destination/japan/rss.xml",
+    "title": "NYT > Japan",
+    "site": "",
+    "topic": "Japan"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml",
+    "title": "NYT > Science",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Sports.xml",
+    "title": "NYT > Sports",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Soccer.xml",
+    "title": "NYT > Sports > Soccer",
+    "site": "",
+    "topic": "Football"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Tennis.xml",
+    "title": "NYT > Sports > Tennis",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml",
+    "title": "NYT > Style",
+    "site": "",
+    "topic": "Fashion"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+    "title": "NYT > Technology",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+    "title": "NYT > Top Stories",
+    "site": "",
+    "topic": "United States"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml",
+    "title": "NYT > Travel",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    "title": "NYT > World News",
+    "site": "",
+    "topic": "News"
+  },
+  {
+    "url": "http://ohhappyday.com/feed/",
+    "title": "Oh Happy Day!",
+    "site": "",
+    "topic": "DIY"
+  },
+  {
+    "url": "https://okkotlin.com/rss.xml",
+    "title": "OkKotlin",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://oleb.net/blog/atom.xml",
+    "title": "Ole Begemann",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "http://feeds.feedburner.com/OneBigPhoto",
+    "title": "One Big Photo",
+    "site": "",
+    "topic": "Photography"
+  },
+  {
+    "url": "https://feeds.feedburner.com/opindia",
+    "title": "OpIndia",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "http://feeds.feedburner.com/osxdaily",
+    "title": "OS X Daily",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://www.ouest-france.fr/rss-en-continu.xml",
+    "title": "Ouest-France - Actualité",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "https://buffer.com/resources/overflow/rss/",
+    "title": "Overflow - Buffer Resources",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://overreacted.io/rss.xml",
+    "title": "overreacted — A blog by Dan Abramov",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiWrjBhlICf_L_RK5y6Vrxw",
+    "title": "Pakistan Cricket",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://www.panorama.it/feeds/feed.rss",
+    "title": "Panorama",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "https://www.parisstaronline.com/feed",
+    "title": "Paris Star",
+    "site": "",
+    "topic": "France"
+  },
+  {
+    "url": "http://www.aaronsw.com/2002/feeds/pgessays.rss",
+    "title": "Paul Graham: Essays",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://www.penny-arcade.com/feed",
+    "title": "Penny Arcade",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.perfect-tennis.com/feed/",
+    "title": "Perfect Tennis",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "https://www.perthnow.com.au/news/feed",
+    "title": "PerthNow",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "https://petapixel.com/feed/",
+    "title": "PetaPixel",
+    "site": "",
+    "topic": "Photography"
+  },
+  {
+    "url": "http://feeds2.feedburner.com/AndroidPhoneFans",
+    "title": "Phandroid",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "http://phdcomics.com/gradfeed.php",
+    "title": "PHD Comics",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.philnews.xyz/feeds/posts/default?alt=rss",
+    "title": "PhilNews.XYZ",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://www.philstar.com/rss/headlines",
+    "title": "philstar.com - RSS Headlines",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://phys.org/rss-feed/",
+    "title": "Phys.org - latest science and technology news stories",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://feeds.npr.org/510289/podcast.xml",
+    "title": "Planet Money",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://rss.politico.com/playbook.xml",
+    "title": "Playbook",
+    "site": "",
+    "topic": "United States"
+  },
+  {
+    "url": "http://feeds.feedburner.com/psblog",
+    "title": "PlayStation.Blog",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://softwareengineeringdaily.com/category/podcast/feed",
+    "title": "Podcast Archives - Software Engineering Daily",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.polygon.com/rss/index.xml",
+    "title": "Polygon.com",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://www.popsugar.com/beauty/feed",
+    "title": "POPSUGAR Beauty",
+    "site": "",
+    "topic": "Beauty"
+  },
+  {
+    "url": "https://www.popsugar.com/fashion/feed",
+    "title": "POPSUGAR Fashion",
+    "site": "",
+    "topic": "Fashion"
+  },
+  {
+    "url": "https://www.popsci.com/arcio/rss/",
+    "title": "Popular Science",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://e00-expansion.uecdn.es/rss/portada.xml",
+    "title": "Portada // expansion",
+    "site": "",
+    "topic": "Spain"
+  },
+  {
+    "url": "https://www.elsiglodetorreon.com.mx/index.xml",
+    "title": "Portada, El Siglo de Torreón",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://postsecret.com/feed/?alt=rss",
+    "title": "PostSecret",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.prakati.in/feed/",
+    "title": "Prakati India",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "https://www.premiumtimesng.com/feed",
+    "title": "Premium Times Nigeria",
+    "site": "",
+    "topic": "Nigeria"
+  },
+  {
+    "url": "https://proandroiddev.com/feed",
+    "title": "ProAndroidDev - Medium",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://www.producthunt.com/feed",
+    "title": "Product Hunt — The best new products, every day",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://www.thecrazyprogrammer.com/category/programming/feed",
+    "title": "Programming Archives - The Crazy Programmer",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://feeds.feedburner.com/ProgrammingThrowdown",
+    "title": "Programming Throwdown",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://publicobject.com/rss/",
+    "title": "Public Object",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "http://feeds.feedburner.com/blogspot/GlZMR",
+    "title": "Rabbit Ramblings",
+    "site": "",
+    "topic": "Memes"
+  },
+  {
+    "url": "http://feeds.wnyc.org/radiolab",
+    "title": "Radiolab",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://readwrite.com/feed/",
+    "title": "ReadWrite",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbq-4OJxnziD3awH-aTezeA",
+    "title": "Real Wild",
+    "site": "",
+    "topic": "Animal & Wildlife"
+  },
+  {
+    "url": "https://www.refinery29.com/beauty/rss.xml",
+    "title": "Refinery29",
+    "site": "",
+    "topic": "Beauty"
+  },
+  {
+    "url": "https://www.refinery29.com/fashion/rss.xml",
+    "title": "Refinery29",
+    "site": "",
+    "topic": "Fashion"
+  },
+  {
+    "url": "https://reflectionsofthenaturalworld.com/feed/",
+    "title": "Reflections of the Natural World",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "https://www.reforma.com/rss/portada.xml",
+    "title": "Reforma",
+    "site": "",
+    "topic": "Mexico"
+  },
+  {
+    "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+    "title": "Repubblica.it > Homepage",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "https://www.republika.co.id/rss/",
+    "title": "Republika Online RSS Feed",
+    "site": "",
+    "topic": "Indonesia"
+  },
+  {
+    "url": "https://risky.biz/feeds/risky-business",
+    "title": "Risky Business",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://robertheaton.com/feed.xml",
+    "title": "Robert Heaton | Blog",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://feeds.feedburner.com/RockPaperShotgun",
+    "title": "Rock, Paper, Shotgun",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://www.relay.fm/rocket/feed",
+    "title": "Rocket",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.ansa.it/sito/ansait_rss.xml",
+    "title": "RSS di   - ANSA.it",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "https://www.diariodelweb.it/rss/home/",
+    "title": "RSS DiariodelWeb.it",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "http://pitchfork.com/rss/news",
+    "title": "RSS: News",
+    "site": "",
+    "topic": "Music"
+  },
+  {
+    "url": "https://saket.me/feed/",
+    "title": "Saket Narayan",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://www.smbc-comics.com/comic/rss",
+    "title": "Saturday Morning Breakfast Cereal",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.savingadvice.com/feed/",
+    "title": "SavingAdvice.com Blog",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://feeds.simplecast.com/y1LF_sn2",
+    "title": "Sawbones: A Marital Tour of Misguided Medicine",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "http://www.schneier.com/blog/index.rdf",
+    "title": "Schneier on Security",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://gizmodo.com/tag/science/rss",
+    "title": "Science",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://www.wired.com/feed/category/science/latest/rss",
+    "title": "Science Latest",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "http://rss.sciam.com/ScientificAmerican-Global",
+    "title": "Scientific American Content: Global",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "http://feeds.hanselman.com/ScottHanselman",
+    "title": "Scott Hanselman's Blog",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://scripting.com/rss.xml",
+    "title": "Scripting News",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://feeds.feedburner.com/ScrollinArticles.rss",
+    "title": "Scroll.in",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://www.sebi.gov.in/sebirss.xml",
+    "title": "SEBI RSS Feed",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "http://securityaffairs.co/wordpress/feed",
+    "title": "Security Affairs",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=SeriousEats",
+    "title": "Serious Eats",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "http://feeds.feedburner.com/seriouseats/recipes",
+    "title": "Serious Eats: Recipes",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://gosink.in/rss/",
+    "title": "Sink In - Tech Learnings",
+    "site": "",
+    "topic": "Web Development"
+  },
+  {
+    "url": "http://rss.slashdot.org/Slashdot/slashdotMain",
+    "title": "Slashdot",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://feeds2.feedburner.com/SmallBusinessTrends",
+    "title": "Small Business Trends",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "http://feeds.feedburner.com/smartpassiveincome",
+    "title": "Smart Passive Income",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "http://www.smashingsecurity.com/rss",
+    "title": "Smashing Security",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "http://feeds.feedburner.com/smittenkitchen",
+    "title": "smitten kitchen",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.soccernews.com/feed",
+    "title": "Soccer News",
+    "site": "",
+    "topic": "Football"
+  },
+  {
+    "url": "https://feeds.fireside.fm/sdt/rss",
+    "title": "Software Defined Talk",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://feeds.feedburner.com/se-radio",
+    "title": "Software Engineering Radio - The Podcast for Professional Software Developers",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://feed.songexploder.net/songexploder",
+    "title": "Song Exploder",
+    "site": "",
+    "topic": "Music"
+  },
+  {
+    "url": "https://developers.soundcloud.com/blog/blog.rss",
+    "title": "SoundCloud Backstage Blog",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.theguardian.com/science/space/rss",
+    "title": "Space | The Guardian",
+    "site": "",
+    "topic": "Space"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=spacexchannel",
+    "title": "SpaceX",
+    "site": "",
+    "topic": "Space"
+  },
+  {
+    "url": "http://feeds.feedburner.com/speedhunters",
+    "title": "Speedhunters",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "https://www.theguardian.com/uk/sport/rss",
+    "title": "Sport | The Guardian",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "http://feeds.skynews.com/feeds/rss/sports.xml",
+    "title": "Sports News - Latest Sports and Football News | Sky News",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "https://timesofindia.indiatimes.com/rssfeeds/4719148.cms",
+    "title": "Sports News: Cricket Live Scorecard, Latest Cricket News, Football, NBA, NFL, WWE, NHL, MLB News & More",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "https://indianexpress.com/section/sports/feed/",
+    "title": "Sports | The Indian Express",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "https://sports.yahoo.com/rss/",
+    "title": "sports.yahoo.com",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "https://www.sproutedkitchen.com/home?format=rss",
+    "title": "Sprouted Kitchen",
+    "site": "",
+    "topic": "Food"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=TheOfficialSLC",
+    "title": "Sri Lanka Cricket",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://stackabuse.com/rss/",
+    "title": "Stack Abuse",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://stackoverflow.blog/feed/",
+    "title": "Stack Overflow Blog",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://feeds.feedburner.com/Mixergy-main-podcast",
+    "title": "Startup Stories - Mixergy",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://store.steampowered.com/feeds/news.xml",
+    "title": "Steam RSS News Feed",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://anchor.fm/s/7d083a4/podcast/rss",
+    "title": "Stephan Livera Podcast",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://steveblank.com/feed/",
+    "title": "Steve Blank",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://naturecanada.ca/category/news/blog/feed/",
+    "title": "Stories Archives - Nature Canada",
+    "site": "",
+    "topic": "Nature"
+  },
+  {
+    "url": "http://stratechery.com/feed/",
+    "title": "Stratechery by Ben Thompson",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "http://feeds.feedburner.com/blogspot/WOBq",
+    "title": "Strobist",
+    "site": "",
+    "topic": "Photography"
+  },
+  {
+    "url": "https://podcasts.files.bbci.co.uk/p02gsrmh.rss",
+    "title": "Stumped",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://prod-qt-images.s3.amazonaws.com/production/swarajya/feed.xml",
+    "title": "Swarajya",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://swiftbysundell.com/feed.rss",
+    "title": "Swift by Sundell",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://www.swiftbysundell.com/feed.rss",
+    "title": "Swift by Sundell",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://www.smh.com.au/rss/feed.xml",
+    "title": "Sydney Morning Herald - Latest News",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "http://www.tagesschau.de/xml/rss2",
+    "title": "tagesschau.de - Die Nachrichten der ARD",
+    "site": "",
+    "topic": "Germany"
+  },
+  {
+    "url": "https://podcasts.files.bbci.co.uk/p02pcb4w.rss",
+    "title": "Tailenders",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "http://feeds.feedburner.com/AndroidNewsGoogleAndroidForums",
+    "title": "TalkAndroid",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://techcentral.co.za/feed",
+    "title": "TechCentral",
+    "site": "",
+    "topic": "South Africa"
+  },
+  {
+    "url": "http://feeds.feedburner.com/techgenyz",
+    "title": "TechGenyz",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "http://feeds.feedburner.com/Techpinas",
+    "title": "TechPinas : Philippines' Technology News, Tips and Reviews Blog",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://pa.tedcdn.com/feeds/talks.rss",
+    "title": "TED Talks Daily",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://www.thehindu.com/sport/tennis/feeder/default.rss",
+    "title": "Tennis News, Updates, Tennis Scores, ATP, WTA, Grand Slams | The Hindu",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "https://www.theguardian.com/sport/tennis/rss",
+    "title": "Tennis | The Guardian",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "https://indianexpress.com/section/sports/tennis/feed/",
+    "title": "Tennis | The Indian Express",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "https://podcasts.files.bbci.co.uk/p02nrsl2.rss",
+    "title": "Test Match Special",
+    "site": "",
+    "topic": "Cricket"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=ECastee",
+    "title": "TFIL (Traveling to EVERY COUNTRY in A-Z Order)",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "http://6figuredev.com/feed/rss/",
+    "title": "The 6 Figure Developer",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.theage.com.au/rss/feed.xml",
+    "title": "The Age - Latest News",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "https://medium.com/feed/airbnb-engineering",
+    "title": "The Airbnb Tech Blog - Medium",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://feeds.feedburner.com/TheAncientGamingNoob",
+    "title": "The Ancient Gaming Noob",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://archpaper.com/feed",
+    "title": "The Architect’s Newspaper",
+    "site": "",
+    "topic": "Architecture"
+  },
+  {
+    "url": "https://atomicbird.com/index.xml",
+    "title": "The Atomic Birdhouse",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://thebeautylookbook.com/feed",
+    "title": "The Beauty Look Book",
+    "site": "",
+    "topic": "Beauty"
+  },
+  {
+    "url": "https://bringatrailer.com/feed/",
+    "title": "The best vintage and classic cars for sale online | Bring a Trailer",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "https://www.bitcoin.kn/feed/podcast/",
+    "title": "The Bitcoin Knowledge Podcast",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://feeds.simplecast.com/xCQr3ykc",
+    "title": "The Bitcoin Podcast",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://tim.blog/feed/",
+    "title": "The Blog of Author Tim Ferriss",
+    "site": "",
+    "topic": "Business & Economy"
+  },
+  {
+    "url": "https://thebloggess.com/feed/",
+    "title": "The Bloggess",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.bostonglobe.com/rss/bigpicture",
+    "title": "The Boston Globe",
+    "site": "",
+    "topic": "Photography"
+  },
+  {
+    "url": "https://www.canberratimes.com.au/rss.xml",
+    "title": "The Canberra Times - Local News",
+    "site": "",
+    "topic": "Australia"
+  },
+  {
+    "url": "https://citizen.co.za/feed/",
+    "title": "The Citizen",
+    "site": "",
+    "topic": "South Africa"
+  },
+  {
+    "url": "https://thecollegeinvestor.com/feed/",
+    "title": "The College Investor",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://cynicaldeveloper.com/feed/podcast",
+    "title": "The Cynical Developer",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.thedailystar.net/frontpage/rss.xml",
+    "title": "The Daily Star",
+    "site": "",
+    "topic": "Bangladesh"
+  },
+  {
+    "url": "http://syndication.thedailywtf.com/TheDailyWtf",
+    "title": "The Daily WTF",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.escapistmagazine.com/v2/feed/",
+    "title": "The Escapist",
+    "site": "",
+    "topic": "Gaming"
+  },
+  {
+    "url": "https://tribune.com.pk/feed/home",
+    "title": "The Express Tribune",
+    "site": "",
+    "topic": "Pakistan"
+  },
+  {
+    "url": "https://github.blog/feed/",
+    "title": "The GitHub Blog",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://thehackernews.com/feeds/posts/default",
+    "title": "The Hacker News",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.thehindu.com/feeder/default.rss",
+    "title": "The Hindu - Home",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://podcasts.files.bbci.co.uk/b00snr0w.rss",
+    "title": "The Infinite Monkey Cage",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://theinspiredroom.net/feed/",
+    "title": "The Inspired Room",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://www.intercom.com/blog/feed",
+    "title": "The Intercom Blog",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://blog.jetbrains.com/feed",
+    "title": "The JetBrains Blog",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.blog.google/rss/",
+    "title": "The Keyword",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://feeds.thelocal.com/rss/es",
+    "title": "The Local",
+    "site": "",
+    "topic": "Spain"
+  },
+  {
+    "url": "https://feeds.thelocal.com/rss/it",
+    "title": "The Local",
+    "site": "",
+    "topic": "Italy"
+  },
+  {
+    "url": "https://www.loopinsight.com/feed",
+    "title": "The Loop",
+    "site": "",
+    "topic": "Apple"
+  },
+  {
+    "url": "https://themarketscompass.substack.com/feed",
+    "title": "The Market's Compass Technical View",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "http://feeds.thememorypalace.us/thememorypalace",
+    "title": "the memory palace",
+    "site": "",
+    "topic": "History"
+  },
+  {
+    "url": "https://nation.com.pk/rss/top-stories",
+    "title": "The Nation - Top Stories",
+    "site": "",
+    "topic": "Pakistan"
+  },
+  {
+    "url": "https://www.thenews.com.pk/rss/1/1",
+    "title": "The News International - Pakistan",
+    "site": "",
+    "topic": "Pakistan"
+  },
+  {
+    "url": "https://thenextweb.com/feed/",
+    "title": "The Next Web",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "http://feeds.feedburner.com/oatmealfeed",
+    "title": "The Oatmeal - Comics by Matthew Inman",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://www.fabisevi.ch/feed.xml",
+    "title": "The One And Only Blog Of Joe Fabisevich",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://www.theonion.com/rss",
+    "title": "The Onion",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "https://feeds.transistor.fm/productivity-in-tech-podcast",
+    "title": "The PIT Show: Reflections and Interviews in the Tech World",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "http://feeds.feedburner.com/thepointsguy",
+    "title": "The Points Guy Articles",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "http://feeds.soundcloud.com/users/soundcloud:users:261098918/sounds.rss",
+    "title": "The Privacy, Security, & OSINT Show",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://theprovince.com/feed/",
+    "title": "The Province",
+    "site": "",
+    "topic": "Canada"
+  },
+  {
+    "url": "https://riotimesonline.com/feed/",
+    "title": "The Rio Times",
+    "site": "",
+    "topic": "Brazil"
+  },
+  {
+    "url": "https://www.thesouthafrican.com/feed/",
+    "title": "The South African",
+    "site": "",
+    "topic": "South Africa"
+  },
+  {
+    "url": "http://feeds.feedburner.com/thetvaddict/AXob",
+    "title": "the TV addict",
+    "site": "",
+    "topic": "Television"
+  },
+  {
+    "url": "https://www.theverge.com/rss/index.xml",
+    "title": "The Verge",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=TheVerge",
+    "title": "The Verge",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://theweekinchess.com/twic-rss-feed",
+    "title": "The Week in Chess",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.thewildlifeindia.com/feeds/posts/default",
+    "title": "The Wildlife India",
+    "site": "",
+    "topic": "Animal & Wildlife"
+  },
+  {
+    "url": "https://thewomenintechshow.com/category/podcast/feed/",
+    "title": "The Women in Tech Show: A Technical Podcast",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://www.the42.ie/feed/",
+    "title": "The42",
+    "site": "",
+    "topic": "Ireland"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=thechesswebsite",
+    "title": "thechesswebsite",
+    "site": "",
+    "topic": "Chess"
+  },
+  {
+    "url": "https://www.thejournal.ie/feed/",
+    "title": "TheJournal.ie",
+    "site": "",
+    "topic": "Ireland"
+  },
+  {
+    "url": "https://www.thetruthaboutcars.com/feed/",
+    "title": "TheTruthAboutCars",
+    "site": "",
+    "topic": "Cars"
+  },
+  {
+    "url": "http://www.twis.org/feed/",
+    "title": "This Week in Science – The Kickass Science Podcast",
+    "site": "",
+    "topic": "Science"
+  },
+  {
+    "url": "https://feeds.twit.tv/twit.xml",
+    "title": "This Week in Tech (Audio)",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "http://threatpost.com/feed",
+    "title": "Threatpost",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "http://feeds.feedburner.com/blogspot/ZBcZ",
+    "title": "Thrifty Decor Chick | Thrifty DIY, Decor and Organizing",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://feeds.npr.org/510333/podcast.xml",
+    "title": "Throughline",
+    "site": "",
+    "topic": "History"
+  },
+  {
+    "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+    "title": "Times of India",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://feeds.soundcloud.com/users/soundcloud:users:844321453/sounds.rss",
+    "title": "Today in Web 3",
+    "site": "",
+    "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://www.topgear.com.ph/feed/rss1",
+    "title": "Top Gear: The Philippine authority on cars and the automotive industry",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://news.google.com/rss",
+    "title": "Top stories - Google News",
+    "site": "",
+    "topic": "News"
+  },
+  {
+    "url": "https://torontosun.com/category/news/feed",
+    "title": "Toronto Sun - RSS Feed",
+    "site": "",
+    "topic": "Canada"
+  },
+  {
+    "url": "https://www.nomadicmatt.com/travel-blog/feed/",
+    "title": "Travel Blog -",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://www.traveldudes.com/feed/",
+    "title": "Travel Dudes",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://www.theguardian.com/uk/travel/rss",
+    "title": "Travel | The Guardian",
+    "site": "",
+    "topic": "Travel"
+  },
+  {
+    "url": "https://www.trendir.com/feed/",
+    "title": "Trendir",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "http://tribuneonlineng.com/feed/",
+    "title": "Tribune Online",
+    "site": "",
+    "topic": "Nigeria"
+  },
+  {
+    "url": "https://www.bleedingcool.com/tv/feed/",
+    "title": "TV",
+    "site": "",
+    "topic": "Television"
+  },
+  {
+    "url": "https://tvline.com/feed/",
+    "title": "TVLine - All TV. No Interference. TV News & Spoilers by TVLine",
+    "site": "",
+    "topic": "Television"
+  },
+  {
+    "url": "https://www.unbox.ph/feed/",
+    "title": "UNBOX PH",
+    "site": "",
+    "topic": "Philippines"
+  },
+  {
+    "url": "https://www.youtube.com/feeds/videos.xml?user=unboxtherapy",
+    "title": "Unbox Therapy",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.relay.fm/radar/feed",
+    "title": "Under the Radar",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "http://rss.home.uol.com.br/index.xml",
+    "title": "UOL",
+    "site": "",
+    "topic": "Brazil"
+  },
+  {
+    "url": "https://www.urdupoint.com/rss/urdupoint.rss",
+    "title": "UrduPoint.com All Urdu News",
+    "site": "",
+    "topic": "Pakistan"
+  },
+  {
+    "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "title": "US Top News and Analysis",
+    "site": "",
+    "topic": "Business & Economy, United States"
+  },
+  {
+    "url": "https://usabilitygeek.com/feed/",
+    "title": "Usability Geek",
+    "site": "",
+    "topic": "UI - UX"
+  },
+  {
+    "url": "https://useyourloaf.com/blog/rss.xml",
+    "title": "Use Your Loaf - iOS Development News & Tips",
+    "site": "",
+    "topic": "iOS Development"
+  },
+  {
+    "url": "https://uxdesign.cc/feed",
+    "title": "UX Collective - Medium",
+    "site": "",
+    "topic": "UI - UX"
+  },
+  {
+    "url": "https://uxmovement.com/feed/",
+    "title": "UX Movement",
+    "site": "",
+    "topic": "UI - UX"
+  },
+  {
+    "url": "https://variety.com/feed/",
+    "title": "Variety",
+    "site": "",
+    "topic": "Movies"
+  },
+  {
+    "url": "https://feeds.feedburner.com/venturebeat/SZYF",
+    "title": "VentureBeat",
+    "site": "",
+    "topic": "Startups"
+  },
+  {
+    "url": "https://www.vox.com/rss/energy-and-environment/index.xml",
+    "title": "Vox",
+    "site": "",
+    "topic": "Environment"
+  },
+  {
+    "url": "https://wellkeptwallet.com/feed/",
+    "title": "Well Kept Wallet",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.theguardian.com/environment/wildlife/rss",
+    "title": "Wildlife | The Guardian",
+    "site": "",
+    "topic": "Animal & Wildlife"
+  },
+  {
+    "url": "http://feeds.killeraces.com/wisebread",
+    "title": "Wise Bread",
+    "site": "",
+    "topic": "Personal finance"
+  },
+  {
+    "url": "https://wokeread.home.blog/feed/",
+    "title": "Wokeread",
+    "site": "",
+    "topic": "Books"
+  },
+  {
+    "url": "https://www.wonderhowto.com/rss.xml",
+    "title": "WonderHowTo",
+    "site": "",
+    "topic": "DIY"
+  },
+  {
+    "url": "https://www.latimes.com/world-nation/rss2.0.xml",
+    "title": "World & Nation",
+    "site": "",
+    "topic": "United States"
+  },
+  {
+    "url": "https://www.huffpost.com/section/world-news/feed",
+    "title": "World News - Breaking News, Top Stories",
+    "site": "",
+    "topic": "United States"
+  },
+  {
+    "url": "https://www.theguardian.com/world/rss",
+    "title": "World news | The Guardian",
+    "site": "",
+    "topic": "News, United Kingdom"
+  },
+  {
+    "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",
+    "title": "World News, Today World News, Latest International News, World Breaking News, Trending News of World - Times of India",
+    "site": "",
+    "topic": "News"
+  },
+  {
+    "url": "https://feeds.a.dj.com/rss/RSSWorldNews.xml",
+    "title": "WSJ.com: World News",
+    "site": "",
+    "topic": "United States"
+  },
+  {
+    "url": "https://www.cyanogenmods.org/feed",
+    "title": "www.cyanogenmods.org",
+    "site": "",
+    "topic": "Android"
+  },
+  {
+    "url": "https://www.espn.com/espn/rss/tennis/news",
+    "title": "www.espn.com - TENNIS",
+    "site": "",
+    "topic": "Tennis"
+  },
+  {
+    "url": "https://www.espn.com/espn/rss/news",
+    "title": "www.espn.com - TOP",
+    "site": "",
+    "topic": "Sports"
+  },
+  {
+    "url": "https://www.fashionbeans.com/rss-feed/?category=fashion",
+    "title": "www.fashionbeans.com",
+    "site": "",
+    "topic": "Fashion"
+  },
+  {
+    "url": "http://www.theregister.co.uk/security/headlines.atom",
+    "title": "www.theregister.com - Articles",
+    "site": "",
+    "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.theregister.com/headlines.rss",
+    "title": "www.theregister.com - Articles",
+    "site": "",
+    "topic": "Tech"
+  },
+  {
+    "url": "https://www.wirtualnemedia.pl/rss/wirtualnemedia_rss.xml",
+    "title": "www.wirtualnemedia.pl",
+    "site": "",
+    "topic": "Poland"
+  },
+  {
+    "url": "https://xkcd.com/rss.xml",
+    "title": "xkcd.com",
+    "site": "",
+    "topic": "Funny"
+  },
+  {
+    "url": "http://feeds.feedburner.com/yankodesign",
+    "title": "Yanko Design",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://www.yatzer.com/rss.xml",
+    "title": "Yatzer | Live Beautifully. Explore Endlessly.",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://www.younghouselove.com/feed/",
+    "title": "Young House Love",
+    "site": "",
+    "topic": "Interior design"
+  },
+  {
+    "url": "https://yucksauce.com/feed/",
+    "title": "YuckSauce",
+    "site": "",
+    "topic": "Memes"
+  },
+  {
+    "url": "https://www.zacsweers.dev/rss/",
+    "title": "Zac Sweers",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://zarah.dev/feed.xml",
+    "title": "Zarah Dominguez",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "http://newsfeed.zeit.de/index",
+    "title": "ZEIT ONLINE | Nachrichten, Hintergründe und Debatten",
+    "site": "",
+    "topic": "Germany"
+  },
+  {
+    "url": "https://zsmb.co/index.xml",
+    "title": "zsmb.co",
+    "site": "",
+    "topic": "Android Development"
+  },
+  {
+    "url": "https://gordonua.com/xml/rss_category/top.html",
+    "title": "Гордон - Самые популярные материалы",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "https://espreso.tv/rss",
+    "title": "Еспресо - український погляд на світ!",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "https://rss.unian.net/site/news_rus.rss",
+    "title": "Информационное агентство УНИАН",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "https://nv.ua/rss/all.xml",
+    "title": "НВ",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "https://tsn.ua/rss/full.rss",
+    "title": "Новини на tsn.ua",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "http://k.img.com.ua/rss/ru/all_news2.0.xml",
+    "title": "Последние новости на сайте korrespondent.net",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "https://www.pravda.com.ua/rss/",
+    "title": "Українська правда",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "https://censor.net.ua/includes/news_ru.xml",
+    "title": "Цензор.НЕТ - Новости",
+    "site": "",
+    "topic": "Ukraine"
+  },
+  {
+    "url": "https://www.express.pk/feed/",
+    "title": "ایکسپریس اردو",
+    "site": "",
+    "topic": "Pakistan"
+  },
+  {
+    "url": "https://www.tabnak.ir/fa/rss/allnews",
+    "title": "تابناک | TABNAK",
+    "site": "",
+    "topic": "Iran"
+  },
+  {
+    "url": "https://www.yjc.ir/fa/rss/allnews",
+    "title": "خبرگزاری باشگاه خبرنگاران | آخرین اخبار ایران و جهان | YJC",
+    "site": "",
+    "topic": "Iran"
+  },
+  {
+    "url": "https://www.khabaronline.ir/rss",
+    "title": "خبرگزاری خبرآنلاین - آخرین اخبار ایران و جهان | Khabaronline",
+    "site": "",
+    "topic": "Iran"
+  },
+  {
+    "url": "https://www.mehrnews.com/rss",
+    "title": "خبرگزاری مهر | اخبار ایران و جهان | Mehr News Agency",
+    "site": "",
+    "topic": "Iran"
+  },
+  {
+    "url": "https://www.asriran.com/fa/rss/allnews",
+    "title": "عصر ايران",
+    "site": "",
+    "topic": "Iran"
+  },
+  {
+    "url": "https://jang.com.pk/rss/1/1",
+    "title": "قومی خبریں",
+    "site": "",
+    "topic": "Pakistan"
+  },
+  {
+    "url": "https://www.bhaskar.com/rss-feed/1061/",
+    "title": "देश | दैनिक भास्कर",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "https://www.prothomalo.com/feed/",
+    "title": "প্রথম আলো",
+    "site": "",
+    "topic": "Bangladesh"
+  },
+  {
+    "url": "https://www.divyabhaskar.co.in/rss-feed/1037/",
+    "title": "ઈન્ડિયા | દિવ્ય ભાસ્કર",
+    "site": "",
+    "topic": "India"
+  },
+  {
+    "url": "http://rss.asahi.com/rss/asahi/newsheadlines.rdf",
+    "title": "朝日新聞デジタル",
+    "site": "",
+    "topic": "Japan"
+  }
+]

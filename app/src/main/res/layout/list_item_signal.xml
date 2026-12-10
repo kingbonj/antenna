@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground" android:orientation="horizontal"
+    android:minHeight="66dp" android:paddingStart="16dp" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingVertical="10dp">
+        <TextView android:id="@+id/signalRowTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceSubtitle1" />
+        <TextView android:id="@+id/signalRowDetail" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceBody2"
+            android:textColor="?android:attr/textColorSecondary" />
+    </LinearLayout>
+    <ImageButton android:id="@+id/signalRowMenu" android:layout_width="48dp" android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp"
+        app:srcCompat="@drawable/ic_more_vert_black_24dp" app:tint="?android:attr/textColorSecondary" />
+</LinearLayout>

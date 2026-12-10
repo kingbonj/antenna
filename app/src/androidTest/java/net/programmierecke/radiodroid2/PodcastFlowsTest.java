@@ -132,11 +132,17 @@ public class PodcastFlowsTest {
             find(By.text(app.getString(R.string.podcast_add_feed))).click();
             find(control("podcastFeedUrl")).setText(feedUrl);
             find(By.res("android", "button1")).click();
-            find(By.text(episodeTitle));
+            Rect titleBounds = find(By.text(episodeTitle)).getVisibleBounds();
             assertFalse(ui.hasObject(By.text(videoTitle)));
             find(label(R.string.podcast_unsubscribe));
+            onMain(() -> assertNotNull(activityRule.getActivity().findViewById(R.id.podcastCover)));
 
-            find(By.desc(app.getString(R.string.podcast_row_actions, episodeTitle))).click();
+            UiObject2 episodeMenu = find(By.desc(app.getString(R.string.podcast_row_actions, episodeTitle)));
+            Rect menuBounds = episodeMenu.getVisibleBounds();
+            assertTrue("The cover menu sits beside the episode title",
+                    menuBounds.left >= titleBounds.right
+                            && menuBounds.top <= titleBounds.top && menuBounds.bottom > titleBounds.top);
+            episodeMenu.click();
             find(label(R.string.podcast_download)).click();
             find(label(R.string.podcast_downloaded));
             assertEquals("/episode.wav", publisher.takeRequest(10, TimeUnit.SECONDS).getPath());
