@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 | Release | Changes |
 | --- | --- |
+| [1.0.21](https://github.com/kingbonj/antenna/releases/tag/v1.0.21) | Added a blank line between paragraphs in Signals articles and offline text downloads. The bundled directory now includes 1,438 feeds. |
 | [1.0.20](https://github.com/kingbonj/antenna/releases/tag/v1.0.20) | Fixed publisher thumbnails in Signals lists and images in the article reader, with broader support for RSS, Atom and JSON Feed artwork. |
 | [1.0.19](https://github.com/kingbonj/antenna/releases/tag/v1.0.19) | Added topic feeds, public page watches, a one-tap Summary action and pull-to-refresh across media lists. |
 | [1.0.18](https://github.com/kingbonj/antenna/releases/tag/v1.0.18) | Improved text contrast across all Gruvbox themes, including the Signals unsubscribe dialog. |
