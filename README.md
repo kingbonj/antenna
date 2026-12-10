@@ -74,7 +74,7 @@ Use **Share** on a station, episode, YouTube item or the Now Playing screen to c
 
 ## Signals feeds
 
-Use the Signals toolbar menu to open **All Signals**, **Feeds** or **Saved articles**. All Signals brings followed podcasts and RSS articles together. When searching, use **Articles** for your reading library or **Feeds** to find publishers. Choose **Add feed or website** to preview RSS, Atom or JSON Feed links. The feed menu imports and exports OPML and refreshes the public feed directory. [Plenary feed sources](https://github.com/plenaryapp/awesome-rss-feeds)
+Use the Signals toolbar menu to open **All Signals**, **Feeds** or **Saved articles**. All Signals brings followed podcasts and RSS articles together. When searching, use **Articles** for your reading library or **Feeds** to find publishers. Choose **Add feed or website** to preview RSS, Atom or JSON Feed links. The feed menu imports and exports OPML and refreshes the public feed directory. Antenna searches a local copy of the directory and downloads updates from GitHub. Browsing and searching the directory require no account or API key.
 
 Open an article to share it, visit its publisher or save it offline. **Settings → Signals** sets refresh frequency, plain-text or formatted downloads, automatic saving, full public article fetching, images, unmetered downloads and the storage limit. Offline voices support **Listen**. Optional related search uses local article text. Tap the sparkle icon to summarize the text in the reader. Antenna uses an installed on-device model when available and can show key excerpts or the exact page changes. [Android on-device summarization](https://developers.google.com/ml-kit/genai/summarization/android)
 
@@ -84,7 +84,13 @@ Choose **Watch a web page** in the Feeds overflow menu, enter the public URL and
 
 Use **Manage** next to **All feeds** to edit a followed feed or remove several at once. Feed settings cover check interval, alerts and automatic removal after a specified number of days. **Settings → Signals** has a default lifetime for new feeds. When a feed is removed, downloaded articles stay in **Saved articles**. RSS alerts appear on the Settings bell and in the **New RSS articles** Android channel. Articles with similar headlines can show related coverage, and edited articles can show their previous version.
 
-To rebuild the public directory, clone the linked Plenary catalog and run `python tools/update_signals_directory.py <catalog-directory> --validate` from the Antenna checkout before committing the refreshed asset.
+The directory combines feed names, topics and public subscription links from three CC0 catalogs. Antenna fetches articles from the feed you follow. [Plenary](https://github.com/plenaryapp/awesome-rss-feeds) · [StreamSphere](https://github.com/Martinviv/rss-sources) · [Tidings RSS](https://github.com/fuxiaoai/tidings-rss)
+
+To rebuild the directory, clone the three source catalogs and run the following from the Antenna checkout with the paths to those clones. The validator checks for a readable feed with at least one item. Add `--extend` to retain existing URLs and validate only new ones.
+
+```sh
+python tools/update_signals_directory.py <plenary-path> --streamsphere <streamsphere-path> --tidings <tidings-path> --validate
+```
 
 ## Subscription notifications
 
