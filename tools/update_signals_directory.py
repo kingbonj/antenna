@@ -11,8 +11,19 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 
+LINUX_FEEDS = (
+    ("LWN.net", "https://lwn.net/headlines/rss", "https://lwn.net/"),
+    ("Phoronix", "https://www.phoronix.com/rss.php", "https://www.phoronix.com/"),
+    ("OMG! Ubuntu!", "https://www.omgubuntu.co.uk/feed", "https://www.omgubuntu.co.uk/"),
+    ("Linux kernel releases", "https://www.kernel.org/feeds/kdist.xml", "https://www.kernel.org/"),
+    ("Planet Debian", "https://planet.debian.org/rss20.xml", "https://planet.debian.org/"),
+    ("Linux Mint blog", "https://blog.linuxmint.com/?feed=rss2", "https://blog.linuxmint.com/"),
+)
+
+
 def collect(source):
-    entries = {}
+    entries = {url: dict(url=url, title=title, site=site, topic="Linux")
+               for title, url, site in LINUX_FEEDS}
     paths = sorted(source.glob("recommended/without_category/*.opml"))
     paths += sorted(source.glob("countries/without_category/*.opml"))
     for path in paths:

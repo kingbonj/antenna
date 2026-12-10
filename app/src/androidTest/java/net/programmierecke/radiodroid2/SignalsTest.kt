@@ -64,6 +64,7 @@ class SignalsTest {
         val ui = UiDevice.getInstance(runner)
         val feed = "https://example.org/signals-fixture.xml"
         val published = AtomicInteger(0)
+        var offline = false
         fun item(id: String, title: String, content: String) =
             "<item><guid>$id</guid><title>$title</title><link>https://example.org/signals/$id</link>" +
                 "<description><![CDATA[$content]]></description></item>"
@@ -128,6 +129,9 @@ class SignalsTest {
             control("media_navigation").click()
             requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.signals_feeds))), 10000)).click()
             assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 12000))
+            ui.executeShellCommand("cmd connectivity airplane-mode enable")
+            ui.executeShellCommand("svc wifi disable")
+            offline = true
             requireNotNull(alert).notification.contentIntent.send()
             assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 12000))
             assertTrue(ui.wait(Until.hasObject(By.res(app.packageName, "signalArticleBody")), 12000))
@@ -135,6 +139,10 @@ class SignalsTest {
             assertTrue(ui.hasObject(By.desc(app.getString(R.string.playback_share))))
             assertEquals(0, notifications.unreadCount)
         } finally {
+            if (offline) {
+                ui.executeShellCommand("cmd connectivity airplane-mode disable")
+                ui.executeShellCommand("svc wifi enable")
+            }
             runner.setCustomRequestDispatcher(null)
             model.unsubscribe(feed)
         }

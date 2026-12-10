@@ -1908,10 +1908,16 @@
     "topic": "Tech"
   },
   {
-    "url": "https://feed.livehindustan.com/rss/3127",
-    "title": "Live Hindustan Rss feed",
-    "site": "",
-    "topic": "India"
+    "url": "https://www.kernel.org/feeds/kdist.xml",
+    "title": "Linux kernel releases",
+    "site": "https://www.kernel.org/",
+    "topic": "Linux"
+  },
+  {
+    "url": "https://blog.linuxmint.com/?feed=rss2",
+    "title": "Linux Mint blog",
+    "site": "https://blog.linuxmint.com/",
+    "topic": "Linux"
   },
   {
     "url": "https://www.livelifetravel.world/feed/",
@@ -1948,6 +1954,12 @@
     "title": "Love Nature",
     "site": "",
     "topic": "Animal & Wildlife"
+  },
+  {
+    "url": "https://lwn.net/headlines/rss",
+    "title": "LWN.net",
+    "site": "https://lwn.net/",
+    "topic": "Linux"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?user=macrumors",
@@ -2370,6 +2382,12 @@
     "topic": "iOS Development"
   },
   {
+    "url": "https://www.omgubuntu.co.uk/feed",
+    "title": "OMG! Ubuntu!",
+    "site": "https://www.omgubuntu.co.uk/",
+    "topic": "Linux"
+  },
+  {
     "url": "http://feeds.feedburner.com/OneBigPhoto",
     "title": "One Big Photo",
     "site": "",
@@ -2478,10 +2496,22 @@
     "topic": "Philippines"
   },
   {
+    "url": "https://www.phoronix.com/rss.php",
+    "title": "Phoronix",
+    "site": "https://www.phoronix.com/",
+    "topic": "Linux"
+  },
+  {
     "url": "https://phys.org/rss-feed/",
     "title": "Phys.org - latest science and technology news stories",
     "site": "",
     "topic": "Science"
+  },
+  {
+    "url": "https://planet.debian.org/rss20.xml",
+    "title": "Planet Debian",
+    "site": "https://planet.debian.org/",
+    "topic": "Linux"
   },
   {
     "url": "https://feeds.npr.org/510289/podcast.xml",
@@ -2756,12 +2786,6 @@
   {
     "url": "http://feeds.feedburner.com/ScrollinArticles.rss",
     "title": "Scroll.in",
-    "site": "",
-    "topic": "India"
-  },
-  {
-    "url": "https://www.sebi.gov.in/sebirss.xml",
-    "title": "SEBI RSS Feed",
     "site": "",
     "topic": "India"
   },
@@ -3340,6 +3364,18 @@
     "title": "The South African",
     "site": "",
     "topic": "South Africa"
+  },
+  {
+    "url": "https://feeds.simplecast.com/XA_851k3",
+    "title": "The Stack Overflow Podcast",
+    "site": "",
+    "topic": "Programming"
+  },
+  {
+    "url": "https://rss.art19.com/tim-ferriss-show",
+    "title": "The Tim Ferriss Show",
+    "site": "",
+    "topic": "Startups"
   },
   {
     "url": "http://feeds.feedburner.com/thetvaddict/AXob",

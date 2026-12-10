@@ -29,10 +29,11 @@ public class HttpToMockInterceptor implements Interceptor {
                 .addQueryParameter("url", request.url().toString())
                 .build();
 
-        request = request.newBuilder()
+        Request mockRequest = request.newBuilder()
                 .url(httpUrl)
                 .build();
 
-        return chain.proceed(request);
+        // Keep the publisher URL as the base for resolving relative links in fixture responses.
+        return chain.proceed(mockRequest).newBuilder().request(request).build();
     }
 }
