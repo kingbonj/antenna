@@ -18,7 +18,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.core.text.HtmlCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -85,9 +84,14 @@ class SignalArticleFragment : Fragment(R.layout.fragment_signal_article) {
         val saved = snapshot
         val html = saved?.html ?: item.html
         val body = view.findViewById<TextView>(R.id.signalArticleBody)
-        body.text = if (html.isBlank()) saved?.text ?: item.text else withContext(Dispatchers.Default) {
-            HtmlCompat.fromHtml(html.replace(Regex("<img\\b[^>]*>", RegexOption.IGNORE_CASE), ""),
-                HtmlCompat.FROM_HTML_MODE_COMPACT)
+        body.text = withContext(Dispatchers.Default) {
+            when {
+                html.isNotBlank() -> SignalArticleText.formatted(html)
+                // Older text downloads flattened the markup. The feed copy may still have those paragraphs.
+                saved != null && !saved.full && '\n' !in saved.text && saved.text == item.text && item.html.isNotBlank() ->
+                    SignalArticleText.plain(item.html).ifBlank { saved.text }
+                else -> saved?.text ?: item.text
+            }
         }
         body.movementMethod = LinkMovementMethod.getInstance()
         displayImages(view, item, saved)

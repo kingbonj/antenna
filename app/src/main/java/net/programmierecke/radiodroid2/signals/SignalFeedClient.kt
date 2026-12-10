@@ -124,8 +124,10 @@ internal class SignalFeedClient(client: OkHttpClient) {
     }
 
     companion object {
+        private const val ARTICLE_INPUT_LIMIT = 220_000
         private val IMAGE_TYPES = setOf("image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif", "image/avif")
         private val IMAGE_SUFFIXES = setOf("jpg", "jpeg", "png", "webp", "gif", "avif")
+        private val paragraphBreak = Regex("\\n(?:[ \\t]*\\n)++")
         private val markup = Safelist.relaxed().removeTags("table", "tbody", "td", "tfoot", "th", "thead", "tr")
             .addTags("figure", "figcaption", "hr")
             .addProtocols("img", "src", "http", "https")
@@ -183,7 +185,7 @@ internal class SignalFeedClient(client: OkHttpClient) {
                         val content = item.child("content") ?: item.child("summary")
                         val html = when (content?.attr("type")) {
                             null -> ""
-                            "", "text" -> Element("p").text(content.text()).outerHtml()
+                            "", "text" -> plainTextMarkup(content.wholeText())
                             else -> content.raw()
                         }
                         entry(item.childText("id"), item.childText("title"), item.link("alternate", entryBase),
@@ -204,7 +206,7 @@ internal class SignalFeedClient(client: OkHttpClient) {
                     entry(item.string("id"), item.string("title"), url(item.string("url").ifBlank {
                         item.string("external_url")
                     }, base), date(item.string("date_published").ifBlank { item.string("date_modified") }),
-                        item.string("content_html").ifBlank { Element("p").text(text).outerHtml() }, base,
+                        item.string("content_html").ifBlank { plainTextMarkup(text) }, base,
                         item.feedImage(base))
                 }, url(feed.string("next_url"), base))
         }
@@ -276,7 +278,12 @@ internal class SignalFeedClient(client: OkHttpClient) {
         }
 
         fun clean(html: String, base: String): String {
-            val document = Jsoup.parseBodyFragment(html.take(220_000), base)
+            val document = Jsoup.parseBodyFragment(html.take(ARTICLE_INPUT_LIMIT), base)
+            val body = document.body()
+            if (body.childrenSize() == 0) {
+                val text = body.wholeText().trim()
+                if ('\n' in text || '\r' in text) return plainTextMarkup(text).take(240_000)
+            }
             for (image in document.select("img")) {
                 val sources = sequenceOf(image.attr("data-src"), image.attr("data-original"), image.attr("data-lazy-src")) +
                     srcset(image.attr("data-srcset")) + sequenceOf(image.attr("src")) + srcset(image.attr("srcset")) +
@@ -288,8 +295,21 @@ internal class SignalFeedClient(client: OkHttpClient) {
                 if (address == null || small) image.remove()
                 else image.attr("src", address)
             }
-            return Jsoup.clean(document.body().html(), base, markup,
+            return Jsoup.clean(body.html(), base, markup,
                 org.jsoup.nodes.Document.OutputSettings().prettyPrint(false)).take(240_000)
+        }
+
+        private fun plainTextMarkup(text: String): String {
+            val body = Element("body")
+            val normalized = text.take(ARTICLE_INPUT_LIMIT).replace("\r\n", "\n").replace('\r', '\n').trim()
+            for (paragraph in paragraphBreak.split(normalized)) {
+                val block = body.appendElement("p")
+                paragraph.split('\n').forEachIndexed { index, line ->
+                    if (index > 0) block.appendElement("br")
+                    block.appendText(line)
+                }
+            }
+            return body.html()
         }
 
         private fun srcset(value: String) = sequence {

@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -21,6 +22,7 @@ import androidx.test.uiautomator.Until
 import kotlinx.coroutines.runBlocking
 import net.programmierecke.radiodroid2.podcast.PodcastLibrary
 import net.programmierecke.radiodroid2.podcast.PodcastShow
+import net.programmierecke.radiodroid2.signals.SignalArticleText
 import net.programmierecke.radiodroid2.signals.SignalFeedClient
 import net.programmierecke.radiodroid2.signals.Signals
 import net.programmierecke.radiodroid2.tests.CustomTestRunner
@@ -123,6 +125,26 @@ class SignalsTest {
     }
 
     @Test
+    fun preservesParagraphsInPlainTextFeedEntries() {
+        val rss = """<rss><channel><title>RSS notes</title><item><title>Entry</title>
+            <description><![CDATA[First line.
+            Continuation.
+
+            Second paragraph.]]></description></item></channel></rss>""".trimIndent()
+        val atom = """<feed xmlns="http://www.w3.org/2005/Atom"><title>Atom notes</title><entry><title>Entry</title>
+            <content type="text">First line.
+            Continuation.
+
+            Second paragraph.</content></entry></feed>""".trimIndent()
+        val json = """{"version":"https://jsonfeed.org/version/1","items":[
+            {"title":"Entry","content_text":"First line.\r\nContinuation.\r\n \r\nSecond paragraph."}]}"""
+        for (feed in listOf(rss, atom, json)) {
+            val article = requireNotNull(SignalFeedClient.parse(feed, "https://example.org/notes")).entries.single()
+            assertEquals("First line.\nContinuation.\n\nSecond paragraph.", SignalArticleText.plain(article.html))
+        }
+    }
+
+    @Test
     fun loadsPublisherArtworkAndUsesTheSavedImagesOffline() = runBlocking<Unit> {
         val app = ApplicationProvider.getApplicationContext<RadioDroidApp>()
         val prefs = PreferenceManager.getDefaultSharedPreferences(app)
@@ -134,6 +156,7 @@ class SignalsTest {
         val inlineUrl = "https://example.org/inline-art.png"
         val showLead = AtomicInteger(0)
         val leadColour = AtomicInteger(Color.BLUE)
+        val spacedBody = "The article text.\nContinued on a new line.\n\nA second paragraph."
         fun png(color: Int) = Bitmap.createBitmap(32, 24, Bitmap.Config.ARGB_8888).let { image ->
             image.eraseColor(color)
             ByteArrayOutputStream().use { output ->
@@ -148,7 +171,7 @@ class SignalsTest {
                 "/signal-art-fixture.xml" -> MockResponse().setHeader("Content-Type", "application/rss+xml")
                     .setBody("""<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Artwork fixture</title>
                         <item><guid>art-1</guid><title>News with artwork</title>
-                        <description><![CDATA[<p>The article text.</p><img data-src="$inlineUrl">]]></description>
+                        <description><![CDATA[<p>The article text.<br>Continued on a new line.</p><p>A second paragraph.</p><img data-src="$inlineUrl">]]></description>
                         ${if (showLead.get() != 0) "<media:group><media:thumbnail url='$leadUrl'/></media:group>" else ""}
                         </item></channel></rss>""".trimIndent())
                 "/lead-art.png" -> png(leadColour.get())
@@ -184,6 +207,12 @@ class SignalsTest {
             } while (actual != expected && SystemClock.elapsedRealtime() < deadline)
             assertEquals(expected, actual)
         }
+        fun assertArticleBody() {
+            runner.runOnMainSync {
+                val body = activity.activity.findViewById<TextView>(R.id.signalArticleBody)
+                assertEquals(spacedBody, body.text.toString().trim())
+            }
+        }
         try {
             assertTrue(model.subscribe(model.discover(url).single()))
             assertEquals(inlineUrl, model.store.articles(url, false, "").single().image)
@@ -197,12 +226,14 @@ class SignalsTest {
             requireNotNull(ui.wait(Until.findObject(By.text(article.title)), 12000)).click()
             assertDisplayed(R.id.signalArticleLead, Color.BLUE)
             assertDisplayed(R.id.signalArticleImages, Color.GREEN, gallery = true)
+            assertArticleBody()
 
             leadColour.set(Color.RED)
             assertTrue(model.save(article.id, true))
             offlineId = article.id
-            val archived = requireNotNull(model.saved(article.id)).images
-            assertEquals(setOf(leadUrl, inlineUrl), archived.keys)
+            val archived = requireNotNull(model.saved(article.id))
+            assertEquals(setOf(leadUrl, inlineUrl), archived.images.keys)
+            assertEquals(spacedBody, archived.text)
             if (emulator) {
                 offline = true
                 ui.executeShellCommand("cmd connectivity airplane-mode enable")
@@ -213,6 +244,7 @@ class SignalsTest {
             requireNotNull(ui.wait(Until.findObject(By.text(article.title)), 12000)).click()
             assertDisplayed(R.id.signalArticleLead, Color.RED)
             assertDisplayed(R.id.signalArticleImages, Color.GREEN, gallery = true)
+            assertArticleBody()
         } finally {
             if (offline) {
                 if (!airplaneMode) ui.executeShellCommand("cmd connectivity airplane-mode disable")

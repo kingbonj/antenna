@@ -191,9 +191,12 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
         val full = if (network && !article.isPageUpdate && article.url.isNotEmpty() && prefs.getBoolean(FULL_ARTICLE, false)) {
             runCatching { client.fullArticle(article.url) }.getOrNull()?.takeIf { it.second.length > article.text.length }
         } else null
-        val text = full?.second ?: article.text
         val plain = prefs.getString(FORMAT, "text") == "text"
         val html = full?.first ?: article.html
+        val fallbackText = full?.second ?: article.text
+        val text = if (plain && html.isNotBlank() && !article.isPageUpdate) {
+            SignalArticleText.plain(html).ifBlank { fallbackText }
+        } else fallbackText
         val images = linkedMapOf<String, String>()
         if (network && prefs.getBoolean(IMAGES, false)) {
             val urls = SignalFeedClient.articleImages(html, article.image)
