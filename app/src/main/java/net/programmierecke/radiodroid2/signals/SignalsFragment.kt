@@ -71,6 +71,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     private lateinit var feedControls: View
     private lateinit var removeFeeds: View
     private lateinit var saveTopicButton: TextView
+    private lateinit var searchOnlineButton: View
+    private var onlineResults = emptyList<SignalSource>()
     private var query = ""
     private var selectedFeed: String? = null
     private var unreadOnly = false
@@ -104,6 +106,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         query = savedInstanceState?.getString(QUERY).orEmpty()
+        onlineResults = emptyList()
         selectedFeed = savedInstanceState?.getString(FEED)
         unreadOnly = savedInstanceState?.getBoolean(UNREAD) ?: false
         directoryBrowse = savedInstanceState?.getBoolean(BROWSE) ?: false
@@ -138,6 +141,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         removeFeeds.setOnClickListener { removeSelectedFeeds() }
         saveTopicButton = view.findViewById(R.id.signalsSaveTopic)
         saveTopicButton.setOnClickListener { editTopic(null) }
+        searchOnlineButton = view.findViewById(R.id.signalsSearchOnline)
+        searchOnlineButton.setOnClickListener { searchOnline() }
         adapter = SignalRows(viewLifecycleOwner.lifecycleScope, model::saved)
         val list = view.findViewById<RecyclerView>(R.id.signalsList).apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -193,6 +198,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     override fun onSearchChanged(text: String) {
         if (text == query) return
         query = text
+        onlineResults = emptyList()
         if (::adapter.isInitialized) render(debounce = true)
     }
 
@@ -205,6 +211,24 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     override fun onSearchSubmitted(text: String) {
         val address = SignalFeedClient.address(text)
         if (!savedSelected && !managementSelected && address.isNotEmpty()) preview(address) else render()
+    }
+
+    private fun searchOnline() = work {
+        val term = query.trim()
+        searchOnlineButton.isEnabled = false
+        try {
+            val found = model.searchOnlineDirectory(term)
+            if (term != query.trim() || displayedPage() != SearchPage.FEEDS) return@work
+            onlineResults = found
+            if (found.isEmpty()) toast(getString(R.string.signals_online_empty))
+            render().join()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            if (term == query.trim()) toast(getString(R.string.signals_online_failed))
+        } finally {
+            searchOnlineButton.isEnabled = true
+        }
     }
 
     fun addFeed() = addressDialog(R.string.signals_add_feed, R.string.signals_feed_url) { address ->
@@ -589,6 +613,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         feedControls.isVisible = !manager && !topicMode && page == SearchPage.ARTICLES
         saveTopicButton.isVisible = topicsSelected || (!topicMode && !manager && !savedSelected &&
             page == SearchPage.ARTICLES && SignalStore.searchWords(term).isNotEmpty())
+        searchOnlineButton.isVisible = !topicMode && !manager && !savedSelected &&
+            page == SearchPage.FEEDS && SignalStore.searchWords(term).isNotEmpty()
         older.isVisible = false
         val saved = savedSelected
         val filter = unreadOnly
@@ -632,14 +658,19 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                     val directory = if (term.isEmpty()) signals.directory().take(80) else signals.searchDirectory(term)
                     (matches + directory).distinctBy { it.url } to subscribed.mapTo(hashSetOf()) { it.url }
                 }
-                showRows(sources.map { source ->
-                    val subscribed = source.url in followed
-                    val address = if (source.url.startsWith(PageWatch.PREFIX)) source.site else source.url
-                    SignalRow(source.title, if (subscribed) getString(R.string.signals_following)
-                        else source.topic.ifBlank { address }, false,
-                        { if (subscribed) openFeed(source.url) else preview(source.url) },
-                        listOf(R.string.playback_share to { PlaybackShare.show(requireContext(), source.title, address) }))
-                }, R.string.signals_no_matching_feeds)
+                val known = (sources.map { it.url } + followed).mapTo(hashSetOf(), SignalFeedClient::directoryKey)
+                val additional = onlineResults.filter { known.add(SignalFeedClient.directoryKey(it.url)) }
+                val rows = buildList {
+                    if (additional.isNotEmpty()) {
+                        add(SignalRow(getString(R.string.signals_online_results), "", false, heading = true))
+                        addAll(additional.map { feedRow(it, false) })
+                        if (sources.isNotEmpty()) {
+                            add(SignalRow(getString(R.string.signals_local_results), "", false, heading = true))
+                        }
+                    }
+                    addAll(sources.map { feedRow(it, it.url in followed) })
+                }
+                showRows(rows, R.string.signals_no_matching_feeds)
                 return@launch
             }
             if (page == SearchPage.PODCASTS) {
@@ -717,6 +748,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         selectedFeed = url
         directoryBrowse = false
         query = ""
+        onlineResults = emptyList()
         host.finishSearchInput()
         host.invalidateOptionsMenu()
         render()
@@ -726,6 +758,14 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         { host.openPage(PodcastFragment.forShow(show)) },
         listOf(R.string.podcast_share_feed to { PlaybackShare.show(requireContext(), show.title, show.feedUrl) }),
         artwork = SignalFeedClient.url(show.imageUrl))
+
+    private fun feedRow(source: SignalSource, subscribed: Boolean): SignalRow {
+        val address = if (source.url.startsWith(PageWatch.PREFIX)) source.site else source.url
+        val subtitle = if (subscribed) getString(R.string.signals_following) else source.topic.ifBlank { address }
+        return SignalRow(source.title, subtitle, false,
+            { if (subscribed) openFeed(source.url) else preview(source.url) },
+            listOf(R.string.playback_share to { PlaybackShare.show(requireContext(), source.title, address) }))
+    }
 
     private fun managedRow(feed: SignalSubscription): SignalRow {
         val source = feed.source

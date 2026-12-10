@@ -28,8 +28,6 @@ import net.programmierecke.radiodroid2.UpdateKind
 import okhttp3.Request
 import okio.buffer
 import okio.source
-import org.jsoup.Jsoup
-import org.jsoup.parser.Parser
 import java.io.File
 import java.io.IOException
 import java.util.Locale
@@ -43,6 +41,7 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
     val store = SignalStore(app)
     val changes = MutableStateFlow(0L)
     private val client by lazy { SignalFeedClient(app.httpClient) }
+    private val onlineDirectory by lazy { SignalOnlineDirectory(app.httpClient) }
     private val prefs = PreferenceManager.getDefaultSharedPreferences(app)
     private val refreshLock = Mutex()
     private val archiveLock = Mutex()
@@ -56,6 +55,7 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
     fun changed() = changes.update { it + 1 }
 
     suspend fun discover(url: String) = withContext(Dispatchers.IO) { client.discover(url) }
+    suspend fun searchOnlineDirectory(query: String) = onlineDirectory.search(query)
 
     suspend fun previewPage(url: String) = withContext(Dispatchers.IO) { client.previewPage(url) }
 
@@ -268,12 +268,12 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
     }
 
     suspend fun searchDirectory(query: String): List<SignalSource> = withContext(Dispatchers.IO) {
-        val words = query.lowercase(Locale.ROOT).split(Regex("\\s+")).filter(String::isNotBlank)
+        val words = SignalStore.searchWords(query)
         if (words.isEmpty()) return@withContext emptyList()
         directory().asSequence().filter { source ->
-            val text = "${source.title} ${source.topic} ${source.url}".lowercase(Locale.ROOT)
+            val text = "${source.title} ${source.topic} ${source.site} ${source.url}".lowercase(Locale.ROOT)
             words.all { it in text }
-        }.sortedByDescending { it.title.contains(query.trim(), true) }.take(45).toList()
+        }.sortedByDescending { it.title.contains(query.trim(), true) }.take(100).toList()
     }
 
     fun directory(): List<SignalSource> {
@@ -327,14 +327,8 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
             if (input.request(512 * 1024L + 1)) throw IOException("OPML exceeds size limit")
             input.readUtf8()
         } ?: throw IOException("OPML unavailable")
-        val document = Jsoup.parse(xml, "", Parser.xmlParser())
-        if (document.selectFirst("opml") == null) throw IOException("Invalid OPML")
-        val count = document.select("outline").take(1000).count { element ->
-            val url = SignalFeedClient.url(element.attr("xmlUrl"))
-            val title = element.attr("title").ifBlank { element.attr("text") }.take(200)
-            url.isNotEmpty() && store.subscribe(SignalFeed(SignalSource(url, title,
-                SignalFeedClient.url(element.attr("htmlUrl"))), emptyList()), previewed = false,
-                expiresAt = defaultExpiry())
+        val count = SignalFeedClient.opmlSources(xml, 1000).count { source ->
+            store.subscribe(SignalFeed(source, emptyList()), previewed = false, expiresAt = defaultExpiry())
         }
         changed()
         count

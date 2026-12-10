@@ -22,6 +22,11 @@
     <string name="signals_default_lifetime">Auto-remove new feeds after</string>
     <string name="signals_lifetime_manual">Never</string>
     <string name="signals_no_matching_feeds">No feeds match that search.</string>
+    <string name="signals_search_online">Find more feeds online</string>
+    <string name="signals_online_results">Feedrule results</string>
+    <string name="signals_local_results">Antenna directory</string>
+    <string name="signals_online_empty">Feedrule found no English-language feeds for that search.</string>
+    <string name="signals_online_failed">Couldn’t search Feedrule. You can still search the local directory.</string>
     <string name="signals_following">Following</string>
     <string name="signals_no_matching_articles">No articles match that search.</string>
     <string name="signals_podcast_downloads">Podcast downloads</string>

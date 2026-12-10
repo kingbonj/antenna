@@ -147,6 +147,27 @@ internal class SignalFeedClient(client: OkHttpClient) {
                 url("https://$domain") else ""
         }
 
+        fun directoryKey(value: String): String {
+            val address = value.toHttpUrlOrNull() ?: return value
+            return address.newBuilder()
+                .scheme("https")
+                .host(address.host.removePrefix("www."))
+                .encodedPath(address.encodedPath.trimEnd('/').ifEmpty { "/" })
+                .fragment(null)
+                .build().toString()
+        }
+
+        fun opmlSources(xml: String, limit: Int, topic: String = ""): List<SignalSource> {
+            val root = Jsoup.parse(xml, "", Parser.xmlParser()).selectFirst("opml")
+                ?: throw IOException("Invalid OPML")
+            return root.select("outline").take(limit).mapNotNull { element ->
+                val url = url(element.attr("xmlUrl"))
+                if (url.isEmpty()) return@mapNotNull null
+                val title = element.attr("title").ifBlank { element.attr("text") }.take(200)
+                SignalSource(url, title, url(element.attr("htmlUrl")), topic)
+            }
+        }
+
         fun articleKey(link: String): String {
             val parsed = link.toHttpUrlOrNull() ?: return ""
             return parsed.newBuilder().apply {

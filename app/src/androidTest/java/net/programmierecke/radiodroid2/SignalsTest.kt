@@ -125,6 +125,76 @@ class SignalsTest {
     }
 
     @Test
+    fun discoversEnglishFeedsByTopicAndByKeywordBeyondTheLocalDirectory() = runBlocking<Unit> {
+        val runner = InstrumentationRegistry.getInstrumentation() as CustomTestRunner
+        val app = ApplicationProvider.getApplicationContext<RadioDroidApp>()
+        val model = Signals.get(app)
+        val english = "a".repeat(64)
+        val french = "b".repeat(64)
+        val onlyOneWord = "c".repeat(64)
+        val requests = AtomicInteger()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+        val previousSection = prefs.getString("signals_section", null)
+        runner.setCustomRequestDispatcher { path ->
+            requests.incrementAndGet()
+            when (path) {
+                "/feedrule/indexer/output/topic/retro-gaming/feeds.opml" -> MockResponse().setBody(
+                    """<opml version="2.0"><body><outline text="Console Repair Journal"
+                        xmlUrl="https://example.org/console.xml" htmlUrl="https://example.org/" /></body></opml>"""
+                )
+                "/feedrule/indexer/output/topic/book-binding/feeds.opml" -> MockResponse().setResponseCode(404)
+                "/indexer/search/shards.json" -> MockResponse().setBody("""["a"]""")
+                "/indexer/search/words/0.json" -> MockResponse().setBody(
+                    """{"binding":[[0,1],[]],"book":[[0,1,1],[]]}"""
+                )
+                "/indexer/search/ids/0.json" -> MockResponse().setBody("""["$english","$french","$onlyOneWord"]""")
+                "/feedrule/indexer/output/previews/aa/$english.json" -> MockResponse().setBody(
+                    """{"title":"The Bookbinding Desk","url":"https://example.org/binding.xml","site":null,
+                        "languages":["en"],"topics":["book-arts"]}"""
+                )
+                "/feedrule/indexer/output/previews/bb/$french.json" -> MockResponse().setBody(
+                    """{"title":"Reliure","url":"https://example.org/reliure.xml","languages":["fr"],"topics":[]}"""
+                )
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+        try {
+            val byTopic = model.searchOnlineDirectory("retro gaming").single()
+            assertEquals("Console Repair Journal", byTopic.title)
+            assertEquals("retro gaming", byTopic.topic)
+            val afterFirst = requests.get()
+            assertEquals(byTopic, model.searchOnlineDirectory("Retro Gaming").single())
+            assertEquals(afterFirst, requests.get())
+            val byKeyword = model.searchOnlineDirectory("Book-binding").single()
+            assertEquals("The Bookbinding Desk", byKeyword.title)
+            assertEquals("book arts", byKeyword.topic)
+            assertEquals("https://example.org/binding.xml", byKeyword.url)
+            assertEquals(SignalFeedClient.directoryKey("https://example.org/feed"),
+                SignalFeedClient.directoryKey("http://www.example.org/feed/"))
+
+            prefs.edit().putString("signals_section", "feeds").commit()
+            val ui = UiDevice.getInstance(runner)
+            fun control(id: String) = requireNotNull(ui.wait(Until.findObject(By.res(app.packageName, id)), 15000))
+            activity.launchActivity(null)
+            control("nav_item_podcasts").click()
+            control("action_search").click()
+            control("search_src_text").text = "retro gaming"
+            val tabs = control("signalsSearchTabs")
+            requireNotNull(tabs.findObject(By.desc(app.getString(R.string.signals_feeds)))).click()
+            assertFalse(ui.hasObject(By.text(byTopic.title)))
+            control("signalsSearchOnline").click()
+            assertTrue(ui.wait(Until.hasObject(By.text(byTopic.title)), 12000))
+            control("search_src_text").text = "Book-binding"
+            assertTrue(ui.wait(Until.gone(By.text(byTopic.title)), 5000))
+            control("signalsSearchOnline").click()
+            assertTrue(ui.wait(Until.hasObject(By.text(byKeyword.title)), 12000))
+        } finally {
+            runner.setCustomRequestDispatcher(null)
+            prefs.edit().putString("signals_section", previousSection).commit()
+        }
+    }
+
+    @Test
     fun preservesParagraphsInPlainTextFeedEntries() {
         val rss = """<rss><channel><title>RSS notes</title><item><title>Entry</title>
             <description><![CDATA[First line.
@@ -400,6 +470,7 @@ class SignalsTest {
             assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 10000))
             assertFalse(ui.hasObject(By.text("Linux kernel releases")))
             requireNotNull(tabs.findObject(By.desc(app.getString(R.string.signals_feeds)))).click()
+            control("search_src_text").text = "Linux kernel releases"
             assertTrue(ui.wait(Until.hasObject(By.text("Linux kernel releases")), 10000))
             assertFalse(ui.hasObject(By.text("A new report")))
             if (emulator) {
