@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit
 
 internal data class OfflineArticle(val html: String, val text: String, val images: Map<String, String>, val full: Boolean)
 
-internal data class SignalCheck(val notified: Boolean, val failures: Int, val nextAt: Long)
+internal data class SignalCheck(val notified: Boolean, val failures: Int, val nextAt: Long, val expiredFeeds: Boolean)
 
 internal class Signals private constructor(private val app: RadioDroidApp) {
     val store = SignalStore(app)
@@ -56,11 +56,13 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
     suspend fun discover(url: String) = withContext(Dispatchers.IO) { client.discover(url) }
 
     suspend fun subscribe(feed: SignalFeed): Boolean = withContext(Dispatchers.IO) {
-        store.subscribe(feed).also { if (it) changed() }
+        store.subscribe(feed, expiresAt = defaultExpiry()).also { if (it) changed() }
     }
 
-    suspend fun unsubscribe(url: String) = withContext(Dispatchers.IO) {
-        val ids = archiveLock.withLock { store.unsubscribe(url) }
+    suspend fun unsubscribe(url: String) = unsubscribe(listOf(url))
+
+    suspend fun unsubscribe(urls: Collection<String>) = withContext(Dispatchers.IO) {
+        val ids = archiveLock.withLock { store.unsubscribe(urls) }
         val notifications = SubscriptionNotifications.get(app)
         notifications.inbox.remove(ids.toSet())
         withContext(Dispatchers.Main) { notifications.refreshDeviceNotifications() }
@@ -80,6 +82,11 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
         withContext(Dispatchers.IO) {
             refreshLock.withLock {
                 val now = System.currentTimeMillis()
+                val expired = archiveLock.withLock { store.expireSubscriptions(now) }
+                if (expired != null) {
+                    inbox.remove(expired.toSet())
+                    changed()
+                }
                 val interval = prefs.getString(INTERVAL, "60")?.toIntOrNull() ?: 60
                 val feeds = store.subscriptions()
                 val due = feeds.filter {
@@ -120,8 +127,10 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
                     store.prune()
                     changed()
                 }
-                val next = store.subscriptions().minOfOrNull { nextCheck(it, interval) } ?: Long.MAX_VALUE
-                SignalCheck(notified, failures, next)
+                val next = store.subscriptions().minOfOrNull { source ->
+                    minOf(nextCheck(source, interval), source.expiresAt.takeIf { it > 0 } ?: Long.MAX_VALUE)
+                } ?: Long.MAX_VALUE
+                SignalCheck(notified, failures, next, expired != null)
             }
         }
 
@@ -283,7 +292,8 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
             val url = SignalFeedClient.url(element.attr("xmlUrl"))
             val title = element.attr("title").ifBlank { element.attr("text") }.take(200)
             url.isNotEmpty() && store.subscribe(SignalFeed(SignalSource(url, title,
-                SignalFeedClient.url(element.attr("htmlUrl"))), emptyList()), previewed = false)
+                SignalFeedClient.url(element.attr("htmlUrl"))), emptyList()), previewed = false,
+                expiresAt = defaultExpiry())
         }
         changed()
         count
@@ -310,6 +320,8 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
         }
     }
 
+    private fun defaultExpiry() = expiresAfter(prefs.getString(DEFAULT_LIFETIME, "0")?.toIntOrNull() ?: 0)
+
     companion object {
         const val INTERVAL = "signals_interval"
         const val FORMAT = "signals_format"
@@ -318,9 +330,13 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
         const val IMAGES = "signals_images"
         const val UNMETERED = "signals_unmetered"
         const val STORAGE = "signals_storage"
+        const val DEFAULT_LIFETIME = "signals_default_lifetime"
         private const val DIRECTORY_FILE = "signals_directory.json"
         private const val DIRECTORY_URL = "https://raw.githubusercontent.com/kingbonj/antenna/main/app/src/main/assets/signals_directory.json"
         @Volatile private var instance: Signals? = null
+
+        fun expiresAfter(days: Int): Long = if (days <= 0) 0L
+            else System.currentTimeMillis() + TimeUnit.DAYS.toMillis(days.coerceAtMost(3650).toLong())
 
         fun get(context: Context): Signals = instance ?: synchronized(this) {
             instance ?: Signals(context.applicationContext as RadioDroidApp).also { instance = it }

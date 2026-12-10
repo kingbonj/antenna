@@ -14,6 +14,7 @@ import androidx.test.rule.ActivityTestRule
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
+import net.programmierecke.radiodroid2.station.DataRadioStation
 import com.google.android.gms.auth.api.identity.AuthorizationClient
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.Identity
@@ -37,6 +38,32 @@ import org.junit.runner.RunWith
 class YouTubeLibraryTest {
     @get:Rule val temp = TemporaryFolder()
     @get:Rule val activity = ActivityTestRule(ActivityMain::class.java, false, false)
+
+    @Test fun allYouTubeMixesVideosAndSongsAndShowsSignedOutSearch() {
+        fun track(id: String) = DataRadioStation().apply { StationUuid = id }
+        val video = track("video")
+        val song = track("song")
+        val duplicate = track("video")
+        val extra = track("extra")
+        assertEquals(listOf(video, song, extra), mergeYouTubeResults(listOf(video), listOf(song, duplicate, extra)))
+        assertEquals(listOf(song), mergeYouTubeResults(null, listOf(song)))
+
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+        val previous = prefs.getString("youtube_section", null)
+        prefs.edit().putString("youtube_section", "video").commit()
+        try {
+            activity.launchActivity(null)
+            val ui = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+            fun tap(id: String) = requireNotNull(ui.wait(Until.findObject(By.res(app.packageName, id)), 15000)).click()
+            tap("nav_item_youtube")
+            tap("media_navigation")
+            requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.youtube_all))), 10000)).click()
+            assertTrue(ui.wait(Until.hasObject(By.text(app.getString(R.string.youtube_all_search_prompt))), 10000))
+        } finally {
+            prefs.edit().putString("youtube_section", previous).commit()
+        }
+    }
 
     @Test fun consentRequiresGrantAndRestoresAccountAndDefaultViews() {
         val app = ApplicationProvider.getApplicationContext<Application>()

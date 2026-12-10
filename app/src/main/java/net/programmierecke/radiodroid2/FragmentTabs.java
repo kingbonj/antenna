@@ -154,16 +154,25 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, Tool
     }
 
     void showFilterMenu() {
-        CharSequence[] labels = new CharSequence[FILTER_ORDER.length];
+        CharSequence[] labels = new CharSequence[FILTER_ORDER.length + 1];
+        labels[0] = getString(R.string.discovery_all_stations);
         for (int i = 0; i < FILTER_ORDER.length; i++) {
             StationsFilter.SearchStyle style = FILTER_ORDER[i];
             String label = getString(filterName(style));
             String value = filterLabels.get(style);
-            labels[i] = value == null ? label : getString(R.string.discovery_filter_selection, label, value);
+            labels[i + 1] = value == null ? label : getString(R.string.discovery_filter_selection, label, value);
         }
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.station_discovery_filters)
-                .setItems(labels, (dialog, index) -> showFilter(FILTER_ORDER[index]))
+                .setItems(labels, (dialog, index) -> {
+                    if (index == 0) {
+                        category = null;
+                        expandedSection = null;
+                        clearDisplayedFilters();
+                    } else {
+                        showFilter(FILTER_ORDER[index - 1]);
+                    }
+                })
                 .show();
     }
 

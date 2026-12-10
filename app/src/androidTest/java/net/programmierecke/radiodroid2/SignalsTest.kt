@@ -2,7 +2,10 @@ package net.programmierecke.radiodroid2
 
 import android.Manifest
 import android.app.NotificationManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.os.Build
+import android.widget.ImageView
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -12,6 +15,8 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import kotlinx.coroutines.runBlocking
+import net.programmierecke.radiodroid2.podcast.PodcastLibrary
+import net.programmierecke.radiodroid2.podcast.PodcastShow
 import net.programmierecke.radiodroid2.signals.SignalFeedClient
 import net.programmierecke.radiodroid2.signals.Signals
 import net.programmierecke.radiodroid2.tests.CustomTestRunner
@@ -20,6 +25,7 @@ import okio.Buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -29,6 +35,42 @@ import java.util.concurrent.atomic.AtomicInteger
 @RunWith(AndroidJUnit4::class)
 class SignalsTest {
     @get:Rule val activity = ActivityTestRule(ActivityMain::class.java, false, false)
+
+    @Test
+    fun signalsMarkAccentsItsArcsOnlyWhenTheTabIsSelected() {
+        val runner = InstrumentationRegistry.getInstrumentation()
+        val ui = UiDevice.getInstance(runner)
+        val host = activity.launchActivity(null)
+        fun tap(id: String) = requireNotNull(ui.wait(
+            Until.findObject(By.res(host.packageName, id)), 15000)).click()
+        fun iconColors(item: Int): Set<Int> {
+            var colors = emptySet<Int>()
+            runner.runOnMainSync {
+                val icon = host.findViewById<android.view.View>(item)
+                    .findViewById<ImageView>(com.google.android.material.R.id.navigation_bar_item_icon_view)
+                val bitmap = Bitmap.createBitmap(icon.width, icon.height, Bitmap.Config.ARGB_8888)
+                icon.draw(Canvas(bitmap))
+                val pixels = IntArray(bitmap.width * bitmap.height)
+                bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+                colors = pixels.toSet()
+                bitmap.recycle()
+            }
+            return colors
+        }
+        val accent = Utils.themeAttributeToColor(com.google.android.material.R.attr.colorSecondary, host, 0)
+        val muted = Utils.themeAttributeToColor(R.attr.menuBottomTextColorDefault, host, 0)
+        val active = Utils.themeAttributeToColor(R.attr.menuBottomTextColorSelected, host, 0)
+
+        tap("nav_item_stations")
+        assertTrue("The inactive Antenna mark uses the navigation ink", muted in iconColors(R.id.nav_item_podcasts))
+        assertFalse("The inactive arcs use the same ink as the mark", accent in iconColors(R.id.nav_item_podcasts))
+        assertTrue("The selected Stations icon uses the existing tint", active in iconColors(R.id.nav_item_stations))
+        tap("nav_item_podcasts")
+        val selectedColors = iconColors(R.id.nav_item_podcasts)
+        assertTrue("The selected A uses the navigation ink", active in selectedColors)
+        assertTrue("The selected arcs use the theme accent", accent in selectedColors)
+        assertTrue("The inactive Stations icon uses the existing tint", muted in iconColors(R.id.nav_item_stations))
+    }
 
     @Test
     fun supportsAtomArchivesJsonFeedsAndSanitizesArticleMarkup() {
@@ -54,6 +96,38 @@ class SignalsTest {
     }
 
     @Test
+    fun expiresSubscriptionsWithChecksOffAndKeepsOfflineArticles() = runBlocking {
+        val app = ApplicationProvider.getApplicationContext<RadioDroidApp>()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+        val previous = prefs.getString(Signals.INTERVAL, null)
+        val model = Signals.get(app)
+        val url = "https://example.org/expiry.xml"
+        try {
+            prefs.edit().putString(Signals.INTERVAL, "0").commit()
+            val preview = requireNotNull(SignalFeedClient.parse(
+                """<rss version="2.0"><channel><title>Expiry journal</title>
+                <item><guid>saved</guid><title>Saved report</title><description>Use offline.</description></item>
+                <item><guid>unsaved</guid><title>Unsaved report</title></item></channel></rss>""", url))
+            assertTrue(model.subscribe(preview))
+            val saved = model.store.articles(url, false, "").first { it.title == "Saved report" }
+            assertTrue(model.save(saved.id, true))
+            model.store.configure(url, preview.source.title, -1, "immediate", "", System.currentTimeMillis() - 1)
+            val result = SubscriptionNotifications.get(app).checkSignals(automatic = true)
+            assertTrue(result.expiredFeeds)
+            assertNull(model.store.subscription(url))
+            assertEquals(listOf(saved.id), model.store.articles(url, true, "").map { it.id })
+            assertEquals("Use offline.", model.saved(saved.id)?.text)
+            assertTrue(model.store.articles(url, false, "").isEmpty())
+            assertTrue(model.subscribe(preview))
+            assertEquals(0L, model.store.subscription(url)?.expiresAt)
+            model.removeOffline(saved.id)
+        } finally {
+            prefs.edit().putString(Signals.INTERVAL, previous).commit()
+            model.unsubscribe(url)
+        }
+    }
+
+    @Test
     fun discoversReadsNotifiesAndSavesWithoutAnAccount() = runBlocking {
         val app = ApplicationProvider.getApplicationContext<RadioDroidApp>()
         val prefs = PreferenceManager.getDefaultSharedPreferences(app)
@@ -63,6 +137,8 @@ class SignalsTest {
         val manager = app.getSystemService(NotificationManager::class.java)
         val ui = UiDevice.getInstance(runner)
         val feed = "https://example.org/signals-fixture.xml"
+        val podcasts = PodcastLibrary(app)
+        val show = PodcastShow("Followed podcast", "https://example.org/signals-test-podcast.xml")
         val published = AtomicInteger(0)
         val emulator = ui.executeShellCommand("getprop ro.kernel.qemu").trim() == "1"
         val wasAirplaneMode = emulator && ui.executeShellCommand("settings get global airplane_mode_on").trim() == "1"
@@ -78,7 +154,7 @@ class SignalsTest {
                 "/signals-fixture.xml" -> MockResponse().setHeader("Content-Type", "application/rss+xml")
                     .setBody("<rss version='2.0'><channel><title>Signals test journal</title>" +
                         (if (published.get() > 0) item("new", "A new report",
-                            "<p>Antenna bluetooth listening test.</p><img src='https://example.org/signals-fixture.png'>") else "") +
+                            "<p>Antenna Linux bluetooth listening test.</p><img src='https://example.org/signals-fixture.png'>") else "") +
                         item("old", "A previous report",
                             if (published.get() > 1) "<p>Updated original article.</p>" else "<p>Original article.</p>") +
                         "</channel></rss>")
@@ -94,7 +170,8 @@ class SignalsTest {
                 .putBoolean("notify_signals", true).putBoolean("notify_podcasts", false)
                 .putBoolean("notify_youtube", false).putBoolean("notify_youtube_music", false)
                 .putString(Signals.FORMAT, "html").putBoolean(Signals.IMAGES, true)
-                .putBoolean(Signals.UNMETERED, false).commit()
+                .putBoolean(Signals.UNMETERED, false).putString("signals_section", "podcasts").commit()
+            podcasts.subscribe(show)
         }
         try {
             assertTrue(model.searchDirectory("linux").isNotEmpty())
@@ -130,8 +207,24 @@ class SignalsTest {
                 Until.findObject(By.res(app.packageName, name)), 15000))
             control("nav_item_podcasts").click()
             control("media_navigation").click()
-            requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.signals_feeds))), 10000)).click()
+            requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.signals_all))), 10000)).click()
             assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 12000))
+            assertTrue(ui.hasObject(By.text("Followed podcast")))
+            control("signalsManageFeeds").click()
+            assertTrue(ui.wait(Until.hasObject(By.text("Signals test journal")), 10000))
+            assertTrue(ui.hasObject(By.desc(app.getString(R.string.signals_remove_feed_action, "Signals test journal"))))
+            control("signalsManageRemove").click()
+            assertTrue(ui.wait(Until.hasObject(By.res("android", "button1")), 8000))
+            ui.pressBack()
+            ui.pressBack()
+            control("action_search").click()
+            control("search_src_text").text = "Linux"
+            val tabs = control("signalsSearchTabs")
+            assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 10000))
+            assertFalse(ui.hasObject(By.text("Linux kernel releases")))
+            requireNotNull(tabs.findObject(By.desc(app.getString(R.string.signals_feeds)))).click()
+            assertTrue(ui.wait(Until.hasObject(By.text("Linux kernel releases")), 10000))
+            assertFalse(ui.hasObject(By.text("A new report")))
             if (emulator) {
                 offline = true
                 ui.executeShellCommand("cmd connectivity airplane-mode enable")
@@ -149,6 +242,10 @@ class SignalsTest {
                 if (hadWifi) ui.executeShellCommand("svc wifi enable")
             }
             runner.setCustomRequestDispatcher(null)
+            runner.runOnMainSync {
+                podcasts.unsubscribe(show)
+                prefs.edit().remove("signals_section").apply()
+            }
             model.unsubscribe(feed)
         }
     }

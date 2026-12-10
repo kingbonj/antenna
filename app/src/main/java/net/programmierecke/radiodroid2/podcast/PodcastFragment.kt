@@ -72,6 +72,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         library = PodcastLibrary(requireContext())
         val app = requireActivity().application as RadioDroidApp
         catalog = PodcastCatalog(app.newHttpClient().callTimeout(20, TimeUnit.SECONDS).build())
+        if (arguments?.getBoolean(DOWNLOADS) == true) pane = Pane.DOWNLOADS
         if (savedInstanceState != null) {
             pane = if (savedInstanceState.getBoolean("downloads", savedInstanceState.getInt("pane") == 2))
                 Pane.DOWNLOADS else Pane.SUBSCRIPTIONS
@@ -421,6 +422,10 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
     }
 
     companion object {
+        fun forDownloads() = PodcastFragment().apply {
+            arguments = Bundle().apply { putBoolean(DOWNLOADS, true) }
+        }
+
         fun forShow(show: PodcastShow, add: Boolean = false) = PodcastFragment().apply {
             arguments = Bundle().apply {
                 putString(FEED_URL, show.feedUrl)
@@ -434,5 +439,6 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         private const val FEED_TITLE = "feed_title"
         private const val FEED_PUBLISHER = "feed_publisher"
         private const val ADD_FEED = "add_feed"
+        private const val DOWNLOADS = "start_downloads"
     }
 }

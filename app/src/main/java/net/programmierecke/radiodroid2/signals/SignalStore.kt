@@ -19,7 +19,8 @@ internal data class SignalSubscription(
     val interval: Int,
     val mode: String,
     val keywords: String,
-    val lastDigest: Long
+    val lastDigest: Long,
+    val expiresAt: Long
 )
 
 internal data class SignalArticle(
@@ -28,7 +29,7 @@ internal data class SignalArticle(
     val pinned: Boolean, val offlineBytes: Long, val previous: String, val updatedAt: Long
 )
 
-internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signals.db", null, 1) {
+internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signals.db", null, 2) {
     override fun onConfigure(db: SQLiteDatabase) = db.setForeignKeyConstraintsEnabled(true)
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -37,7 +38,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
             modified TEXT NOT NULL, next TEXT NOT NULL, lastSuccess INTEGER NOT NULL, retryAt INTEGER NOT NULL DEFAULT 0,
             failures INTEGER NOT NULL DEFAULT 0, interval INTEGER NOT NULL DEFAULT -1,
             mode TEXT NOT NULL DEFAULT 'immediate', keywords TEXT NOT NULL DEFAULT '', lastDigest INTEGER NOT NULL DEFAULT 0,
-            followed INTEGER NOT NULL DEFAULT 1
+            followed INTEGER NOT NULL DEFAULT 1, expiresAt INTEGER NOT NULL DEFAULT 0
         )""")
         db.execSQL("""CREATE TABLE articles (
             id TEXT PRIMARY KEY, feed TEXT NOT NULL REFERENCES feeds(url) ON DELETE CASCADE,
@@ -52,7 +53,9 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         db.execSQL("CREATE TRIGGER signal_delete AFTER DELETE ON articles BEGIN DELETE FROM article_search WHERE id = old.id; END")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) db.execSQL("ALTER TABLE feeds ADD COLUMN expiresAt INTEGER NOT NULL DEFAULT 0")
+    }
 
     fun subscriptions(): List<SignalSubscription> = readableDatabase.query(
         "feeds", null, "followed=1", null, null, null, "title COLLATE NOCASE"
@@ -62,7 +65,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         "feeds", null, "url=? AND followed=1", arrayOf(url), null, null, null
     ).use { if (it.moveToFirst()) it.subscription() else null }
 
-    fun subscribe(feed: SignalFeed, previewed: Boolean = true): Boolean = write { db ->
+    fun subscribe(feed: SignalFeed, previewed: Boolean = true, expiresAt: Long = 0): Boolean = write { db ->
         val source = feed.source
         val result = db.insertWithOnConflict("feeds", null, ContentValues().apply {
             put("url", source.url)
@@ -72,6 +75,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
             put("modified", feed.modified)
             put("next", feed.next)
             put("lastSuccess", if (previewed) System.currentTimeMillis() else 0L)
+            put("expiresAt", expiresAt)
         }, SQLiteDatabase.CONFLICT_IGNORE)
         if (result == -1L) {
             val resumed = db.update("feeds", ContentValues().apply {
@@ -82,6 +86,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
                 put("next", feed.next)
                 put("retryAt", 0)
                 put("failures", 0)
+                put("expiresAt", expiresAt)
             }, "url=? AND followed=0", arrayOf(source.url))
             if (resumed == 0) return@write false
         }
@@ -89,27 +94,45 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         true
     }
 
-    fun configure(url: String, title: String, interval: Int, mode: String, keywords: String) = write { db ->
+    fun configure(url: String, title: String, interval: Int, mode: String, keywords: String,
+                  expiresAt: Long? = null) = write { db ->
         val old = subscription(url) ?: return@write
         db.update("feeds", ContentValues().apply {
             put("title", title.ifBlank { old.source.title })
             put("interval", interval)
             put("mode", mode)
             put("keywords", keywords)
+            if (expiresAt != null) put("expiresAt", expiresAt)
             if (mode != old.mode && mode == "digest") put("lastDigest", System.currentTimeMillis())
         }, "url=?", arrayOf(url))
         if (mode != old.mode) db.update("articles", ContentValues().apply { put("pending", 0) },
             "feed=?", arrayOf(url))
     }
 
-    fun unsubscribe(url: String): List<String> = write { db ->
+    fun unsubscribe(urls: Collection<String>): List<String> = write { db ->
+        urls.distinct().flatMap { removeSubscription(db, it) }
+    }
+
+    fun expireSubscriptions(now: Long): List<String>? = write { db ->
+        val urls = db.query("feeds", arrayOf("url"), "followed=1 AND expiresAt>0 AND expiresAt<=?",
+            arrayOf(now.toString()), null, null, null).use { rows ->
+            generateSequence { if (rows.moveToNext()) rows.getString(0) else null }.toList()
+        }
+        if (urls.isEmpty()) null else urls.flatMap { removeSubscription(db, it) }
+    }
+
+    private fun removeSubscription(db: SQLiteDatabase, url: String): List<String> {
         val ids = db.query("articles", arrayOf("id"), "feed=?", arrayOf(url), null, null, null).use { rows ->
             generateSequence { if (rows.moveToNext()) rows.getString(0) else null }.toList()
         }
         db.delete("articles", "feed=? AND offlineBytes=0 AND pinned=0", arrayOf(url))
         db.update("articles", ContentValues().apply { put("pending", 0) }, "feed=?", arrayOf(url))
-        db.update("feeds", ContentValues().apply { put("followed", 0) }, "url=?", arrayOf(url))
-        ids
+        val removed = db.delete("feeds", "url=? AND NOT EXISTS (SELECT 1 FROM articles WHERE feed=?)", arrayOf(url, url))
+        if (removed == 0) db.update("feeds", ContentValues().apply {
+            put("followed", 0)
+            put("expiresAt", 0L)
+        }, "url=?", arrayOf(url))
+        return ids
     }
 
     fun checked(url: String, feed: SignalFeed?, alerts: Boolean): List<String> = write { db ->
@@ -156,14 +179,19 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
 
     fun article(id: String): SignalArticle? = articles("a.id=?", listOf(id), 1).firstOrNull()
 
-    fun articles(feed: String?, saved: Boolean, query: String, unread: Boolean = false): List<SignalArticle> {
+    fun articles(feed: String?, saved: Boolean, query: String, unread: Boolean = false,
+                 includeUnfollowedSaved: Boolean = false): List<SignalArticle> {
         val where = mutableListOf<String>()
         val args = mutableListOf<String>()
         if (feed != null) {
             where += "a.feed=?"
             args += feed
         }
-        if (saved) where += "a.pinned=1 OR a.offlineBytes>0" else where += "f.followed=1"
+        where += when {
+            saved -> "a.pinned=1 OR a.offlineBytes>0"
+            includeUnfollowedSaved -> "f.followed=1 OR a.pinned=1 OR a.offlineBytes>0"
+            else -> "f.followed=1"
+        }
         if (unread) where += "a.read=0"
         val words = WORD.findAll(query).map { it.value.lowercase(Locale.ROOT) }.take(12).toList()
         if (words.isNotEmpty()) {
@@ -300,7 +328,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
 
     private fun Cursor.subscription() = SignalSubscription(SignalSource(string("url"), string("title"), string("site")),
         string("etag"), string("modified"), string("next"), long("lastSuccess"), long("retryAt"), long("failures").toInt(),
-        long("interval").toInt(), string("mode"), string("keywords"), long("lastDigest"))
+        long("interval").toInt(), string("mode"), string("keywords"), long("lastDigest"), long("expiresAt"))
 
     private fun Cursor.article() = SignalArticle(string("id"), string("feed"), string("publisher"), string("title"),
         string("url"), long("date"), string("html"), string("text"), string("image"), long("read") != 0L,

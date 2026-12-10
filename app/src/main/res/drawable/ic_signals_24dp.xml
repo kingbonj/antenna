@@ -1,5 +1,14 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M6,18m-2,0a2,2 0,1 0,4 0a2,2 0,1 0,-4 0M4,10v3a7,7 0,0 1,7 7h3A10,10 0,0 0,4 10M4,4v3a13,13 0,0 1,13 13h3A16,16 0,0 0,4 4" />
+    <path
+        android:pathData="@string/antenna_mark_stem_path"
+        android:strokeColor="@color/menu_bottom_text_color"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.35" />
+    <path
+        android:pathData="@string/antenna_mark_arcs_path"
+        android:strokeColor="@color/signals_navigation_detail"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.9" />
 </vector>

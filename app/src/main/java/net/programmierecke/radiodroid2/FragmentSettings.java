@@ -147,7 +147,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             config.setActivity((AppCompatActivity) getActivity());
             config.index(R.xml.preferences);
         } else if (s.equals("pref_category_signals")) {
-            for (String key : new String[] {"signals_interval", "signals_format", "signals_storage"}) {
+            for (String key : new String[] {"signals_interval", "signals_default_lifetime", "signals_format", "signals_storage"}) {
                 ListPreference preference = findPreference(key);
                 preference.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
             }

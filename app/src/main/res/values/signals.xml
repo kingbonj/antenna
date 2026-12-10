@@ -1,8 +1,34 @@
 <resources>
+    <string name="antenna_mark_stem_path" translatable="false">M5.4,21 L12,5.8 L18.6,21 M7.8,15.5 H16.2</string>
+    <string name="antenna_mark_arcs_path" translatable="false">M7.8,3.5 C5.2,5.1 4.6,7.9 5.65,10.3 M16.2,3.5 C18.8,5.1 19.4,7.9 18.35,10.3</string>
     <string name="signals">Signals</string>
     <string name="signals_feeds">Feeds</string>
+    <string name="signals_articles">Articles</string>
+    <string name="signals_all">All Signals</string>
+    <string name="youtube_all">All YouTube</string>
+    <string name="youtube_all_search_prompt">Search YouTube videos and YouTube Music.</string>
+    <string name="discovery_all_stations">All stations</string>
+    <string name="signals_manage_feeds">Manage feeds</string>
+    <string name="signals_manage">Manage</string>
+    <string name="signals_manage_empty">Feeds you follow will appear here. Add a feed or use search to discover one.</string>
+    <string name="signals_add_feed_label">Add feed</string>
+    <string name="signals_remove_feeds">Remove feeds</string>
+    <string name="signals_remove_feed_action">Remove %1$s</string>
+    <string name="signals_remove_feeds_message">Remove the selected feeds? Offline copies stay in Saved articles.</string>
+    <string name="signals_expiry_days">Auto-remove in days</string>
+    <string name="signals_expiry_hint">Days until removal (0 for Never)</string>
+    <string name="signals_expiry_invalid">Enter a number from 0 to 3650</string>
+    <string name="signals_expiry_date">Auto-removes %1$s</string>
+    <string name="signals_default_lifetime">Auto-remove new feeds after</string>
+    <string name="signals_lifetime_manual">Never</string>
+    <string name="signals_no_matching_feeds">No feeds match that search.</string>
+    <string name="signals_following">Following</string>
+    <string name="signals_no_matching_articles">No articles match that search.</string>
+    <string name="signals_podcast_downloads">Podcast downloads</string>
     <string name="signals_saved">Saved articles</string>
     <string name="signals_search">Search articles or discover feeds</string>
+    <string name="signals_search_all">Search articles, feeds or podcasts</string>
+    <string name="signals_search_followed">Search followed feeds</string>
     <string name="signals_search_saved">Search saved articles</string>
     <string name="signals_add_feed">Add feed or website</string>
     <string name="signals_feed_url">Feed or website address</string>
@@ -88,6 +114,13 @@
     </string-array>
     <string-array name="signals_alert_modes">
         <item>Every new article</item><item>Matching keywords</item><item>Daily digest</item><item>Muted</item>
+    </string-array>
+    <string-array name="signals_lifetime_labels">
+        <item>@string/signals_lifetime_manual</item><item>1 day</item><item>7 days</item>
+        <item>30 days</item><item>90 days</item><item>365 days</item>
+    </string-array>
+    <string-array name="signals_lifetime_values" translatable="false">
+        <item>0</item><item>1</item><item>7</item><item>30</item><item>90</item><item>365</item>
     </string-array>
     <string-array name="signals_format_labels"><item>Plain text</item><item>Formatted HTML</item></string-array>
     <string-array name="signals_format_values" translatable="false"><item>text</item><item>html</item></string-array>

@@ -74,11 +74,11 @@ Use **Share** on a station, episode, YouTube item or the Now Playing screen to c
 
 ## Signals feeds
 
-Use the Signals toolbar menu to open **Feeds** or **Saved articles**. Search for articles and publishers on your device, or choose **Add feed or website** to preview RSS, Atom or JSON Feed links. The feed menu also imports and exports OPML and can refresh the public feed directory. The directory uses a validated snapshot of the CC0 Plenary catalog. [Plenary feed sources](https://github.com/plenaryapp/awesome-rss-feeds)
+Use the Signals toolbar menu to open **All Signals**, **Feeds** or **Saved articles**. All Signals brings followed podcasts and RSS articles together. When searching, use **Articles** for your reading library or **Feeds** to find publishers. Choose **Add feed or website** to preview RSS, Atom or JSON Feed links. The feed menu imports and exports OPML and refreshes the public feed directory. [Plenary feed sources](https://github.com/plenaryapp/awesome-rss-feeds)
 
 Open an article to share it, visit its publisher or save it offline. **Settings → Signals** sets refresh frequency, plain-text or formatted downloads, automatic saving, full public article fetching, images, unmetered downloads and the storage limit. Offline voices support **Listen**. Optional related search uses local article text. Experimental summaries use a supported Android model only when it is already installed. [Android on-device summarization](https://developers.google.com/ml-kit/genai/summarization/android)
 
-Choose an individual feed under **All feeds**, then open **Feed settings** to rename it, set its own interval or choose alerts for every article, matching keywords, a daily digest or silence. The first check is silent. RSS alerts appear on the Settings bell and in the **New RSS articles** Android channel. Articles with similar headlines can show related coverage, and edited articles can show their previous version.
+Use **Manage** next to **All feeds** to edit a followed feed or remove several at once. Feed settings cover check interval, alerts and automatic removal after a specified number of days. **Settings → Signals** has a default lifetime for new feeds. When a feed is removed, downloaded articles stay in **Saved articles**. RSS alerts appear on the Settings bell and in the **New RSS articles** Android channel. Articles with similar headlines can show related coverage, and edited articles can show their previous version.
 
 To rebuild the public directory, clone the linked Plenary catalog and run `python tools/update_signals_directory.py <catalog-directory> --validate` from the Antenna checkout before committing the refreshed asset.
 

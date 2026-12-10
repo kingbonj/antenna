@@ -94,6 +94,9 @@
         <ListPreference android:key="signals_interval" android:title="@string/signals_frequency"
             android:defaultValue="60" android:entries="@array/signals_interval_labels"
             android:entryValues="@array/signals_interval_values" />
+        <ListPreference android:key="signals_default_lifetime" android:title="@string/signals_default_lifetime"
+            android:defaultValue="0" android:entries="@array/signals_lifetime_labels"
+            android:entryValues="@array/signals_lifetime_values" />
         <ListPreference android:key="signals_format" android:title="@string/signals_download_format"
             android:defaultValue="text" android:entries="@array/signals_format_labels"
             android:entryValues="@array/signals_format_values" />

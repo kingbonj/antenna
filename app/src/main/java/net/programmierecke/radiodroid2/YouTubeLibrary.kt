@@ -10,7 +10,8 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 internal sealed interface LibraryEntry
-internal data class Shelf(val kind: String, val title: String, val id: String = "", val artwork: String? = null) : LibraryEntry
+internal data class Shelf(val kind: String, val title: String, val id: String = "", val artwork: String? = null,
+                          val musicMode: Boolean? = null) : LibraryEntry
 internal data class LibraryTrack(val station: DataRadioStation) : LibraryEntry
 internal data class LibraryPage(val entries: List<LibraryEntry>, val next: String?)
 internal class LibraryFailure(val messageId: Int, val expired: Boolean = false) : IOException()

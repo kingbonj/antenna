@@ -13,9 +13,10 @@ import androidx.preference.PreferenceManager
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.Job
@@ -27,6 +28,7 @@ import net.programmierecke.radiodroid2.station.DataRadioStation
 import net.programmierecke.radiodroid2.station.StationActions
 import net.programmierecke.radiodroid2.station.StationArtwork
 import net.programmierecke.radiodroid2.youtube.YouTubeAudio
+import java.util.Locale
 
 class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.programmierecke.radiodroid2.MediaView {
     private lateinit var loading: View
@@ -41,18 +43,22 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
     private var account: String? = null
     private val path = mutableListOf<Shelf>()
     private var music = false
+    private var all = false
     private var query = ""
     private var queue: StationSaveManager? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        music = state?.getBoolean("music") ?: false
+        val previous = PreferenceManager.getDefaultSharedPreferences(requireContext()).getString("youtube_section", "video")
+        music = state?.getBoolean("music") ?: (previous == "music")
+        all = state?.getBoolean("all") ?: (previous == "all")
         query = state?.getString("query").orEmpty()
     }
 
     override fun onSaveInstanceState(state: Bundle) {
         super.onSaveInstanceState(state)
         state.putBoolean("music", music)
+        state.putBoolean("all", all)
         state.putString("query", query)
     }
 
@@ -128,6 +134,7 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
     private fun refreshSearch(debounce: Boolean = false) {
         val text = query.trim()
         val searchMusic = music
+        val searchAll = all
         val locale = resources.configuration.locales[0]
         job?.cancel()
         heading.isVisible = false
@@ -136,6 +143,10 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         adapter.replace(emptyList())
         val email = account
         if (text.isEmpty() && email != null) {
+            if (searchAll && path.isEmpty()) {
+                showAllCollections()
+                return
+            }
             val shelf = path.lastOrNull() ?: startShelf()
             if (shelf != null) {
                 displayShelf(email, shelf)
@@ -144,7 +155,11 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         }
         if (text.isEmpty() || YouTubeAudio.fromLink(text) != null) {
             loading.isVisible = false
-            status.setText(if (text.isEmpty()) R.string.youtube_search_prompt else R.string.youtube_submit_link)
+            status.setText(when {
+                text.isNotEmpty() -> R.string.youtube_submit_link
+                searchAll -> R.string.youtube_all_search_prompt
+                else -> R.string.youtube_search_prompt
+            })
             status.isVisible = true
             return
         }
@@ -152,14 +167,11 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         status.isVisible = false
         job = viewLifecycleOwner.lifecycleScope.launch {
             if (debounce) delay(350)
-            val results = try {
-                withContext(Dispatchers.IO) { YouTubeAudio.search(text, searchMusic, locale) }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                ensureActive()
-                null
-            }
+            val results = if (searchAll) coroutineScope {
+                val videos = async { searchResults(text, false, locale) }
+                val songs = async { searchResults(text, true, locale) }
+                mergeYouTubeResults(videos.await(), songs.await())
+            } else searchResults(text, searchMusic, locale)
             loading.isVisible = false
             if (results.isNullOrEmpty()) {
                 status.setText(if (results == null) R.string.youtube_search_failed else R.string.youtube_no_results)
@@ -170,6 +182,27 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
                 list.scrollToPosition(0)
             }
         }
+    }
+
+    private suspend fun searchResults(text: String, music: Boolean, locale: Locale): List<DataRadioStation>? = try {
+        withContext(Dispatchers.IO) { YouTubeAudio.search(text, music, locale) }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    }
+
+    private fun showAllCollections() {
+        heading.setText(R.string.youtube_library)
+        heading.isVisible = true
+        loading.isVisible = false
+        status.isVisible = false
+        adapter.replace(listOf(
+            Shelf("subscriptions", getString(R.string.youtube_subscriptions), musicMode = false),
+            Shelf("playlists", getString(R.string.youtube_playlists), musicMode = false),
+            Shelf("likes", getString(R.string.youtube_likes), musicMode = false),
+            Shelf("likes", getString(R.string.youtube_liked_music), musicMode = true)
+        ))
     }
 
     fun closeCollection(): Boolean {
@@ -204,7 +237,7 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
             return
         }
 
-        val musicMode = music
+        val musicMode = shelf.musicMode ?: music
         loading.isVisible = true
         job = viewLifecycleOwner.lifecycleScope.launch {
             val result = try {
@@ -240,7 +273,10 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
                 return@launch
             }
             loading.isVisible = false
-            val entries = if (page == null) result.entries else adapter.items + result.entries
+            val contents = if (all) result.entries.map { entry ->
+                if (entry is Shelf) entry.copy(musicMode = musicMode) else entry
+            } else result.entries
+            val entries = if (page == null) contents else adapter.items + contents
             adapter.replace(entries)
             val tracks = entries.filterIsInstance<LibraryTrack>().map { it.station }
             queue = if (tracks.isEmpty()) null else StationSaveManager.playbackSnapshot(requireContext(), tracks)
@@ -257,9 +293,22 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
 
     fun isMusicMode() = music
 
+    fun isAllMode() = all
+
+    fun selectAllMode() {
+        if (all && path.isEmpty()) return
+        changeSection("all")
+    }
+
     fun selectMusicMode(selected: Boolean) {
-        if (music == selected) return
-        music = selected
+        if (!all && music == selected && path.isEmpty()) return
+        changeSection(if (selected) "music" else "video")
+    }
+
+    private fun changeSection(section: String) {
+        all = section == "all"
+        music = section == "music"
+        PreferenceManager.getDefaultSharedPreferences(requireContext()).edit().putString("youtube_section", section).apply()
         path.clear()
         refreshSearch()
         requireActivity().invalidateOptionsMenu()
@@ -337,5 +386,17 @@ class YouTubeFragment : Fragment(R.layout.fragment_youtube), ToolbarSearch, net.
         val title: TextView = view.findViewById(R.id.youtubeResultTitle)
         val artist: TextView = view.findViewById(R.id.youtubeResultArtist)
         val share: ImageButton = view.findViewById(R.id.youtubeResultShare)
+    }
+}
+
+internal fun mergeYouTubeResults(videos: List<DataRadioStation>?, songs: List<DataRadioStation>?): List<DataRadioStation>? {
+    if (videos == null) return songs
+    if (songs == null) return videos
+    val seen = hashSetOf<String>()
+    return buildList {
+        for (index in 0 until maxOf(videos.size, songs.size)) {
+            videos.getOrNull(index)?.let { if (seen.add(it.StationUuid)) add(it) }
+            songs.getOrNull(index)?.let { if (seen.add(it.StationUuid)) add(it) }
+        }
     }
 }

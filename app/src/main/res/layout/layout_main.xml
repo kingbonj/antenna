@@ -105,7 +105,6 @@
         app:itemHorizontalTranslationEnabled="false"
         app:itemActiveIndicatorStyle="@style/AntennaNavigationIndicator"
         app:labelVisibilityMode="labeled"
-        app:itemIconTint="@color/menu_bottom_text_color"
         app:itemTextColor="@color/menu_bottom_text_color"
         app:menu="@menu/menu_bottom_navigation" />
 

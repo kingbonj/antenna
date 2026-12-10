@@ -21,6 +21,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -260,6 +261,18 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         mBottomNavigationView = findViewById(R.id.bottom_navigation);
 
         if (Utils.bottomNavigationEnabled(this)) {
+            // The Signals mark colors its two paths independently. Tint the other navigation icons as a whole.
+            mBottomNavigationView.setItemIconTintList(null);
+            ColorStateList bottomIconTint = ContextCompat.getColorStateList(this, R.color.menu_bottom_text_color);
+            Menu bottomMenu = mBottomNavigationView.getMenu();
+            for (int i = 0; i < bottomMenu.size(); i++) {
+                int itemId = bottomMenu.getItem(i).getItemId();
+                if (itemId != R.id.nav_item_podcasts) {
+                    ImageView icon = mBottomNavigationView.findViewById(itemId)
+                            .findViewById(com.google.android.material.R.id.navigation_bar_item_icon_view);
+                    icon.setImageTintList(bottomIconTint);
+                }
+            }
             mBottomNavigationView.setOnNavigationItemSelectedListener(this);
             mBottomNavigationView.setOnNavigationItemReselectedListener(item -> {
                 if (hasSecondaryPage()) onNavigationItemSelected(item);
@@ -409,7 +422,12 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         } else if (selectedMenuItem == R.id.nav_item_history) {
             f = new FragmentHistory();
         } else if (selectedMenuItem == R.id.nav_item_podcasts) {
-            f = new PodcastFragment();
+            f = switch (sharedPref.getString("signals_section", "podcasts")) {
+                case "all" -> SignalsFragment.forAll();
+                case "feeds" -> SignalsFragment.forSection(false);
+                case "saved" -> SignalsFragment.forSection(true);
+                default -> new PodcastFragment();
+            };
         } else if (selectedMenuItem == R.id.nav_item_youtube) {
             f = new YouTubeFragment();
         } else if (selectedMenuItem == R.id.nav_item_settings) {
@@ -734,6 +752,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
         mSearchView.setOnQueryTextListener(this);
         mSearchView.setOnQueryTextFocusChangeListener((view, focused) -> {
+            if (current instanceof SignalsFragment signal) signal.onSearchFocusChanged(focused);
             if (Utils.bottomNavigationEnabled(this)) {
                 mBottomNavigationView.setVisibility(focused ? View.GONE : View.VISIBLE);
             }
@@ -765,11 +784,15 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menuItemAddAlarm.setVisible(false);
         boolean video = current instanceof YouTubeFragment;
         boolean podcasts = current instanceof PodcastFragment podcast && podcast.isSearchAvailable();
-        boolean signals = current instanceof SignalsFragment;
+        boolean manageFeeds = current instanceof SignalsFragment feedManager && feedManager.getManagementSelected();
+        boolean signals = current instanceof SignalsFragment && !manageFeeds;
         boolean feedList = current instanceof SignalsFragment feeds && !feeds.getSavedSelected();
         SignalArticleFragment article = current instanceof SignalArticleFragment reader ? reader : null;
         MenuItem sections = menu.findItem(R.id.media_navigation);
+        boolean showAntennaMark = (podcasts && !((PodcastFragment) current).downloadsSelected()) || (signals && feedList);
+        if (showAntennaMark) MenuItemCompat.setIconTintList(sections, null);
         sections.setVisible(video || podcasts || signals);
+        menu.findItem(R.id.page_youtube_all).setVisible(video);
         menu.findItem(R.id.page_video).setVisible(video);
         menu.findItem(R.id.page_music).setVisible(video);
         menu.findItem(R.id.offlineTracks).setVisible(video);
@@ -777,6 +800,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menu.findItem(R.id.page_downloads).setVisible(podcasts);
         menu.findItem(R.id.podcastAddFeed).setVisible(podcasts);
         menu.findItem(R.id.page_signal_podcasts).setVisible(signals);
+        menu.findItem(R.id.page_signal_all).setVisible(podcasts || signals);
         menu.findItem(R.id.page_signal_feeds).setVisible(podcasts || signals);
         menu.findItem(R.id.page_signal_saved).setVisible(podcasts || signals);
         menu.findItem(R.id.signalShare).setVisible(article != null && article.hasLink());
@@ -787,22 +811,23 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menu.findItem(R.id.signalListen).setVisible(article != null && article.hasArticle())
                 .setTitle(article != null && article.isListening() ? R.string.signals_stop_listening : R.string.signals_listen);
         menu.findItem(R.id.signalSummarize).setVisible(article != null && article.canSummarize());
-        menu.findItem(R.id.signalAddFeed).setVisible(feedList);
-        menu.findItem(R.id.signalCheckNow).setVisible(feedList);
-        menu.findItem(R.id.signalFeedSettings).setVisible(feedList && ((SignalsFragment) current).hasFeedSelected());
-        menu.findItem(R.id.signalBrowse).setVisible(feedList);
-        menu.findItem(R.id.signalRefreshDirectory).setVisible(feedList);
+        menu.findItem(R.id.signalAddFeed).setVisible(feedList && !manageFeeds);
+        menu.findItem(R.id.signalCheckNow).setVisible(feedList && !manageFeeds);
+        menu.findItem(R.id.signalFeedSettings).setVisible(feedList && !manageFeeds && ((SignalsFragment) current).hasFeedSelected());
+        menu.findItem(R.id.signalBrowse).setVisible(feedList && !manageFeeds);
+        menu.findItem(R.id.signalRefreshDirectory).setVisible(feedList && !manageFeeds);
         menu.findItem(R.id.signalImport).setVisible(feedList);
         menu.findItem(R.id.signalExport).setVisible(feedList);
         if (current instanceof YouTubeFragment yt) {
             sections.setIcon(yt.isMusicMode() ? R.drawable.ic_music_mode : R.drawable.ic_youtube_24dp);
-            menu.findItem(yt.isMusicMode() ? R.id.page_music : R.id.page_video).setChecked(true);
+            menu.findItem(yt.isAllMode() ? R.id.page_youtube_all : yt.isMusicMode() ? R.id.page_music : R.id.page_video).setChecked(true);
         } else if (current instanceof PodcastFragment podcast) {
-            sections.setIcon(podcast.downloadsSelected() ? R.drawable.ic_download_mode : R.drawable.ic_podcast_24dp);
+            sections.setIcon(podcast.downloadsSelected() ? R.drawable.ic_download_mode : R.drawable.ic_signals_toolbar_24dp);
             menu.findItem(podcast.downloadsSelected() ? R.id.page_downloads : R.id.page_subscriptions).setChecked(true);
-        } else if (current instanceof SignalsFragment feeds) {
-            sections.setIcon(feeds.getSavedSelected() ? R.drawable.ic_download_mode : R.drawable.ic_signals_24dp);
-            menu.findItem(feeds.getSavedSelected() ? R.id.page_signal_saved : R.id.page_signal_feeds).setChecked(true);
+        } else if (signals && current instanceof SignalsFragment feeds) {
+            sections.setIcon(feeds.getSavedSelected() ? R.drawable.ic_download_mode : R.drawable.ic_signals_toolbar_24dp);
+            menu.findItem(feeds.getAllSelected() ? R.id.page_signal_all
+                    : feeds.getSavedSelected() ? R.id.page_signal_saved : R.id.page_signal_feeds).setChecked(true);
         }
         menu.findItem(R.id.action_station_filters).setVisible(stations);
         menu.findItem(R.id.nav_item_history).setVisible(searchingFavorites || stations);
@@ -824,15 +849,19 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             myToolbar.setTitle(R.string.notify_inbox_title);
         } else if (current instanceof OfflineAudioFragment) {
             myToolbar.setTitle(R.string.offline_audio_title);
-        } else if (signals) {
-            myToolbar.setTitle(feedList ? R.string.signals : R.string.signals_saved);
+        } else if (manageFeeds) {
+            myToolbar.setTitle(R.string.signals_manage_feeds);
+        } else if (signals && current instanceof SignalsFragment feeds) {
+            myToolbar.setTitle(feeds.getAllSelected() ? R.string.signals_all
+                    : feedList ? R.string.signals : R.string.signals_saved);
         } else if (article != null) {
             myToolbar.setTitle(R.string.signals);
         } else if (current instanceof PodcastFragment) {
             menuItemSleepTimer.setVisible(true);
             myToolbar.setTitle(podcasts ? R.string.signals : R.string.podcasts);
-        } else if (current instanceof YouTubeFragment) {
-            myToolbar.setTitle(((YouTubeFragment) current).isMusicMode() ? R.string.youtube_music : R.string.nav_item_youtube);
+        } else if (current instanceof YouTubeFragment youtube) {
+            myToolbar.setTitle(youtube.isAllMode() ? R.string.youtube_all
+                    : youtube.isMusicMode() ? R.string.youtube_music : R.string.nav_item_youtube);
         } else if (stations) {
             menuItemSleepTimer.setVisible(true);
             myToolbar.setTitle(R.string.nav_item_stations);
@@ -879,10 +908,18 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             return true;
         }
         if (current instanceof PodcastFragment || current instanceof SignalsFragment) {
-            if (itemId == R.id.page_signal_podcasts || itemId == R.id.page_signal_feeds || itemId == R.id.page_signal_saved) {
+            if (itemId == R.id.page_signal_podcasts || itemId == R.id.page_signal_all
+                    || itemId == R.id.page_signal_feeds || itemId == R.id.page_signal_saved) {
                 if (mSearchView != null) mSearchView.clearFocus();
-                Fragment next = itemId == R.id.page_signal_podcasts ? new PodcastFragment()
-                        : SignalsFragment.forSection(itemId == R.id.page_signal_saved);
+                String section = itemId == R.id.page_signal_all ? "all" : itemId == R.id.page_signal_podcasts ? "podcasts"
+                        : itemId == R.id.page_signal_feeds ? "feeds" : "saved";
+                sharedPref.edit().putString("signals_section", section).apply();
+                Fragment next = switch (section) {
+                    case "all" -> SignalsFragment.forAll();
+                    case "feeds" -> SignalsFragment.forSection(false);
+                    case "saved" -> SignalsFragment.forSection(true);
+                    default -> new PodcastFragment();
+                };
                 mFragmentManager.beginTransaction().replace(R.id.containerView, next)
                         .runOnCommit(this::invalidateOptionsMenu).commit();
                 return true;
@@ -906,6 +943,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         if (current instanceof YouTubeFragment yt) {
             if (itemId == R.id.offlineTracks) {
                 openPage(new OfflineAudioFragment());
+                return true;
+            }
+            if (itemId == R.id.page_youtube_all) {
+                yt.selectAllMode();
                 return true;
             }
             if (itemId == R.id.page_video || itemId == R.id.page_music) {
@@ -1175,7 +1216,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
     }
 
-    void finishSearchInput() {
+    public void finishSearchInput() {
         if (mSearchView != null) mSearchView.clearFocus();
     }
 

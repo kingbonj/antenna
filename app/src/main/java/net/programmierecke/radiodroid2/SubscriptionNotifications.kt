@@ -117,7 +117,7 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
     }
 
     private fun updateSignalPolling() {
-        if ((!playing && visibleActivities == 0) || settings.getString(Signals.INTERVAL, "60") == "0") {
+        if (!playing && visibleActivities == 0) {
             signalPolling?.cancel()
             signalPolling = null
             return
@@ -135,6 +135,7 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
 
     internal suspend fun checkSignals(automatic: Boolean = false, only: String? = null): SignalCheck {
         val result = Signals.get(app).check(inbox, automatic, only, enabled(UpdateKind.ARTICLE))
+        if (result.expiredFeeds) refreshDeviceNotifications()
         if (result.notified) post(UpdateKind.ARTICLE, quiet = false)
         return result
     }

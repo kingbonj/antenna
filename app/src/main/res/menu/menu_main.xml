@@ -32,10 +32,12 @@
         android:icon="@drawable/ic_youtube_24dp" app:showAsAction="always">
         <menu>
             <group android:checkableBehavior="single">
+                <item android:id="@+id/page_youtube_all" android:title="@string/youtube_all" android:icon="@drawable/ic_youtube_24dp" />
                 <item android:id="@+id/page_video" android:title="@string/nav_item_youtube" android:icon="@drawable/ic_youtube_24dp" />
                 <item android:id="@+id/page_music" android:title="@string/youtube_music" android:icon="@drawable/ic_music_mode" />
                 <item android:id="@+id/page_subscriptions" android:title="@string/podcast_subscriptions" android:icon="@drawable/ic_podcast_24dp" />
                 <item android:id="@+id/page_downloads" android:title="@string/podcast_downloads" android:icon="@drawable/ic_download_mode" />
+                <item android:id="@+id/page_signal_all" android:title="@string/signals_all" android:icon="@drawable/ic_signals_24dp" />
                 <item android:id="@+id/page_signal_podcasts" android:title="@string/podcasts" android:icon="@drawable/ic_podcast_24dp" />
                 <item android:id="@+id/page_signal_feeds" android:title="@string/signals_feeds" android:icon="@drawable/ic_signals_24dp" />
                 <item android:id="@+id/page_signal_saved" android:title="@string/signals_saved" android:icon="@drawable/ic_download_mode" />
