@@ -108,6 +108,12 @@
     "topic": "Web Development"
   },
   {
+    "url": "https://alittleblogofbooks.com/feed/",
+    "title": "A Little Blog of Books",
+    "site": "https://alittleblogofbooks.com/",
+    "topic": "Books, Literature, Reviews"
+  },
+  {
     "url": "http://feeds.feedburner.com/archidose",
     "title": "A Weekly Dose of Architecture Books",
     "site": "",
@@ -400,6 +406,12 @@
     "title": "AppleInsider News",
     "site": "https://appleinsider.com/rss/news",
     "topic": "Apple, Engineering & Technology"
+  },
+  {
+    "url": "https://www.arcadeattack.co.uk/feed/",
+    "title": "Arcade Attack",
+    "site": "https://www.arcadeattack.co.uk/",
+    "topic": "Gaming, Retro gaming"
   },
   {
     "url": "http://feeds.feedburner.com/Archdaily",
@@ -1476,6 +1488,12 @@
     "topic": "Philippines"
   },
   {
+    "url": "https://earthlearningidea.blogspot.com/feeds/posts/default",
+    "title": "Earth Learning Idea",
+    "site": "https://earthlearningidea.blogspot.com/",
+    "topic": "Science, Earth science, Education"
+  },
+  {
     "url": "https://economictimes.indiatimes.com/rssfeedsdefault.cms",
     "title": "Economic Times",
     "site": "",
@@ -1486,6 +1504,12 @@
     "title": "EconTalk",
     "site": "",
     "topic": "Business & Economy"
+  },
+  {
+    "url": "https://www.edinburghnews.scotsman.com/rss",
+    "title": "Edinburgh Evening News",
+    "site": "https://www.edinburghnews.scotsman.com/",
+    "topic": "Local news, Edinburgh, Scotland, United Kingdom"
   },
   {
     "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
@@ -1516,6 +1540,12 @@
     "title": "ElDiario.es - ElDiario.es",
     "site": "",
     "topic": "Spain"
+  },
+  {
+    "url": "https://electricliterature.com/feed/",
+    "title": "Electric Literature",
+    "site": "https://electricliterature.com/",
+    "topic": "Books, Literature, Fiction"
   },
   {
     "url": "https://elifesciences.org/rss/recent.xml",
@@ -1596,6 +1626,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://blogs.esa.int/rocketscience/feed/",
+    "title": "ESA Rocket Science",
+    "site": "https://blogs.esa.int/rocketscience/",
+    "topic": "Space, Science"
+  },
+  {
     "url": "https://www.escapistmagazine.com/feed/",
     "title": "Escapist Magazine",
     "site": "",
@@ -1654,6 +1690,12 @@
     "title": "Everything Everywhere",
     "site": "",
     "topic": "Travel"
+  },
+  {
+    "url": "https://everything-theatre.co.uk/feed/",
+    "title": "Everything Theatre",
+    "site": "https://everything-theatre.co.uk/",
+    "topic": "Theatre, Arts, Reviews, London"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSyg9cb3Iq-NtlbxqNB9wGw",
@@ -1866,10 +1908,22 @@
     "topic": "Interior design"
   },
   {
+    "url": "https://fuseopenscienceblog.blogspot.com/feeds/posts/default",
+    "title": "Fuse Open Science Blog",
+    "site": "https://fuseopenscienceblog.blogspot.com/",
+    "topic": "Science, Public health"
+  },
+  {
     "url": "https://www.gamedeveloper.com/rss.xml",
     "title": "Game Developer",
     "site": "",
     "topic": "Gaming"
+  },
+  {
+    "url": "https://www.gamereactor.eu/rss/rss.php",
+    "title": "Gamereactor",
+    "site": "https://www.gamereactor.eu/",
+    "topic": "Gaming, Europe"
   },
   {
     "url": "https://bili33.top/atom.xml",
@@ -1878,10 +1932,28 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.gamesindustry.biz/feed",
+    "title": "GamesIndustry.biz",
+    "site": "https://www.gamesindustry.biz/",
+    "topic": "Gaming, Games industry"
+  },
+  {
     "url": "https://www.gamespot.com/feeds/mashup/",
     "title": "GameSpot - All Content",
     "site": "",
     "topic": "Gaming"
+  },
+  {
+    "url": "https://www.gamingdebugged.com/feed/",
+    "title": "Gaming Debugged",
+    "site": "https://www.gamingdebugged.com/",
+    "topic": "Gaming, Indie games"
+  },
+  {
+    "url": "https://www.gamingonlinux.com/article_rss.php",
+    "title": "GamingOnLinux",
+    "site": "https://www.gamingonlinux.com/",
+    "topic": "Gaming, Linux, Open source"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?user=GaryVaynerchuk",
@@ -1930,6 +2002,24 @@
     "title": "Gizmodo",
     "site": "",
     "topic": "Tech"
+  },
+  {
+    "url": "https://www.glasgowlive.co.uk/?service=rss",
+    "title": "Glasgow Live",
+    "site": "https://www.glasgowlive.co.uk/",
+    "topic": "Local news, Glasgow, Scotland, United Kingdom"
+  },
+  {
+    "url": "https://www.glasgowtimes.co.uk/news/rss/",
+    "title": "Glasgow Times",
+    "site": "https://www.glasgowtimes.co.uk/news/",
+    "topic": "Local news, Glasgow, Scotland, United Kingdom"
+  },
+  {
+    "url": "https://www.glasgowworld.com/rss",
+    "title": "GlasgowWorld",
+    "site": "https://www.glasgowworld.com/",
+    "topic": "Local news, Glasgow, Scotland, United Kingdom"
   },
   {
     "url": "https://globalnews.ca/feed/",
@@ -2382,6 +2472,12 @@
     "topic": "Beauty"
   },
   {
+    "url": "https://invictalinux.co.uk/feed/",
+    "title": "Invicta Linux",
+    "site": "https://invictalinux.co.uk/blog/",
+    "topic": "Linux, Open source"
+  },
+  {
     "url": "https://feeds.npr.org/510307/podcast.xml",
     "title": "Invisibilia",
     "site": "",
@@ -2796,6 +2892,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://news.leeds.gov.uk/feed/rss",
+    "title": "Leeds City Council News",
+    "site": "https://news.leeds.gov.uk/",
+    "topic": "Local news, Leeds, United Kingdom"
+  },
+  {
     "url": "https://www.legit.ng/rss/all.rss",
     "title": "Legit.ng",
     "site": "",
@@ -2934,6 +3036,12 @@
     "topic": "Animal & Wildlife"
   },
   {
+    "url": "https://blogs.lse.ac.uk/lsereviewofbooks/feed/",
+    "title": "LSE Review of Books",
+    "site": "https://blogs.lse.ac.uk/lsereviewofbooks/",
+    "topic": "Books, Literature, Reviews"
+  },
+  {
     "url": "https://lucifer.ren/blog/atom.xml",
     "title": "lucifer的网络博客",
     "site": "https://lucifer.ren/blog",
@@ -3016,6 +3124,12 @@
     "title": "Malicious Life",
     "site": "",
     "topic": "Cyber security"
+  },
+  {
+    "url": "https://www.manchestereveningnews.co.uk/news/?service=rss",
+    "title": "Manchester Evening News",
+    "site": "https://www.manchestereveningnews.co.uk/news/",
+    "topic": "Local news, Greater Manchester, United Kingdom"
   },
   {
     "url": "https://kangaroogao.com/atom.xml",
@@ -3228,6 +3342,12 @@
     "topic": "Web Development"
   },
   {
+    "url": "https://www.museumofcambridge.org.uk/category/news/feed/",
+    "title": "Museum of Cambridge",
+    "site": "https://www.museumofcambridge.org.uk/",
+    "topic": "Museums, Arts, Local history, Cambridge"
+  },
+  {
     "url": "https://www.musicbusinessworldwide.com/feed/",
     "title": "Music Business Worldwide",
     "site": "",
@@ -3274,6 +3394,12 @@
     "title": "National Geographic",
     "site": "",
     "topic": "Nature"
+  },
+  {
+    "url": "https://blog.scienceandmediamuseum.org.uk/feed/",
+    "title": "National Science and Media Museum",
+    "site": "https://blog.scienceandmediamuseum.org.uk/",
+    "topic": "Science, Museums, Bradford"
   },
   {
     "url": "http://feeds.nature.com/nature/rss/current?x=1",
@@ -3672,6 +3798,12 @@
     "topic": "Startups"
   },
   {
+    "url": "https://www.pcgamer.com/uk/feeds.xml",
+    "title": "PC Gamer UK",
+    "site": "https://www.pcgamer.com/",
+    "topic": "Gaming, PC gaming"
+  },
+  {
     "url": "https://pengs.top/atom.xml",
     "title": "Peng's Blog",
     "site": "https://pengs.top/atom.xml",
@@ -3966,6 +4098,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.rapidreviewsuk.com/feed/",
+    "title": "Rapid Reviews UK",
+    "site": "https://www.rapidreviewsuk.com/",
+    "topic": "Gaming, Reviews"
+  },
+  {
     "url": "https://raz1ner.com/atom.xml",
     "title": "Raz1ner",
     "site": "https://raz1ner.com",
@@ -4134,6 +4272,12 @@
     "topic": "Programming"
   },
   {
+    "url": "https://www.rockpapershotgun.com/feed",
+    "title": "Rock Paper Shotgun",
+    "site": "https://www.rockpapershotgun.com/",
+    "topic": "Gaming, PC gaming"
+  },
+  {
     "url": "http://feeds.feedburner.com/RockPaperShotgun",
     "title": "Rock, Paper, Shotgun",
     "site": "",
@@ -4264,6 +4408,12 @@
     "title": "Science Latest",
     "site": "https://www.wired.com",
     "topic": "Science, Research & Science"
+  },
+  {
+    "url": "https://blog.sciencemuseum.org.uk/feed/",
+    "title": "Science Museum Blog",
+    "site": "https://blog.sciencemuseum.org.uk/",
+    "topic": "Science, Museums, London"
   },
   {
     "url": "https://feeds.megaphone.fm/sciencevs",
@@ -4480,6 +4630,18 @@
     "title": "Space | The Guardian",
     "site": "https://www.theguardian.com/science/space",
     "topic": "Space, Research & Science"
+  },
+  {
+    "url": "https://spaceflightnow.com/feed/",
+    "title": "Spaceflight Now",
+    "site": "https://spaceflightnow.com/",
+    "topic": "Space, Science"
+  },
+  {
+    "url": "https://spacenews.com/feed/",
+    "title": "SpaceNews",
+    "site": "https://spacenews.com/",
+    "topic": "Space, Science"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?user=spacexchannel",
@@ -4746,6 +4908,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.techadvisor.com/feed",
+    "title": "Tech Advisor",
+    "site": "https://www.techadvisor.com/",
+    "topic": "Technology, Computing"
+  },
+  {
     "url": "https://techcentral.co.za/feed",
     "title": "TechCentral",
     "site": "",
@@ -4854,6 +5022,12 @@
     "topic": "Architecture"
   },
   {
+    "url": "https://www.theargus.co.uk/news/rss/",
+    "title": "The Argus",
+    "site": "https://www.theargus.co.uk/news/",
+    "topic": "Local news, Brighton, Sussex, United Kingdom"
+  },
+  {
     "url": "https://news.apache.org/feed",
     "title": "The ASF Blog",
     "site": "https://news.apache.org/",
@@ -4906,6 +5080,12 @@
     "title": "The Bloggess",
     "site": "",
     "topic": "Funny"
+  },
+  {
+    "url": "https://www.theboltonnews.co.uk/news/rss/",
+    "title": "The Bolton News",
+    "site": "https://www.theboltonnews.co.uk/news/",
+    "topic": "Local news, Bolton, Greater Manchester, United Kingdom"
   },
   {
     "url": "https://www.bostonglobe.com/rss/bigpicture",
@@ -5058,6 +5238,12 @@
     "topic": "Artificial Intelligence"
   },
   {
+    "url": "https://literaryconsultancy.co.uk/feed/",
+    "title": "The Literary Consultancy",
+    "site": "https://literaryconsultancy.co.uk/",
+    "topic": "Books, Literature, Writing"
+  },
+  {
     "url": "https://feeds.thelocal.com/rss/es",
     "title": "The Local",
     "site": "",
@@ -5118,10 +5304,22 @@
     "topic": "Pakistan"
   },
   {
+    "url": "https://www.portsmouth.co.uk/rss",
+    "title": "The News, Portsmouth",
+    "site": "https://www.portsmouth.co.uk/",
+    "topic": "Local news, Portsmouth, Hampshire, United Kingdom"
+  },
+  {
     "url": "https://thenextweb.com/feed/",
     "title": "The Next Web",
     "site": "",
     "topic": "Tech"
+  },
+  {
+    "url": "https://www.thenorthernecho.co.uk/news/rss/",
+    "title": "The Northern Echo",
+    "site": "https://www.thenorthernecho.co.uk/news/",
+    "topic": "Local news, North East England, United Kingdom"
   },
   {
     "url": "http://feeds.feedburner.com/oatmealfeed",
@@ -5142,6 +5340,12 @@
     "topic": "Funny"
   },
   {
+    "url": "https://www.theparisreview.org/blog/feed/",
+    "title": "The Paris Review",
+    "site": "https://www.theparisreview.org/blog/",
+    "topic": "Books, Literature, Culture"
+  },
+  {
     "url": "https://feeds.transistor.fm/productivity-in-tech-podcast",
     "title": "The PIT Show: Reflections and Interviews in the Tech World",
     "site": "",
@@ -5154,6 +5358,12 @@
     "topic": "Travel"
   },
   {
+    "url": "https://www.yorkpress.co.uk/news/rss/",
+    "title": "The Press, York",
+    "site": "https://www.yorkpress.co.uk/news/",
+    "topic": "Local news, York, Yorkshire, United Kingdom"
+  },
+  {
     "url": "http://feeds.soundcloud.com/users/soundcloud:users:261098918/sounds.rss",
     "title": "The Privacy, Security, & OSINT Show",
     "site": "",
@@ -5164,6 +5374,12 @@
     "title": "The Province",
     "site": "",
     "topic": "Canada"
+  },
+  {
+    "url": "https://publicdomainreview.org/rss.xml",
+    "title": "The Public Domain Review",
+    "site": "https://publicdomainreview.org/",
+    "topic": "Books, Literature, Arts, History"
   },
   {
     "url": "https://riotimesonline.com/feed/",
@@ -5244,6 +5460,12 @@
     "topic": "Ireland"
   },
   {
+    "url": "https://www.thesixthaxis.com/feed/",
+    "title": "TheSixthAxis",
+    "site": "https://www.thesixthaxis.com/",
+    "topic": "Gaming, Console gaming"
+  },
+  {
     "url": "https://www.thetruthaboutcars.com/feed/",
     "title": "TheTruthAboutCars",
     "site": "",
@@ -5292,10 +5514,22 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.tiger-computing.co.uk/feed/",
+    "title": "Tiger Computing",
+    "site": "https://www.tiger-computing.co.uk/blog/",
+    "topic": "Linux, Open source"
+  },
+  {
     "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
     "title": "Times of India",
     "site": "",
     "topic": "India"
+  },
+  {
+    "url": "https://tinctureofmuseum.wordpress.com/feed/",
+    "title": "Tincture of Museum",
+    "site": "https://tinctureofmuseum.wordpress.com/",
+    "topic": "Museums, Arts, Accessibility"
   },
   {
     "url": "https://feeds.soundcloud.com/users/soundcloud:users:844321453/sounds.rss",
@@ -5478,6 +5712,12 @@
     "topic": "UI - UX, UI / UX"
   },
   {
+    "url": "https://www.vam.ac.uk/blog/feed",
+    "title": "V&A Blog",
+    "site": "https://www.vam.ac.uk/blog",
+    "topic": "Museums, Arts, Design, London"
+  },
+  {
     "url": "https://v2ex.com/index.xml",
     "title": "V2EX",
     "site": "https://www.v2ex.com/",
@@ -5536,6 +5776,12 @@
     "title": "Vox",
     "site": "",
     "topic": "Environment"
+  },
+  {
+    "url": "https://www.walesonline.co.uk/news/?service=rss",
+    "title": "WalesOnline",
+    "site": "https://www.walesonline.co.uk/news/",
+    "topic": "Local news, Wales, United Kingdom"
   },
   {
     "url": "https://weishu.me/atom.xml",

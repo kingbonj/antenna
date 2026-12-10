@@ -1,0 +1,284 @@
+[
+  {
+    "url": "https://alittleblogofbooks.com/feed/",
+    "title": "A Little Blog of Books",
+    "site": "https://alittleblogofbooks.com/",
+    "topic": "Books, Literature, Reviews"
+  },
+  {
+    "url": "https://www.arcadeattack.co.uk/feed/",
+    "title": "Arcade Attack",
+    "site": "https://www.arcadeattack.co.uk/",
+    "topic": "Gaming, Retro gaming"
+  },
+  {
+    "url": "https://earthlearningidea.blogspot.com/feeds/posts/default",
+    "title": "Earth Learning Idea",
+    "site": "https://earthlearningidea.blogspot.com/",
+    "topic": "Science, Earth science, Education"
+  },
+  {
+    "url": "https://www.edinburghnews.scotsman.com/rss",
+    "title": "Edinburgh Evening News",
+    "site": "https://www.edinburghnews.scotsman.com/",
+    "topic": "Local news, Edinburgh, Scotland, United Kingdom"
+  },
+  {
+    "url": "https://electricliterature.com/feed/",
+    "title": "Electric Literature",
+    "site": "https://electricliterature.com/",
+    "topic": "Books, Literature, Fiction"
+  },
+  {
+    "url": "https://blogs.esa.int/rocketscience/feed/",
+    "title": "ESA Rocket Science",
+    "site": "https://blogs.esa.int/rocketscience/",
+    "topic": "Space, Science"
+  },
+  {
+    "url": "https://everything-theatre.co.uk/feed/",
+    "title": "Everything Theatre",
+    "site": "https://everything-theatre.co.uk/",
+    "topic": "Theatre, Arts, Reviews, London"
+  },
+  {
+    "url": "https://fuseopenscienceblog.blogspot.com/feeds/posts/default",
+    "title": "Fuse Open Science Blog",
+    "site": "https://fuseopenscienceblog.blogspot.com/",
+    "topic": "Science, Public health"
+  },
+  {
+    "url": "https://www.gamereactor.eu/rss/rss.php",
+    "title": "Gamereactor",
+    "site": "https://www.gamereactor.eu/",
+    "topic": "Gaming, Europe"
+  },
+  {
+    "url": "https://www.gamesindustry.biz/feed",
+    "title": "GamesIndustry.biz",
+    "site": "https://www.gamesindustry.biz/",
+    "topic": "Gaming, Games industry"
+  },
+  {
+    "url": "https://www.gamingdebugged.com/feed/",
+    "title": "Gaming Debugged",
+    "site": "https://www.gamingdebugged.com/",
+    "topic": "Gaming, Indie games"
+  },
+  {
+    "url": "https://www.gamingonlinux.com/article_rss.php",
+    "title": "GamingOnLinux",
+    "site": "https://www.gamingonlinux.com/",
+    "topic": "Gaming, Linux, Open source"
+  },
+  {
+    "url": "https://www.glasgowlive.co.uk/?service=rss",
+    "title": "Glasgow Live",
+    "site": "https://www.glasgowlive.co.uk/",
+    "topic": "Local news, Glasgow, Scotland, United Kingdom"
+  },
+  {
+    "url": "https://www.glasgowtimes.co.uk/news/rss/",
+    "title": "Glasgow Times",
+    "site": "https://www.glasgowtimes.co.uk/news/",
+    "topic": "Local news, Glasgow, Scotland, United Kingdom"
+  },
+  {
+    "url": "https://www.glasgowworld.com/rss",
+    "title": "GlasgowWorld",
+    "site": "https://www.glasgowworld.com/",
+    "topic": "Local news, Glasgow, Scotland, United Kingdom"
+  },
+  {
+    "url": "https://invictalinux.co.uk/feed/",
+    "title": "Invicta Linux",
+    "site": "https://invictalinux.co.uk/blog/",
+    "topic": "Linux, Open source"
+  },
+  {
+    "url": "https://news.leeds.gov.uk/feed/rss",
+    "title": "Leeds City Council News",
+    "site": "https://news.leeds.gov.uk/",
+    "topic": "Local news, Leeds, United Kingdom"
+  },
+  {
+    "url": "https://www.kernel.org/feeds/kdist.xml",
+    "title": "Linux kernel releases",
+    "site": "https://www.kernel.org/",
+    "topic": "Linux"
+  },
+  {
+    "url": "https://blog.linuxmint.com/?feed=rss2",
+    "title": "Linux Mint blog",
+    "site": "https://blog.linuxmint.com/",
+    "topic": "Linux"
+  },
+  {
+    "url": "https://blogs.lse.ac.uk/lsereviewofbooks/feed/",
+    "title": "LSE Review of Books",
+    "site": "https://blogs.lse.ac.uk/lsereviewofbooks/",
+    "topic": "Books, Literature, Reviews"
+  },
+  {
+    "url": "https://lwn.net/headlines/rss",
+    "title": "LWN.net",
+    "site": "https://lwn.net/",
+    "topic": "Linux"
+  },
+  {
+    "url": "https://www.manchestereveningnews.co.uk/news/?service=rss",
+    "title": "Manchester Evening News",
+    "site": "https://www.manchestereveningnews.co.uk/news/",
+    "topic": "Local news, Greater Manchester, United Kingdom"
+  },
+  {
+    "url": "https://www.museumofcambridge.org.uk/category/news/feed/",
+    "title": "Museum of Cambridge",
+    "site": "https://www.museumofcambridge.org.uk/",
+    "topic": "Museums, Arts, Local history, Cambridge"
+  },
+  {
+    "url": "https://blog.scienceandmediamuseum.org.uk/feed/",
+    "title": "National Science and Media Museum",
+    "site": "https://blog.scienceandmediamuseum.org.uk/",
+    "topic": "Science, Museums, Bradford"
+  },
+  {
+    "url": "https://www.omgubuntu.co.uk/feed",
+    "title": "OMG! Ubuntu!",
+    "site": "https://www.omgubuntu.co.uk/",
+    "topic": "Linux"
+  },
+  {
+    "url": "https://www.pcgamer.com/uk/feeds.xml",
+    "title": "PC Gamer UK",
+    "site": "https://www.pcgamer.com/",
+    "topic": "Gaming, PC gaming"
+  },
+  {
+    "url": "https://www.phoronix.com/rss.php",
+    "title": "Phoronix",
+    "site": "https://www.phoronix.com/",
+    "topic": "Linux"
+  },
+  {
+    "url": "https://planet.debian.org/rss20.xml",
+    "title": "Planet Debian",
+    "site": "https://planet.debian.org/",
+    "topic": "Linux"
+  },
+  {
+    "url": "https://www.rapidreviewsuk.com/feed/",
+    "title": "Rapid Reviews UK",
+    "site": "https://www.rapidreviewsuk.com/",
+    "topic": "Gaming, Reviews"
+  },
+  {
+    "url": "https://www.rockpapershotgun.com/feed",
+    "title": "Rock Paper Shotgun",
+    "site": "https://www.rockpapershotgun.com/",
+    "topic": "Gaming, PC gaming"
+  },
+  {
+    "url": "https://blog.sciencemuseum.org.uk/feed/",
+    "title": "Science Museum Blog",
+    "site": "https://blog.sciencemuseum.org.uk/",
+    "topic": "Science, Museums, London"
+  },
+  {
+    "url": "https://spaceflightnow.com/feed/",
+    "title": "Spaceflight Now",
+    "site": "https://spaceflightnow.com/",
+    "topic": "Space, Science"
+  },
+  {
+    "url": "https://spacenews.com/feed/",
+    "title": "SpaceNews",
+    "site": "https://spacenews.com/",
+    "topic": "Space, Science"
+  },
+  {
+    "url": "https://www.techadvisor.com/feed",
+    "title": "Tech Advisor",
+    "site": "https://www.techadvisor.com/",
+    "topic": "Technology, Computing"
+  },
+  {
+    "url": "https://www.theargus.co.uk/news/rss/",
+    "title": "The Argus",
+    "site": "https://www.theargus.co.uk/news/",
+    "topic": "Local news, Brighton, Sussex, United Kingdom"
+  },
+  {
+    "url": "https://www.theboltonnews.co.uk/news/rss/",
+    "title": "The Bolton News",
+    "site": "https://www.theboltonnews.co.uk/news/",
+    "topic": "Local news, Bolton, Greater Manchester, United Kingdom"
+  },
+  {
+    "url": "https://literaryconsultancy.co.uk/feed/",
+    "title": "The Literary Consultancy",
+    "site": "https://literaryconsultancy.co.uk/",
+    "topic": "Books, Literature, Writing"
+  },
+  {
+    "url": "https://www.portsmouth.co.uk/rss",
+    "title": "The News, Portsmouth",
+    "site": "https://www.portsmouth.co.uk/",
+    "topic": "Local news, Portsmouth, Hampshire, United Kingdom"
+  },
+  {
+    "url": "https://www.thenorthernecho.co.uk/news/rss/",
+    "title": "The Northern Echo",
+    "site": "https://www.thenorthernecho.co.uk/news/",
+    "topic": "Local news, North East England, United Kingdom"
+  },
+  {
+    "url": "https://www.theparisreview.org/blog/feed/",
+    "title": "The Paris Review",
+    "site": "https://www.theparisreview.org/blog/",
+    "topic": "Books, Literature, Culture"
+  },
+  {
+    "url": "https://www.yorkpress.co.uk/news/rss/",
+    "title": "The Press, York",
+    "site": "https://www.yorkpress.co.uk/news/",
+    "topic": "Local news, York, Yorkshire, United Kingdom"
+  },
+  {
+    "url": "https://publicdomainreview.org/rss.xml",
+    "title": "The Public Domain Review",
+    "site": "https://publicdomainreview.org/",
+    "topic": "Books, Literature, Arts, History"
+  },
+  {
+    "url": "https://www.thesixthaxis.com/feed/",
+    "title": "TheSixthAxis",
+    "site": "https://www.thesixthaxis.com/",
+    "topic": "Gaming, Console gaming"
+  },
+  {
+    "url": "https://www.tiger-computing.co.uk/feed/",
+    "title": "Tiger Computing",
+    "site": "https://www.tiger-computing.co.uk/blog/",
+    "topic": "Linux, Open source"
+  },
+  {
+    "url": "https://tinctureofmuseum.wordpress.com/feed/",
+    "title": "Tincture of Museum",
+    "site": "https://tinctureofmuseum.wordpress.com/",
+    "topic": "Museums, Arts, Accessibility"
+  },
+  {
+    "url": "https://www.vam.ac.uk/blog/feed",
+    "title": "V&A Blog",
+    "site": "https://www.vam.ac.uk/blog",
+    "topic": "Museums, Arts, Design, London"
+  },
+  {
+    "url": "https://www.walesonline.co.uk/news/?service=rss",
+    "title": "WalesOnline",
+    "site": "https://www.walesonline.co.uk/news/",
+    "topic": "Local news, Wales, United Kingdom"
+  }
+]

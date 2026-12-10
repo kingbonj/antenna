@@ -1,4 +1,4 @@
-"""Build the public Signals directory from public CC0 feed catalogs."""
+"""Build the Signals directory from CC0 catalogs and publisher feeds."""
 
 import argparse
 import concurrent.futures
@@ -10,18 +10,15 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 
-LINUX_FEEDS = (
-    ("LWN.net", "https://lwn.net/headlines/rss", "https://lwn.net/"),
-    ("Phoronix", "https://www.phoronix.com/rss.php", "https://www.phoronix.com/"),
-    ("OMG! Ubuntu!", "https://www.omgubuntu.co.uk/feed", "https://www.omgubuntu.co.uk/"),
-    ("Linux kernel releases", "https://www.kernel.org/feeds/kdist.xml", "https://www.kernel.org/"),
-    ("Planet Debian", "https://planet.debian.org/rss20.xml", "https://planet.debian.org/"),
-    ("Linux Mint blog", "https://blog.linuxmint.com/?feed=rss2", "https://blog.linuxmint.com/"),
-)
-
 DIRECTORY = Path("app/src/main/assets/signals_directory.json")
+PUBLISHER_FEEDS = Path(__file__).with_name("signals_publisher_feeds.json")
 DIRECTORY_LIMIT = 512 * 1024
 FEED_LIMIT = 3 * 1024 * 1024
+
+
+def directory_rows(path):
+    for feed in json.loads(path.read_text(encoding="utf-8")):
+        yield feed["url"], feed["title"], feed["site"], feed["topic"]
 
 
 def plenary_feeds(source):
@@ -85,8 +82,11 @@ def merge_feeds(entries, rows):
         )
         existing = entries.setdefault(key, candidate)
         if existing is not candidate:
-            if candidate["topic"] and candidate["topic"].casefold() not in existing["topic"].casefold().split(", "):
-                existing["topic"] = ", ".join(filter(None, (existing["topic"], candidate["topic"])))
+            topics = {topic.casefold(): topic for topic in existing["topic"].split(", ") if topic}
+            for topic in candidate["topic"].split(", "):
+                if topic:
+                    topics.setdefault(topic.casefold(), topic)
+            existing["topic"] = ", ".join(topics.values())
             if not existing["site"] and candidate["site"]:
                 existing["site"] = candidate["site"]
 
@@ -121,21 +121,22 @@ def active(entry):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("source", type=Path)
+    parser.add_argument("source", nargs="?", type=Path, help="Path to a checkout of the Plenary catalog")
     parser.add_argument("--streamsphere", type=Path, help="Path to a checkout of the StreamSphere catalog")
     parser.add_argument("--tidings", type=Path, help="Path to a checkout of the Tidings catalog")
     parser.add_argument("--extend", action="store_true", help="Keep published URLs and validate only new feeds")
     parser.add_argument("--validate", action="store_true")
     args = parser.parse_args()
+    if not args.extend and args.source is None:
+        parser.error("a Plenary checkout is required for a full rebuild")
+
     entries = {}
     if args.extend:
-        merge_feeds(entries, (
-            (feed["url"], feed["title"], feed["site"], feed["topic"])
-            for feed in json.loads(DIRECTORY.read_text(encoding="utf-8"))
-        ))
+        merge_feeds(entries, directory_rows(DIRECTORY))
     retained = len(entries)
-    merge_feeds(entries, ((url, title, site, "Linux") for title, url, site in LINUX_FEEDS))
-    merge_feeds(entries, plenary_feeds(args.source))
+    merge_feeds(entries, directory_rows(PUBLISHER_FEEDS))
+    if args.source:
+        merge_feeds(entries, plenary_feeds(args.source))
     if args.streamsphere:
         merge_feeds(entries, streamsphere_feeds(args.streamsphere))
     if args.tidings:

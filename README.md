@@ -84,9 +84,9 @@ Choose **Watch a web page** in the Feeds overflow menu, enter the public URL and
 
 Use **Manage** next to **All feeds** to edit a followed feed or remove several at once. Feed settings cover check interval, alerts and automatic removal after a specified number of days. **Settings → Signals** has a default lifetime for new feeds. When a feed is removed, downloaded articles stay in **Saved articles**. RSS alerts appear on the Settings bell and in the **New RSS articles** Android channel. Articles with similar headlines can show related coverage, and edited articles can show their previous version.
 
-The directory combines feed names, topics and public subscription links from three CC0 catalogs. Antenna fetches articles from the feed you follow. [Plenary](https://github.com/plenaryapp/awesome-rss-feeds) · [StreamSphere](https://github.com/Martinviv/rss-sources) · [Tidings RSS](https://github.com/fuxiaoai/tidings-rss)
+The directory combines feed names, topics and public subscription links from three CC0 catalogs. It also includes individually checked publisher feeds. Feedspot's public lists help identify publishers, and Antenna uses their own RSS or Atom URLs. [Plenary](https://github.com/plenaryapp/awesome-rss-feeds) · [StreamSphere](https://github.com/Martinviv/rss-sources) · [Tidings RSS](https://github.com/fuxiaoai/tidings-rss) · [Feedspot public directory](https://rss.feedspot.com/)
 
-To rebuild the directory, clone the three source catalogs and run the following from the Antenna checkout with the paths to those clones. The validator checks for a readable feed with at least one item. Add `--extend` to retain existing URLs and validate only new ones.
+To rebuild the directory, clone the three source catalogs and run the following from the Antenna checkout with the paths to those clones. The validator checks for a readable feed with at least one item. Add `--extend` to retain existing URLs and validate only new ones. To add entries from [the publisher list](tools/signals_publisher_feeds.json) alone, run `python tools/update_signals_directory.py --extend --validate`.
 
 ```sh
 python tools/update_signals_directory.py <plenary-path> --streamsphere <streamsphere-path> --tidings <tidings-path> --validate
