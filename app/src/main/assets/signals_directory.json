@@ -138,6 +138,12 @@
     "topic": "Personal Blogs"
   },
   {
+    "url": "https://abbynews.com/feed/",
+    "title": "Abbotsford News",
+    "site": "https://abbynews.com",
+    "topic": "Canada, News, British Columbia, Local news"
+  },
+  {
     "url": "https://www.abc.net.au/news/feed/1948/rss.xml",
     "title": "ABC News",
     "site": "",
@@ -160,6 +166,18 @@
     "title": "Active Wild",
     "site": "",
     "topic": "Animal & Wildlife"
+  },
+  {
+    "url": "https://adaderana.lk/rss.xml",
+    "title": "Ada Derana English",
+    "site": "https://www.adaderana.lk",
+    "topic": "Sri Lanka, News"
+  },
+  {
+    "url": "https://blog.adafruit.com/feed/",
+    "title": "Adafruit Industries",
+    "site": "https://blog.adafruit.com",
+    "topic": "Technology, Electronics, United States, Makers"
   },
   {
     "url": "https://blog.liua.us.ci/rss.xml",
@@ -196,6 +214,18 @@
     "title": "Afford Anything®",
     "site": "",
     "topic": "Personal finance"
+  },
+  {
+    "url": "https://africaeconews.co.ke/feed/",
+    "title": "Africa Eco News",
+    "site": "https://africaeconews.co.ke",
+    "topic": "Africa, News, Kenya, Environment"
+  },
+  {
+    "url": "https://www.africanews.com/feed/rss",
+    "title": "Africanews English",
+    "site": "https://www.africanews.com",
+    "topic": "Africa, News"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL5YbN5WLFD8dLIegT5QAbA",
@@ -282,6 +312,24 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://alphasoutheastasia.com/feed/",
+    "title": "Alpha Southeast Asia",
+    "site": "https://alphasoutheastasia.com",
+    "topic": "Southeast Asia, Finance, Business"
+  },
+  {
+    "url": "https://www.altnews.in/feed/",
+    "title": "Alt News India",
+    "site": "https://www.altnews.in",
+    "topic": "India, News, Fact checking"
+  },
+  {
+    "url": "https://www.altpress.com/feed/",
+    "title": "Alternative Press",
+    "site": "https://www.altpress.com",
+    "topic": "Music, United States, Alternative music"
+  },
+  {
     "url": "https://www.amazon.science/index.rss",
     "title": "Amazon Science",
     "site": "https://www.amazon.science/",
@@ -292,6 +340,12 @@
     "title": "Amiya的书桌",
     "site": "https://blog.sayori.org/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://www.anphoblacht.com/feed/",
+    "title": "An Phoblacht",
+    "site": "https://www.anphoblacht.com",
+    "topic": "Ireland, News, Politics"
   },
   {
     "url": "https://www.relay.fm/analogue/feed",
@@ -408,6 +462,12 @@
     "topic": "Apple, Engineering & Technology"
   },
   {
+    "url": "https://aquariumdrunkard.com/feed/",
+    "title": "Aquarium Drunkard",
+    "site": "https://aquariumdrunkard.com",
+    "topic": "Music, United States, Independent music"
+  },
+  {
     "url": "https://www.arcadeattack.co.uk/feed/",
     "title": "Arcade Attack",
     "site": "https://www.arcadeattack.co.uk/",
@@ -432,6 +492,12 @@
     "topic": "Architecture"
   },
   {
+    "url": "https://www.architecturalrecord.com/rss/articles",
+    "title": "Architectural Record",
+    "site": "https://www.architecturalrecord.com",
+    "topic": "Design, Architecture, United States"
+  },
+  {
     "url": "https://www.designboom.com/architecture/feed/",
     "title": "architecture archives | designboom | architecture & design magazine",
     "site": "",
@@ -442,6 +508,12 @@
     "title": "Architecture news and projects | Dezeen",
     "site": "",
     "topic": "Architecture"
+  },
+  {
+    "url": "https://architizer.com/blog/feed/",
+    "title": "Architizer",
+    "site": "https://architizer.com/blog/",
+    "topic": "Design, Architecture"
   },
   {
     "url": "https://github.blog/changelog/feed/",
@@ -480,6 +552,12 @@
     "topic": "Artificial Intelligence"
   },
   {
+    "url": "https://arynews.tv/feed",
+    "title": "ARY News English",
+    "site": "https://arynews.tv",
+    "topic": "Pakistan, News"
+  },
+  {
     "url": "https://hnrss.org/ask",
     "title": "Ask HN",
     "site": "https://news.ycombinator.com/ask",
@@ -490,6 +568,12 @@
     "title": "Atlas Obscura - Latest Articles and Places",
     "site": "",
     "topic": "Travel"
+  },
+  {
+    "url": "https://www.audubon.org/rss.xml",
+    "title": "Audubon",
+    "site": "https://www.audubon.org",
+    "topic": "Environment, Climate, United States, Birds, Conservation"
   },
   {
     "url": "https://augmentedcode.io/feed/",
@@ -532,6 +616,18 @@
     "title": "Axios",
     "site": "",
     "topic": "South Africa"
+  },
+  {
+    "url": "https://balkaninsight.com/feed/",
+    "title": "Balkan Insight",
+    "site": "https://balkaninsight.com",
+    "topic": "Europe, News, Balkans"
+  },
+  {
+    "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+    "title": "Bank of Japan",
+    "site": "https://www.boj.or.jp/en/",
+    "topic": "Japan, 日本, News, Economics, Banking"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwmZiChSryoWQCZMIQezgTg",
@@ -636,10 +732,22 @@
     "topic": "Programming"
   },
   {
+    "url": "https://www.bicycling.com/rss/all.xml",
+    "title": "Bicycling",
+    "site": "https://www.bicycling.com",
+    "topic": "Sport, Cycling, United States"
+  },
+  {
     "url": "https://www.bikeexif.com/feed",
     "title": "BikeEXIF",
     "site": "",
     "topic": "Cars"
+  },
+  {
+    "url": "https://bikerumor.com/feed/",
+    "title": "Bikerumor",
+    "site": "https://bikerumor.com",
+    "topic": "Sport, Cycling"
   },
   {
     "url": "https://www.billboard.com/feed/",
@@ -682,6 +790,12 @@
     "title": "Blind Android Users Podcast",
     "site": "",
     "topic": "Android"
+  },
+  {
+    "url": "https://weeklyblitz.net/feed/",
+    "title": "BLiTZ",
+    "site": "https://weeklyblitz.net",
+    "topic": "Bangladesh, News"
   },
   {
     "url": "https://www.decor8blog.com/blog?format=rss",
@@ -762,6 +876,12 @@
     "topic": "UI / UX"
   },
   {
+    "url": "https://boxing-social.com/feed/",
+    "title": "Boxing Social",
+    "site": "https://boxing-social.com",
+    "topic": "Sport, Boxing"
+  },
+  {
     "url": "http://www.brasilwire.com/feed/",
     "title": "Brasil Wire",
     "site": "",
@@ -786,6 +906,12 @@
     "topic": "Australia"
   },
   {
+    "url": "https://www.brooklynvegan.com/feed/",
+    "title": "BrooklynVegan",
+    "site": "https://www.brooklynvegan.com",
+    "topic": "Music, United States, Indie music"
+  },
+  {
     "url": "https://swiftrocks.com/rss.xml",
     "title": "Bruno Rocha",
     "site": "",
@@ -802,6 +928,18 @@
     "title": "Budgets Are Sexy",
     "site": "",
     "topic": "Personal finance"
+  },
+  {
+    "url": "https://buenosairesherald.com/feed",
+    "title": "Buenos Aires Herald",
+    "site": "https://buenosairesherald.com",
+    "topic": "Argentina, Español, News, English"
+  },
+  {
+    "url": "https://www.businessdailyafrica.com/bd/rss.xml",
+    "title": "Business Daily Africa",
+    "site": "https://www.businessdailyafrica.com",
+    "topic": "Kenya, News, Business"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?user=businessinsider",
@@ -822,6 +960,18 @@
     "topic": "Australia"
   },
   {
+    "url": "https://www.businessnewsaustralia.com/rss.xml",
+    "title": "Business News Australia",
+    "site": "https://www.businessnewsaustralia.com",
+    "topic": "Australia, News, Business"
+  },
+  {
+    "url": "https://www.businesskorea.co.kr/rss/gns_S1N2.xml",
+    "title": "BusinessKorea",
+    "site": "https://www.businesskorea.co.kr",
+    "topic": "South Korea, 한국, News, Business"
+  },
+  {
     "url": "https://www.bworldonline.com/feed/",
     "title": "BusinessWorld",
     "site": "",
@@ -840,10 +990,28 @@
     "topic": "Personal Blogs"
   },
   {
+    "url": "https://calgarysun.com/feed",
+    "title": "Calgary Sun",
+    "site": "https://calgarysun.com",
+    "topic": "Canada, News, Alberta"
+  },
+  {
+    "url": "https://campbellrivermirror.com/feed/",
+    "title": "Campbell River Mirror",
+    "site": "https://campbellrivermirror.com",
+    "topic": "Canada, News, British Columbia, Local news"
+  },
+  {
     "url": "http://feeds.feedburner.com/cantbowlcantthrow",
     "title": "Can't Bowl Can't Throw Cricket Show",
     "site": "",
     "topic": "Cricket"
+  },
+  {
+    "url": "https://www.canarymedia.com/rss.rss",
+    "title": "Canary Media",
+    "site": "https://www.canarymedia.com",
+    "topic": "Energy, Environment, United States, Climate"
   },
   {
     "url": "https://www.canonrumors.com/feed/",
@@ -870,6 +1038,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.caughtoffside.com/feed/",
+    "title": "CaughtOffside",
+    "site": "https://www.caughtoffside.com",
+    "topic": "Sport, Football, United Kingdom"
+  },
+  {
     "url": "https://www.cbc.ca/cmlink/rss-topstories",
     "title": "CBC | Top Stories News",
     "site": "",
@@ -880,6 +1054,12 @@
     "title": "Centsational Style",
     "site": "",
     "topic": "DIY"
+  },
+  {
+    "url": "https://chargedevs.com/feed/",
+    "title": "Charged EVs",
+    "site": "https://chargedevs.com",
+    "topic": "Energy, Environment, Electric vehicles"
   },
   {
     "url": "https://chegva.com/feed/",
@@ -954,6 +1134,12 @@
     "topic": "Android Development"
   },
   {
+    "url": "https://www.circuitbasics.com/feed/",
+    "title": "Circuit Basics",
+    "site": "https://www.circuitbasics.com",
+    "topic": "Technology, Electronics, Makers"
+  },
+  {
     "url": "https://www.cisa.gov/news.xml",
     "title": "CISA",
     "site": "https://www.cisa.gov/news-events",
@@ -966,6 +1152,18 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://clean-coalition.org/feed/",
+    "title": "Clean Coalition",
+    "site": "https://clean-coalition.org",
+    "topic": "Energy, Environment, United States, Solar power"
+  },
+  {
+    "url": "https://cleantechnica.com/feed/",
+    "title": "CleanTechnica",
+    "site": "https://cleantechnica.com",
+    "topic": "Energy, Environment, Electric vehicles"
+  },
+  {
     "url": "https://www.relay.fm/clockwise/feed",
     "title": "Clockwise",
     "site": "",
@@ -976,6 +1174,12 @@
     "title": "Cloud Blog",
     "site": "https://cloud.google.com/blog/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936",
+    "title": "CNA Singapore",
+    "site": "https://www.channelnewsasia.com/singapore",
+    "topic": "Singapore, News"
   },
   {
     "url": "https://www.cnet.com/rss/news/",
@@ -1032,6 +1236,12 @@
     "topic": "News"
   },
   {
+    "url": "https://www.cnx-software.com/feed/",
+    "title": "CNX Software",
+    "site": "https://www.cnx-software.com",
+    "topic": "Technology, Electronics, Embedded Linux, Thailand"
+  },
+  {
     "url": "http://feeds.codenewbie.org/cnpodcast.xml",
     "title": "CodeNewbie",
     "site": "",
@@ -1056,6 +1266,12 @@
     "topic": "News"
   },
   {
+    "url": "https://colombiareports.com/feed/",
+    "title": "Colombia Reports",
+    "site": "https://colombiareports.com",
+    "topic": "Latin America, News, Colombia, English"
+  },
+  {
     "url": "https://www.comingsoon.net/feed",
     "title": "ComingSoon.net – Movie Trailers, TV & Streaming News, and More",
     "site": "",
@@ -1072,6 +1288,12 @@
     "title": "Conge",
     "site": "https://conge.livingwithfcs.org/",
     "topic": "Personal Blogs"
+  },
+  {
+    "url": "https://www.connachttribune.ie/rss",
+    "title": "Connacht Tribune",
+    "site": "https://connachttribune.ie",
+    "topic": "Ireland, News, Galway, Local news"
   },
   {
     "url": "http://consequenceofsound.net/feed",
@@ -1092,6 +1314,18 @@
     "topic": "Environment"
   },
   {
+    "url": "https://cookieandkate.com/feed/",
+    "title": "Cookie and Kate",
+    "site": "https://cookieandkate.com",
+    "topic": "Food, Recipes, Vegetarian"
+  },
+  {
+    "url": "https://www.corearchitects.com/feed/",
+    "title": "CORE Architects",
+    "site": "https://www.corearchitects.com",
+    "topic": "Design, Architecture, Canada"
+  },
+  {
     "url": "http://feeds.feedburner.com/core77/blog",
     "title": "Core77",
     "site": "",
@@ -1110,10 +1344,28 @@
     "topic": "Funny"
   },
   {
+    "url": "https://www.creativeboom.com/feed/",
+    "title": "Creative Boom",
+    "site": "https://www.creativeboom.com",
+    "topic": "Design, Architecture, United Kingdom, Graphic design"
+  },
+  {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSRQXk5yErn4e14vN76upOw",
     "title": "Cricbuzz",
     "site": "",
     "topic": "Cricket"
+  },
+  {
+    "url": "https://cricketaddictor.com/feed/",
+    "title": "Cricket Addictor",
+    "site": "https://cricketaddictor.com",
+    "topic": "Sport, Cricket, India"
+  },
+  {
+    "url": "https://cricketireland.ie/feed/",
+    "title": "Cricket Ireland",
+    "site": "https://cricketireland.ie",
+    "topic": "Ireland, News, Sport, Cricket"
   },
   {
     "url": "http://www.espncricinfo.com/rss/content/story/feeds/0.xml",
@@ -1134,6 +1386,12 @@
     "topic": "Cricket"
   },
   {
+    "url": "https://crickettimes.com/category/ipl/feed/",
+    "title": "Cricket Times IPL",
+    "site": "https://crickettimes.com/category/ipl/",
+    "topic": "Sport, Cricket, India"
+  },
+  {
     "url": "https://www.theguardian.com/sport/cricket/rss",
     "title": "Cricket | The Guardian",
     "site": "",
@@ -1150,6 +1408,12 @@
     "title": "cricket.com.au",
     "site": "",
     "topic": "Cricket"
+  },
+  {
+    "url": "https://www.crictracker.com/feed/",
+    "title": "CricTracker",
+    "site": "https://www.crictracker.com",
+    "topic": "Sport, Cricket, India"
   },
   {
     "url": "https://feeds.feedburner.com/com/rCTl",
@@ -1242,10 +1506,46 @@
     "topic": "Cyber security"
   },
   {
+    "url": "https://www.cyclingweekly.com/feeds.xml",
+    "title": "Cycling Weekly",
+    "site": "https://www.cyclingweekly.com",
+    "topic": "Sport, Cycling, United Kingdom"
+  },
+  {
+    "url": "https://www.cyclingabout.com/feed/",
+    "title": "CYCLINGABOUT",
+    "site": "https://www.cyclingabout.com",
+    "topic": "Sport, Cycling, Australia, Cycle touring"
+  },
+  {
+    "url": "https://www.cyclingnews.com/feeds.xml",
+    "title": "Cyclingnews",
+    "site": "https://www.cyclingnews.com",
+    "topic": "Sport, Cycling, Road cycling"
+  },
+  {
     "url": "https://www.dailymaverick.co.za/dmrss/",
     "title": "Daily Maverick",
     "site": "",
     "topic": "South Africa"
+  },
+  {
+    "url": "https://dailynewsegypt.com/feed/",
+    "title": "Daily News Egypt",
+    "site": "https://www.dailynewsegypt.com",
+    "topic": "Middle East, News, Egypt"
+  },
+  {
+    "url": "https://dailynews.lk/feed/",
+    "title": "Daily News Sri Lanka",
+    "site": "https://www.dailynews.lk",
+    "topic": "Sri Lanka, News"
+  },
+  {
+    "url": "https://dailynigerian.com/feed/",
+    "title": "Daily Nigerian",
+    "site": "https://dailynigerian.com",
+    "topic": "Nigeria, News"
   },
   {
     "url": "https://dailypost.ng/feed",
@@ -1320,6 +1620,12 @@
     "topic": "Web Development"
   },
   {
+    "url": "https://www.dawn.com/feeds/home/",
+    "title": "Dawn",
+    "site": "https://www.dawn.com",
+    "topic": "Pakistan, News"
+  },
+  {
     "url": "https://daolanx.me/zh/rss.xml",
     "title": "Dax 的博客",
     "site": "https://daolanx.me/",
@@ -1354,6 +1660,12 @@
     "title": "Deccan Chronicle - Latest India news | Breaking news | Hyderabad News | World news | Business news | Politics | Technology news",
     "site": "",
     "topic": "India"
+  },
+  {
+    "url": "https://www.deccanherald.com/stories.rss",
+    "title": "Deccan Herald",
+    "site": "https://www.deccanherald.com",
+    "topic": "India, News"
   },
   {
     "url": "https://deeprouter.org/rss/feed.xml",
@@ -1392,6 +1704,12 @@
     "topic": "Interior design"
   },
   {
+    "url": "https://design-milk.com/feed/",
+    "title": "Design Milk",
+    "site": "https://design-milk.com",
+    "topic": "Design, Architecture"
+  },
+  {
     "url": "https://design-milk.com/category/architecture/feed/",
     "title": "Design MilkArchitecture, Architectural Designs, and House Designs | Design Milk",
     "site": "",
@@ -1402,6 +1720,18 @@
     "title": "Design MilkInterior Design Ideas for Your Modern Home | Design Milk",
     "site": "",
     "topic": "Interior design"
+  },
+  {
+    "url": "https://designshack.net/feed/",
+    "title": "Design Shack",
+    "site": "https://designshack.net",
+    "topic": "Design, Architecture, Web design"
+  },
+  {
+    "url": "https://www.designboom.com/feed/",
+    "title": "designboom",
+    "site": "https://www.designboom.com",
+    "topic": "Design, Architecture, Italy"
   },
   {
     "url": "https://rss.dw.com/rdf/rss-en-all",
@@ -1416,10 +1746,22 @@
     "topic": "Programming"
   },
   {
+    "url": "https://www.dezeen.com/feed/",
+    "title": "Dezeen",
+    "site": "https://www.dezeen.com",
+    "topic": "Design, Architecture, United Kingdom"
+  },
+  {
     "url": "https://dgideas.net/feed/",
     "title": "DGideas' Blog",
     "site": "https://dgideas.net",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://www.dhakatribune.com/feed/",
+    "title": "Dhaka Tribune",
+    "site": "https://www.dhakatribune.com",
+    "topic": "Bangladesh, News"
   },
   {
     "url": "https://feeds.feedburner.com/DigitalPhotographySchool",
@@ -1446,6 +1788,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.donegaldaily.com/feed",
+    "title": "Donegal Daily",
+    "site": "https://www.donegaldaily.com",
+    "topic": "Ireland, News, Donegal, Local news"
+  },
+  {
     "url": "https://dorck.cn/feed.xml",
     "title": "Dorck's Blog",
     "site": "https://dorck.cn/",
@@ -1470,6 +1818,12 @@
     "topic": "Android Development"
   },
   {
+    "url": "https://www.dutchnews.nl/feed/",
+    "title": "DutchNews.nl",
+    "site": "https://www.dutchnews.nl",
+    "topic": "Netherlands, News, English"
+  },
+  {
     "url": "http://www.dvb.no/feed",
     "title": "DVB Multimedia Group",
     "site": "",
@@ -1492,6 +1846,18 @@
     "title": "Earth Learning Idea",
     "site": "https://earthlearningidea.blogspot.com/",
     "topic": "Science, Earth science, Education"
+  },
+  {
+    "url": "https://earth911.com/feed/",
+    "title": "Earth911",
+    "site": "https://earth911.com",
+    "topic": "Environment, Climate, Waste, Recycling"
+  },
+  {
+    "url": "https://eatbook.sg/feed/",
+    "title": "Eatbook Singapore",
+    "site": "https://eatbook.sg",
+    "topic": "Singapore, Food, Dining"
   },
   {
     "url": "https://economictimes.indiatimes.com/rssfeedsdefault.cms",
@@ -1542,10 +1908,46 @@
     "topic": "Spain"
   },
   {
+    "url": "https://www.eleccircuit.com/feed/",
+    "title": "ElecCircuit",
+    "site": "https://www.eleccircuit.com",
+    "topic": "Technology, Electronics, Makers"
+  },
+  {
+    "url": "https://electrek.co/feed/",
+    "title": "Electrek",
+    "site": "https://electrek.co",
+    "topic": "Energy, Environment, Electric vehicles"
+  },
+  {
     "url": "https://electricliterature.com/feed/",
     "title": "Electric Literature",
     "site": "https://electricliterature.com/",
     "topic": "Books, Literature, Fiction"
+  },
+  {
+    "url": "https://www.electrive.com/feed/",
+    "title": "electrive",
+    "site": "https://www.electrive.com",
+    "topic": "Energy, Environment, Germany, Electric vehicles"
+  },
+  {
+    "url": "https://electronics-sourcing.com/feed/",
+    "title": "Electronics Sourcing",
+    "site": "https://electronics-sourcing.com",
+    "topic": "Technology, Electronics, Hardware"
+  },
+  {
+    "url": "https://www.electronicsweekly.com/feed/",
+    "title": "Electronics Weekly",
+    "site": "https://www.electronicsweekly.com",
+    "topic": "Technology, Electronics, United Kingdom"
+  },
+  {
+    "url": "https://www.electronics-lab.com/feed/",
+    "title": "Electronics-Lab",
+    "site": "https://www.electronics-lab.com",
+    "topic": "Technology, Electronics, Makers, Greece"
   },
   {
     "url": "https://elifesciences.org/rss/recent.xml",
@@ -1558,6 +1960,24 @@
     "title": "ElNorte",
     "site": "",
     "topic": "Mexico"
+  },
+  {
+    "url": "https://www.energetica-india.net/rss.xml",
+    "title": "Energetica India",
+    "site": "https://www.energetica-india.net",
+    "topic": "Energy, Environment, India"
+  },
+  {
+    "url": "https://energybangla.com/feed/",
+    "title": "Energy Bangla",
+    "site": "https://energybangla.com",
+    "topic": "Bangladesh, News, Energy"
+  },
+  {
+    "url": "https://www.energy-storage.news/feed/",
+    "title": "Energy Storage News",
+    "site": "https://www.energy-storage.news",
+    "topic": "Energy, Environment, Energy storage"
   },
   {
     "url": "https://www.engadget.com/rss.xml",
@@ -1614,10 +2034,22 @@
     "topic": "Environment"
   },
   {
+    "url": "https://envirotecmagazine.com/feed/",
+    "title": "Envirotec",
+    "site": "https://envirotecmagazine.com",
+    "topic": "Environment, Climate, United Kingdom, Engineering"
+  },
+  {
     "url": "https://feeds.simplecast.com/lKmQDG9R",
     "title": "Epicenter - Learn about Crypto, Blockchain, Ethereum, Bitcoin and Distributed Technologies",
     "site": "",
     "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://equalentry.com/feed.xml",
+    "title": "Equal Entry",
+    "site": "https://equalentry.com",
+    "topic": "Technology, Accessibility, United States"
   },
   {
     "url": "https://wsdjeg.net/feed.xml",
@@ -1668,6 +2100,12 @@
     "topic": "Programming, Engineering & Technology"
   },
   {
+    "url": "https://euobserver.com/feed/",
+    "title": "EUobserver",
+    "site": "https://euobserver.com",
+    "topic": "Europe, News, European Union, Belgium"
+  },
+  {
     "url": "https://www.euroweeklynews.com/feed/",
     "title": "Euro Weekly News Spain",
     "site": "",
@@ -1678,6 +2116,18 @@
     "title": "Eurogamer.net Latest Articles Feed",
     "site": "",
     "topic": "Gaming"
+  },
+  {
+    "url": "https://euromaidanpress.com/feed/",
+    "title": "Euromaidan Press",
+    "site": "https://euromaidanpress.com",
+    "topic": "Europe, News, Ukraine"
+  },
+  {
+    "url": "https://www.euronews.com/rss?level=theme&name=news",
+    "title": "Euronews English",
+    "site": "https://www.euronews.com",
+    "topic": "Europe, News, European Union, France"
   },
   {
     "url": "https://evan.xin/feed",
@@ -1698,6 +2148,12 @@
     "topic": "Theatre, Arts, Reviews, London"
   },
   {
+    "url": "https://www.expats.cz/czech-news/rss-feed",
+    "title": "Expats.cz",
+    "site": "https://www.expats.cz",
+    "topic": "Europe, News, Czechia"
+  },
+  {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSyg9cb3Iq-NtlbxqNB9wGw",
     "title": "Explore Oceans",
     "site": "",
@@ -1708,6 +2164,12 @@
     "title": "Explosm.net",
     "site": "",
     "topic": "Funny"
+  },
+  {
+    "url": "https://www.factmag.com/feed/",
+    "title": "FACT Magazine",
+    "site": "https://www.factmag.com",
+    "topic": "Music, United Kingdom, Electronic music"
   },
   {
     "url": "http://feeds.feedburner.com/failblog",
@@ -1738,6 +2200,12 @@
     "title": "Fashionista Full",
     "site": "",
     "topic": "Beauty"
+  },
+  {
+    "url": "https://www.federalbaseball.com/rss/index.xml",
+    "title": "Federal Baseball",
+    "site": "https://www.federalbaseball.com",
+    "topic": "Sport, United States, Baseball"
   },
   {
     "url": "https://www.feifun.cn/feed.xml",
@@ -1872,6 +2340,12 @@
     "topic": "France"
   },
   {
+    "url": "https://cms.freemalaysiatoday.com/category/nation/feed",
+    "title": "Free Malaysia Today",
+    "site": "https://www.freemalaysiatoday.com",
+    "topic": "Southeast Asia, Malaysia, News"
+  },
+  {
     "url": "https://www.freepressjournal.in/stories.rss",
     "title": "Free Press Journal",
     "site": "",
@@ -1980,10 +2454,22 @@
     "topic": "Poland"
   },
   {
+    "url": "https://gcn.ie/feed/",
+    "title": "GCN Ireland",
+    "site": "https://gcn.ie",
+    "topic": "Ireland, News, LGBTQ+, Culture"
+  },
+  {
     "url": "https://blog.gentlelucky.com/zh/index.xml",
     "title": "GentleLucky",
     "site": "https://blog.gentlelucky.com/zh/",
     "topic": "Personal Blogs"
+  },
+  {
+    "url": "https://www.gimmesomeoven.com/feed/",
+    "title": "Gimme Some Oven",
+    "site": "https://www.gimmesomeoven.com",
+    "topic": "Food, Recipes"
   },
   {
     "url": "https://blog.giserlab.cn/feed.xml",
@@ -2082,16 +2568,40 @@
     "topic": "Programming"
   },
   {
+    "url": "https://greekreporter.com/feed/",
+    "title": "Greek Reporter",
+    "site": "https://greekreporter.com",
+    "topic": "Europe, News, Greece"
+  },
+  {
     "url": "https://greenkitchenstories.com/feed/",
     "title": "Green Kitchen Stories",
     "site": "",
     "topic": "Food"
   },
   {
+    "url": "https://www.greenpeace.org/canada/en/feed/",
+    "title": "Greenpeace Canada",
+    "site": "https://www.greenpeace.org/canada/en/",
+    "topic": "Environment, Climate, Canada"
+  },
+  {
+    "url": "https://grist.org/feed/",
+    "title": "Grist",
+    "site": "https://grist.org",
+    "topic": "Environment, Climate"
+  },
+  {
     "url": "https://www.gsmarena.com/rss-news-reviews.php3",
     "title": "GSMArena.com - Latest articles",
     "site": "",
     "topic": "Android"
+  },
+  {
+    "url": "https://hackaday.com/category/arduino-hacks/feed/",
+    "title": "Hackaday Arduino Hacks",
+    "site": "https://hackaday.com/category/arduino-hacks/",
+    "topic": "Technology, Electronics, Arduino, Makers"
   },
   {
     "url": "https://news.ycombinator.com/rss",
@@ -2128,6 +2638,12 @@
     "title": "Haku",
     "site": "https://re.karlbaey.top/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://www.halfbakedharvest.com/feed/",
+    "title": "Half Baked Harvest",
+    "site": "https://www.halfbakedharvest.com",
+    "topic": "Food, Recipes"
   },
   {
     "url": "https://handstandsam.com/feed/",
@@ -2202,6 +2718,12 @@
     "topic": "History"
   },
   {
+    "url": "https://homefortheharvest.com/feed/",
+    "title": "Home for the Harvest",
+    "site": "https://www.homefortheharvest.com",
+    "topic": "Gardening, Canada"
+  },
+  {
     "url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
     "title": "Home Page",
     "site": "",
@@ -2212,6 +2734,12 @@
     "title": "Home | Mail Online",
     "site": "",
     "topic": "United Kingdom"
+  },
+  {
+    "url": "https://honestcooking.com/feed/",
+    "title": "Honest Cooking",
+    "site": "https://honestcooking.com",
+    "topic": "Food, Recipes"
   },
   {
     "url": "https://www.hongkongfp.com/feed/",
@@ -2226,10 +2754,22 @@
     "topic": "Hong Kong SAR China"
   },
   {
+    "url": "https://hopeforgirlsandwomen.org/feed/",
+    "title": "Hope for Women and Girls Tanzania",
+    "site": "https://hopeforgirlsandwomen.org",
+    "topic": "East Africa, News, Tanzania, Community"
+  },
+  {
     "url": "https://www.howsweeteats.com/feed/",
     "title": "How Sweet Eats",
     "site": "",
     "topic": "Food"
+  },
+  {
+    "url": "https://www.howwemadeitinafrica.com/feed",
+    "title": "How we made it in Africa",
+    "site": "https://www.howwemadeitinafrica.com",
+    "topic": "Africa, News, Business"
   },
   {
     "url": "https://www.howtogeek.com/feed/",
@@ -2268,6 +2808,12 @@
     "topic": "Artificial Intelligence"
   },
   {
+    "url": "https://www.hydrogenfuelnews.com/feed/",
+    "title": "Hydrogen Fuel News",
+    "site": "https://www.hydrogenfuelnews.com",
+    "topic": "Energy, Environment, Hydrogen"
+  },
+  {
     "url": "http://feeds.feedburner.com/icanhascheezburger",
     "title": "I Can Has Cheezburger?",
     "site": "",
@@ -2278,6 +2824,12 @@
     "title": "I'm OWenT",
     "site": "https://owent.net/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://icehockeyuk.co.uk/feed/",
+    "title": "Ice Hockey UK",
+    "site": "https://www.icehockeyuk.co.uk",
+    "topic": "Sport, United Kingdom, Ice hockey"
   },
   {
     "url": "https://icodex.me/atom.xml",
@@ -2490,10 +3042,34 @@
     "topic": "South Africa"
   },
   {
+    "url": "https://www.irish-boxing.com/feed/",
+    "title": "Irish Boxing",
+    "site": "https://www.irish-boxing.com",
+    "topic": "Ireland, News, Sport, Boxing"
+  },
+  {
+    "url": "https://www.irishexaminer.com/feed/35-top_news.xml",
+    "title": "Irish Examiner",
+    "site": "https://www.irishexaminer.com",
+    "topic": "Ireland, News"
+  },
+  {
+    "url": "https://irishgardenplantsociety.com/feed",
+    "title": "Irish Garden Plant Society",
+    "site": "https://irishgardenplantsociety.com",
+    "topic": "Gardening, Ireland"
+  },
+  {
     "url": "https://www.irishmirror.ie/?service=rss",
     "title": "Irish Mirror - Home",
     "site": "",
     "topic": "Ireland"
+  },
+  {
+    "url": "https://irishtechnews.ie/feed/",
+    "title": "Irish Tech News",
+    "site": "https://irishtechnews.ie",
+    "topic": "Ireland, News, Technology"
   },
   {
     "url": "https://feeds.feedburner.com/IrishCentral",
@@ -2578,6 +3154,12 @@
     "title": "Jame",
     "site": "https://jame.work/",
     "topic": "Personal Blogs"
+  },
+  {
+    "url": "https://japan-forward.com/feed/",
+    "title": "JAPAN Forward",
+    "site": "https://japan-forward.com",
+    "topic": "Japan, 日本, News, English"
   },
   {
     "url": "https://www.japantimes.co.jp/feed/",
@@ -2670,16 +3252,46 @@
     "topic": "Personal Blogs"
   },
   {
+    "url": "https://k24.digital/feed",
+    "title": "K24 Digital",
+    "site": "https://www.k24.digital",
+    "topic": "Kenya, News"
+  },
+  {
     "url": "https://kaix.in/feed/",
     "title": "KAIX.IN",
     "site": "https://kaix.in/",
     "topic": "Culture & Ideas"
   },
   {
+    "url": "https://kalynskitchen.com/feed/",
+    "title": "Kalyn's Kitchen",
+    "site": "https://kalynskitchen.com",
+    "topic": "Food, Recipes"
+  },
+  {
+    "url": "https://www.kawalingpinoy.com/feed/",
+    "title": "Kawaling Pinoy",
+    "site": "https://www.kawalingpinoy.com",
+    "topic": "Philippines, News, Food, Recipes"
+  },
+  {
     "url": "https://keggin.tech/rss.xml",
     "title": "keggin's blog",
     "site": "https://keggin.tech",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://kelownacapnews.com/feed/",
+    "title": "Kelowna Capital News",
+    "site": "https://kelownacapnews.com",
+    "topic": "Canada, News, British Columbia, Local news"
+  },
+  {
+    "url": "https://www.kenyans.co.ke/feeds/news",
+    "title": "Kenyans.co.ke",
+    "site": "https://www.kenyans.co.ke",
+    "topic": "Kenya, News"
   },
   {
     "url": "https://kerrynotes.com/feed/",
@@ -2782,6 +3394,18 @@
     "title": "laike9m's blog",
     "site": "https://laike9m.com/blog/rss",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://www.lankabusinessonline.com/feed/",
+    "title": "Lanka Business Online",
+    "site": "https://www.lankabusinessonline.com",
+    "topic": "Sri Lanka, News, Business"
+  },
+  {
+    "url": "https://lankanewsweb.net/feed/",
+    "title": "Lanka News Web English",
+    "site": "https://lankanewsweb.net",
+    "topic": "Sri Lanka, News"
   },
   {
     "url": "https://www.lapresse.ca/actualites/rss",
@@ -2988,6 +3612,12 @@
     "topic": "Travel"
   },
   {
+    "url": "https://www.livelaw.in/google_feeds.xml",
+    "title": "LiveLaw",
+    "site": "https://www.livelaw.in",
+    "topic": "India, News, Law"
+  },
+  {
     "url": "https://www.youtube.com/feeds/videos.xml?user=livingbigtinyhouse",
     "title": "Living Big In A Tiny House",
     "site": "",
@@ -3040,6 +3670,12 @@
     "title": "LSE Review of Books",
     "site": "https://blogs.lse.ac.uk/lsereviewofbooks/",
     "topic": "Books, Literature, Reviews"
+  },
+  {
+    "url": "https://blogs.lse.ac.uk/seac/feed/",
+    "title": "LSE Southeast Asia Blog",
+    "site": "https://blogs.lse.ac.uk/seac/",
+    "topic": "Southeast Asia, Research"
   },
   {
     "url": "https://lucifer.ren/blog/atom.xml",
@@ -3102,6 +3738,18 @@
     "topic": "Apple"
   },
   {
+    "url": "https://mg.co.za/atom/",
+    "title": "Mail & Guardian",
+    "site": "https://mg.co.za",
+    "topic": "South Africa, News"
+  },
+  {
+    "url": "https://makezine.com/feed/",
+    "title": "Make Magazine",
+    "site": "https://makezine.com",
+    "topic": "Technology, Electronics, United States, Makers"
+  },
+  {
     "url": "https://www.makeupandbeautyblog.com/feed/",
     "title": "Makeup and Beauty Blog | Makeup Reviews, Swatches and How-To Makeup",
     "site": "",
@@ -3118,6 +3766,12 @@
     "title": "Making Sense Of Cents",
     "site": "",
     "topic": "Personal finance"
+  },
+  {
+    "url": "https://www.malaysiakini.com/en/rss/news.rss",
+    "title": "Malaysiakini English",
+    "site": "https://www.malaysiakini.com/en/",
+    "topic": "Southeast Asia, Malaysia, News"
   },
   {
     "url": "https://malicious.life/feed/podcast/",
@@ -3192,6 +3846,12 @@
     "topic": "Russia"
   },
   {
+    "url": "https://mekongreview.com/feed/",
+    "title": "Mekong Review",
+    "site": "https://mekongreview.com",
+    "topic": "Southeast Asia, Books, Culture"
+  },
+  {
     "url": "https://memebase.cheezburger.com/rss",
     "title": "Memebase",
     "site": "",
@@ -3208,6 +3868,18 @@
     "title": "mephisto.cc",
     "site": "https://mephisto.cc/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://en.mercopress.com/rss",
+    "title": "MercoPress",
+    "site": "https://en.mercopress.com",
+    "topic": "Latin America, News, Uruguay, South Atlantic, English"
+  },
+  {
+    "url": "https://www.merlincycles.com/blog/feed/",
+    "title": "Merlin Cycles Blog",
+    "site": "https://www.merlincycles.com/blog/",
+    "topic": "Sport, Cycling, United Kingdom"
   },
   {
     "url": "http://feeds.feedburner.com/metalinjection",
@@ -3228,6 +3900,12 @@
     "topic": "Mexico"
   },
   {
+    "url": "https://www.middleeasteye.net/rss",
+    "title": "Middle East Eye",
+    "site": "https://www.middleeasteye.net",
+    "topic": "Middle East, News, United Kingdom"
+  },
+  {
     "url": "https://www.milannews.it/rss/",
     "title": "Milan News",
     "site": "",
@@ -3244,6 +3922,12 @@
     "title": "Million Mile Secrets",
     "site": "",
     "topic": "Travel"
+  },
+  {
+    "url": "https://minimalistbaker.com/feed/",
+    "title": "Minimalist Baker",
+    "site": "https://minimalistbaker.com",
+    "topic": "Food, Recipes"
   },
   {
     "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
@@ -3360,6 +4044,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.myzimbabwe.co.zw/feed",
+    "title": "My Zimbabwe News",
+    "site": "https://www.myzimbabwe.co.zw",
+    "topic": "Zimbabwe, Southern Africa, News"
+  },
+  {
     "url": "https://mywifequitherjob.com/feed/",
     "title": "MyWifeQuitHerJob.com",
     "site": "",
@@ -3390,10 +4080,22 @@
     "topic": "Space"
   },
   {
+    "url": "https://natashaskitchen.com/feed/",
+    "title": "Natasha's Kitchen",
+    "site": "https://natashaskitchen.com",
+    "topic": "Food, Recipes"
+  },
+  {
     "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpVm7bg6pXKo1Pr6k5kxG9A",
     "title": "National Geographic",
     "site": "",
     "topic": "Nature"
+  },
+  {
+    "url": "https://nit.com.au/feed/articles",
+    "title": "National Indigenous Times",
+    "site": "https://nit.com.au",
+    "topic": "Australia, News, Indigenous affairs"
   },
   {
     "url": "https://blog.scienceandmediamuseum.org.uk/feed/",
@@ -3444,6 +4146,12 @@
     "topic": "Cricket"
   },
   {
+    "url": "https://nepalitimes.com/feed/",
+    "title": "Nepali Times",
+    "site": "https://nepalitimes.com",
+    "topic": "Nepal, News"
+  },
+  {
     "url": "http://feeds.feedblitz.com/kitcesnerdseyeview&x=1",
     "title": "Nerd's Eye View | Kitces.com",
     "site": "",
@@ -3460,6 +4168,12 @@
     "title": "Netflix TechBlog - Medium",
     "site": "https://netflixtechblog.com?source=rss----2615bd06b42e---4",
     "topic": "Programming, Engineering & Technology"
+  },
+  {
+    "url": "https://www.newmandala.org/feed/",
+    "title": "New Mandala",
+    "site": "https://www.newmandala.org",
+    "topic": "Southeast Asia, Politics, Australia"
   },
   {
     "url": "https://www.newscientist.com/subject/space/feed/",
@@ -3504,6 +4218,12 @@
     "topic": "India"
   },
   {
+    "url": "https://www.news24.com/arc/outboundfeeds/rss/category/business/economy/?outputType=xml",
+    "title": "News24 Economy",
+    "site": "https://www.news24.com/fin24/economy",
+    "topic": "South Africa, News, Business, Economics"
+  },
+  {
     "url": "https://feeds.capi24.com/v1/Search/articles/news24/TopStories/rss",
     "title": "News24 Top Stories",
     "site": "",
@@ -3514,6 +4234,12 @@
     "title": "NewsBTC",
     "site": "",
     "topic": "Cryptocurrency"
+  },
+  {
+    "url": "https://newsroom.co.nz/feed/",
+    "title": "Newsroom New Zealand",
+    "site": "https://newsroom.co.nz",
+    "topic": "New Zealand, News"
   },
   {
     "url": "https://rss.newsru.com/top/big/",
@@ -3528,10 +4254,22 @@
     "topic": "Poland"
   },
   {
+    "url": "https://nialler9.com/feed/",
+    "title": "Nialler9",
+    "site": "https://nialler9.com",
+    "topic": "Music, Ireland, Indie music"
+  },
+  {
     "url": "https://nicksxs.me/atom.xml",
     "title": "Nicksxs's Blog",
     "site": "https://nicksxs.me/atom.xml",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://nigeriahealthwatch.com/articles/feed/",
+    "title": "Nigeria Health Watch",
+    "site": "https://articles.nigeriahealthwatch.com",
+    "topic": "Nigeria, News, Public health"
   },
   {
     "url": "http://feeds.feedburner.com/Nigerianeye",
@@ -3552,6 +4290,12 @@
     "topic": "Communities"
   },
   {
+    "url": "https://www.nme.com/feed",
+    "title": "NME",
+    "site": "https://www.nme.com",
+    "topic": "Music, United Kingdom"
+  },
+  {
     "url": "https://www.nngroup.com/feed/rss/",
     "title": "NN/g latest articles and announcements",
     "site": "",
@@ -3562,6 +4306,18 @@
     "title": "Node.js Blog",
     "site": "https://nodejs.org/en",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://notesfrompoland.com/feed/",
+    "title": "Notes from Poland",
+    "site": "https://notesfrompoland.com",
+    "topic": "Europe, News, Poland"
+  },
+  {
+    "url": "https://nourishedkitchen.com/feed/",
+    "title": "Nourished Kitchen",
+    "site": "https://nourishedkitchen.com",
+    "topic": "Food, Recipes, Fermentation"
   },
   {
     "url": "https://feeds.npr.org/1025/rss.xml",
@@ -3690,6 +4446,12 @@
     "topic": "Linux"
   },
   {
+    "url": "https://www.onceuponachef.com/feed",
+    "title": "Once Upon a Chef",
+    "site": "https://www.onceuponachef.com",
+    "topic": "Food, Recipes"
+  },
+  {
     "url": "http://feeds.feedburner.com/OneBigPhoto",
     "title": "One Big Photo",
     "site": "",
@@ -3712,6 +4474,12 @@
     "title": "OnionTalk",
     "site": "https://hateonion.me/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://www.onlanka.com/feed",
+    "title": "OnLanka",
+    "site": "https://www.onlanka.com",
+    "topic": "Sri Lanka, News"
   },
   {
     "url": "https://community.openai.com/c/api/7.rss?order=created",
@@ -3750,6 +4518,18 @@
     "topic": "Apple"
   },
   {
+    "url": "https://www.odt.co.nz/sitemaps/odt/rss",
+    "title": "Otago Daily Times",
+    "site": "https://www.odt.co.nz",
+    "topic": "New Zealand, News, Otago, Local news"
+  },
+  {
+    "url": "https://ottawasun.com/feed",
+    "title": "Ottawa Sun",
+    "site": "https://ottawasun.com",
+    "topic": "Canada, News, Ontario"
+  },
+  {
     "url": "https://www.ouest-france.fr/rss-en-continu.xml",
     "title": "Ouest-France - Actualité",
     "site": "",
@@ -3778,6 +4558,12 @@
     "title": "Panda Home",
     "site": "https://old-panda.com/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://panlasangpinoy.com/feed/",
+    "title": "Panlasang Pinoy",
+    "site": "https://panlasangpinoy.com",
+    "topic": "Philippines, News, Food, Recipes"
   },
   {
     "url": "https://www.panorama.it/feeds/feed.rss",
@@ -3858,6 +4644,12 @@
     "topic": "Philippines"
   },
   {
+    "url": "https://phnompenhpost.com/feed/",
+    "title": "Phnom Penh Post",
+    "site": "https://www.phnompenhpost.com",
+    "topic": "Southeast Asia, Cambodia, News"
+  },
+  {
     "url": "https://www.phoronix.com/rss.php",
     "title": "Phoronix",
     "site": "https://www.phoronix.com/",
@@ -3874,6 +4666,24 @@
     "title": "piglei",
     "site": "https://www.piglei.com/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://pinchofyum.com/feed",
+    "title": "Pinch of Yum",
+    "site": "https://pinchofyum.com",
+    "topic": "Food, Recipes"
+  },
+  {
+    "url": "https://www.pinkbike.com/pinkbike_xml_feed.php",
+    "title": "Pinkbike",
+    "site": "https://www.pinkbike.com",
+    "topic": "Sport, Cycling, Canada, Mountain biking"
+  },
+  {
+    "url": "https://www.pinoyfitness.com/feed/",
+    "title": "Pinoy Fitness",
+    "site": "https://www.pinoyfitness.com",
+    "topic": "Philippines, News, Sport, Running"
   },
   {
     "url": "https://planet.debian.org/rss20.xml",
@@ -3960,6 +4770,18 @@
     "topic": "Funny"
   },
   {
+    "url": "https://www.powermag.com/feed/",
+    "title": "POWER Magazine",
+    "site": "https://www.powermag.com",
+    "topic": "Energy, Environment, United States, Engineering"
+  },
+  {
+    "url": "https://www.power-technology.com/feed/",
+    "title": "Power Technology",
+    "site": "https://www.power-technology.com",
+    "topic": "Energy, Environment, Infrastructure"
+  },
+  {
     "url": "https://www.prakati.in/feed/",
     "title": "Prakati India",
     "site": "https://prakati.in/",
@@ -4026,6 +4848,18 @@
     "topic": "Android Development, Engineering & Technology"
   },
   {
+    "url": "https://rss.punchng.com/v1/category/latest_news",
+    "title": "PUNCH Nigeria",
+    "site": "https://punchng.com",
+    "topic": "Nigeria, News"
+  },
+  {
+    "url": "https://pv-magazine-usa.com/feed/",
+    "title": "pv magazine USA",
+    "site": "https://pv-magazine-usa.com",
+    "topic": "Energy, Environment, United States, Solar power"
+  },
+  {
     "url": "https://discuss.python.org/c/core-dev/23.rss?order=created",
     "title": "Python Core Development",
     "site": "https://discuss.python.org/c/core-dev/23",
@@ -4080,6 +4914,12 @@
     "topic": "Memes"
   },
   {
+    "url": "https://racer.com/category/formula-1/feed",
+    "title": "RACER Formula 1",
+    "site": "https://racer.com/category/formula-1/",
+    "topic": "Sport, Motorsport, Formula 1"
+  },
+  {
     "url": "http://feeds.wnyc.org/radiolab",
     "title": "Radiolab",
     "site": "",
@@ -4104,6 +4944,12 @@
     "topic": "Gaming, Reviews"
   },
   {
+    "url": "https://www.rappler.com/feed/",
+    "title": "Rappler",
+    "site": "https://www.rappler.com",
+    "topic": "Philippines, News"
+  },
+  {
     "url": "https://raz1ner.com/atom.xml",
     "title": "Raz1ner",
     "site": "https://raz1ner.com",
@@ -4126,6 +4972,12 @@
     "title": "Recent Commits to openclaw:main",
     "site": "https://github.com/openclaw/openclaw/commits/main",
     "topic": "Artificial Intelligence"
+  },
+  {
+    "url": "https://www.recipetineats.com/feed/",
+    "title": "RecipeTin Eats",
+    "site": "https://www.recipetineats.com",
+    "topic": "Food, Recipes, Australia"
   },
   {
     "url": "https://redis.io/feed/",
@@ -4162,6 +5014,12 @@
     "title": "Reforma",
     "site": "",
     "topic": "Mexico"
+  },
+  {
+    "url": "https://region.com.au/feed/",
+    "title": "Region Canberra",
+    "site": "https://region.com.au",
+    "topic": "Australia, News, Canberra, Local news"
   },
   {
     "url": "https://github.com/biomejs/biome/releases.atom",
@@ -4230,6 +5088,18 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://remembersingapore.org/feed/",
+    "title": "Remember Singapore",
+    "site": "https://remembersingapore.org",
+    "topic": "Singapore, History, Culture"
+  },
+  {
+    "url": "https://reneweconomy.com.au/feed/",
+    "title": "RenewEconomy",
+    "site": "https://reneweconomy.com.au",
+    "topic": "Energy, Environment, Australia, Renewable energy"
+  },
+  {
     "url": "https://replicate.com/blog/rss",
     "title": "Replicate's blog",
     "site": "https://replicate.com/blog",
@@ -4254,6 +5124,12 @@
     "topic": "Indonesia"
   },
   {
+    "url": "https://rioonwatch.org/?feed=rss2",
+    "title": "RioOnWatch English",
+    "site": "https://rioonwatch.org",
+    "topic": "Brazil, Rio de Janeiro, Community, News, English"
+  },
+  {
     "url": "https://risky.biz/feeds/risky-business",
     "title": "Risky Business",
     "site": "",
@@ -4264,6 +5140,48 @@
     "title": "RMF24.pl",
     "site": "",
     "topic": "Poland"
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/business.xml",
+    "title": "RNZ Business",
+    "site": "https://www.rnz.co.nz/news/business",
+    "topic": "New Zealand, News, Business"
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/country.xml",
+    "title": "RNZ Country",
+    "site": "https://www.rnz.co.nz/news/country",
+    "topic": "New Zealand, News, Agriculture"
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/pacific.xml",
+    "title": "RNZ Pacific",
+    "site": "https://www.rnz.co.nz/international",
+    "topic": "New Zealand, News, Pacific Islands"
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/political.xml",
+    "title": "RNZ Politics",
+    "site": "https://www.rnz.co.nz/news/political",
+    "topic": "New Zealand, News, Politics"
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/sport.xml",
+    "title": "RNZ Sport",
+    "site": "https://www.rnz.co.nz/news/sport",
+    "topic": "New Zealand, News, Sport"
+  },
+  {
+    "url": "https://www.rnz.co.nz/rss/te-manu-korihi.xml",
+    "title": "RNZ Te Ao Māori",
+    "site": "https://www.rnz.co.nz/news/te-manu-korihi",
+    "topic": "New Zealand, News, Māori"
+  },
+  {
+    "url": "https://road.cc/feed",
+    "title": "road.cc",
+    "site": "https://road.cc",
+    "topic": "Sport, Cycling, United Kingdom, Road cycling"
   },
   {
     "url": "https://robertheaton.com/feed.xml",
@@ -4368,6 +5286,12 @@
     "topic": "Android Development"
   },
   {
+    "url": "https://sarahthegardener.co.nz/feed/",
+    "title": "Sarah the Gardener",
+    "site": "https://sarahthegardener.co.nz",
+    "topic": "Gardening, New Zealand"
+  },
+  {
     "url": "https://www.smbc-comics.com/comic/rss",
     "title": "Saturday Morning Breakfast Cereal",
     "site": "",
@@ -4390,6 +5314,12 @@
     "title": "Sawbones: A Marital Tour of Misguided Medicine",
     "site": "",
     "topic": "Science"
+  },
+  {
+    "url": "https://www.sbs.com.au/news/feed",
+    "title": "SBS News",
+    "site": "https://www.sbs.com.au/news",
+    "topic": "Australia, News"
   },
   {
     "url": "http://www.schneier.com/blog/index.rdf",
@@ -4464,6 +5394,12 @@
     "topic": "Cyber security, Security"
   },
   {
+    "url": "https://www.seeedstudio.com/blog/feed/",
+    "title": "Seeed Studio Blog",
+    "site": "https://www.seeedstudio.com/blog/",
+    "topic": "Technology, Electronics, China, Makers"
+  },
+  {
     "url": "https://blog.sehnsucht.top/rss.xml",
     "title": "Sehnsucht",
     "site": "https://blog.sehnsucht.top/",
@@ -4494,6 +5430,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.sgfoodonfoot.com/feeds/posts/default",
+    "title": "SG Food on Foot",
+    "site": "https://www.sgfoodonfoot.com",
+    "topic": "Singapore, Food, Dining"
+  },
+  {
     "url": "https://blog.shanwer.top/feed/",
     "title": "Shanwer's Blog",
     "site": "https://blog.shanwer.top",
@@ -4504,6 +5446,12 @@
     "title": "Shirtloads of Science",
     "site": "",
     "topic": "Science"
+  },
+  {
+    "url": "https://www.shoot.co.uk/feed/",
+    "title": "Shoot Magazine",
+    "site": "https://www.shoot.co.uk",
+    "topic": "Sport, Football, United Kingdom"
   },
   {
     "url": "https://hnrss.org/show",
@@ -4522,6 +5470,12 @@
     "title": "Simon Willison's Weblog",
     "site": "http://simonwillison.net/",
     "topic": "Artificial Intelligence"
+  },
+  {
+    "url": "https://simplifygardening.com/feed/",
+    "title": "Simplify Gardening",
+    "site": "https://simplifygardening.com",
+    "topic": "Gardening, United Kingdom"
   },
   {
     "url": "https://gosink.in/rss/",
@@ -4608,6 +5562,12 @@
     "topic": "Programming"
   },
   {
+    "url": "https://www.solarpowerworldonline.com/feed/",
+    "title": "Solar Power World",
+    "site": "https://www.solarpowerworldonline.com",
+    "topic": "Energy, Environment, United States, Solar power"
+  },
+  {
     "url": "http://feed.songexploder.net/songexploder",
     "title": "Song Exploder",
     "site": "",
@@ -4624,6 +5584,24 @@
     "title": "SoundCloud Backstage Blog",
     "site": "",
     "topic": "Programming"
+  },
+  {
+    "url": "https://southeastasiabackpacker.com/feed/",
+    "title": "South East Asia Backpacker",
+    "site": "https://southeastasiabackpacker.com",
+    "topic": "Southeast Asia, Travel"
+  },
+  {
+    "url": "https://southeastasiainfra.com/feed/",
+    "title": "Southeast Asia Infrastructure",
+    "site": "https://southeastasiainfra.com",
+    "topic": "Southeast Asia, Infrastructure, Business"
+  },
+  {
+    "url": "https://cleanenergy.org/feed/",
+    "title": "Southern Alliance for Clean Energy",
+    "site": "https://www.cleanenergy.org",
+    "topic": "Energy, Environment, United States, Clean energy"
   },
   {
     "url": "https://www.theguardian.com/science/space/rss",
@@ -4648,6 +5626,18 @@
     "title": "SpaceX",
     "site": "",
     "topic": "Space"
+  },
+  {
+    "url": "https://news.sparkfun.com/feeds/news",
+    "title": "SparkFun Electronics",
+    "site": "https://www.sparkfun.com/news",
+    "topic": "Technology, Electronics, United States, Makers"
+  },
+  {
+    "url": "https://speckyboy.com/feed/",
+    "title": "Speckyboy",
+    "site": "https://speckyboy.com",
+    "topic": "Design, Architecture, Web design"
   },
   {
     "url": "http://feeds.feedburner.com/speedhunters",
@@ -4806,6 +5796,12 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://www.sunnysouthnews.com/feed/",
+    "title": "Sunny South News",
+    "site": "https://sunnysouthnews.com",
+    "topic": "Canada, News, Alberta, Local news"
+  },
+  {
     "url": "https://blog.sunmkt.uk/feed.xml",
     "title": "Sunset 的重构博客",
     "site": "https://blog.sunmkt.uk/",
@@ -4842,10 +5838,22 @@
     "topic": "Engineering & Technology"
   },
   {
+    "url": "https://hub.suttons.co.uk/feed",
+    "title": "Suttons Grow How",
+    "site": "https://hub.suttons.co.uk",
+    "topic": "Gardening, United Kingdom"
+  },
+  {
     "url": "https://prod-qt-images.s3.amazonaws.com/production/swarajya/feed.xml",
     "title": "Swarajya",
     "site": "",
     "topic": "India"
+  },
+  {
+    "url": "https://sweetpotatosoul.com/feed/",
+    "title": "Sweet Potato Soul",
+    "site": "https://sweetpotatosoul.com",
+    "topic": "Food, Recipes, Vegan"
   },
   {
     "url": "https://swiftbysundell.com/feed.rss",
@@ -4902,6 +5910,18 @@
     "topic": "Android Development"
   },
   {
+    "url": "https://www.tanzaniainvest.com/feed",
+    "title": "TanzaniaInvest",
+    "site": "https://www.tanzaniainvest.com",
+    "topic": "East Africa, News, Tanzania, Business"
+  },
+  {
+    "url": "https://tasmaniantimes.com/feed/atom/",
+    "title": "Tasmanian Times",
+    "site": "https://tasmaniantimes.com",
+    "topic": "Australia, News, Tasmania, Local news"
+  },
+  {
     "url": "https://taxodium.ink/rss.xml",
     "title": "Taxodium",
     "site": "https://taxodium.ink/",
@@ -4932,6 +5952,12 @@
     "topic": "India"
   },
   {
+    "url": "https://techmandu.com/feed/",
+    "title": "Techmandu",
+    "site": "https://techmandu.com",
+    "topic": "Nepal, News, Technology"
+  },
+  {
     "url": "http://feeds.feedburner.com/Techpinas",
     "title": "TechPinas : Philippines' Technology News, Tips and Reviews Blog",
     "site": "",
@@ -4942,6 +5968,12 @@
     "title": "TED Talks Daily",
     "site": "",
     "topic": "Science"
+  },
+  {
+    "url": "https://telanganatoday.com/feed",
+    "title": "Telangana Today",
+    "site": "https://telanganatoday.com",
+    "topic": "India, News, Telangana, Local news"
   },
   {
     "url": "https://www.thehindu.com/sport/tennis/feeder/default.rss",
@@ -4962,6 +5994,12 @@
     "topic": "Tennis"
   },
   {
+    "url": "https://www.tenthacrefarm.com/feed/",
+    "title": "Tenth Acre Farm",
+    "site": "https://www.tenthacrefarm.com",
+    "topic": "Gardening, United States, Permaculture"
+  },
+  {
     "url": "https://blog.skyju.cc/index.xml",
     "title": "Terrarum::异世界丨居正博客",
     "site": "https://blog.skyju.cc/",
@@ -4972,6 +6010,12 @@
     "title": "Test Match Special",
     "site": "",
     "topic": "Cricket"
+  },
+  {
+    "url": "https://www.textiletoday.com.bd/feed/",
+    "title": "Textile Today",
+    "site": "https://www.textiletoday.com.bd",
+    "topic": "Bangladesh, News, Textiles, Industry"
   },
   {
     "url": "https://www.youtube.com/feeds/videos.xml?user=ECastee",
@@ -5002,6 +6046,12 @@
     "title": "The Airbnb Tech Blog - Medium",
     "site": "https://medium.com/airbnb-engineering?source=rss----53c7c27702d5---4",
     "topic": "Programming, Engineering & Technology"
+  },
+  {
+    "url": "https://thealmondeater.com/feed/",
+    "title": "The Almond Eater",
+    "site": "https://thealmondeater.com",
+    "topic": "Food, Recipes"
   },
   {
     "url": "https://feeds.megaphone.fm/COMG5373347098",
@@ -5038,6 +6088,12 @@
     "title": "The Atomic Birdhouse",
     "site": "",
     "topic": "iOS Development"
+  },
+  {
+    "url": "https://thebangladeshtoday.com/feed",
+    "title": "The Bangladesh Today",
+    "site": "https://thebangladeshtoday.com",
+    "topic": "Bangladesh, News"
   },
   {
     "url": "https://rsshub.bestblogs.dev/deeplearning/the-batch",
@@ -5094,6 +6150,12 @@
     "topic": "Photography"
   },
   {
+    "url": "https://english.cambodiadaily.com/feed/",
+    "title": "The Cambodia Daily",
+    "site": "https://english.cambodiadaily.com",
+    "topic": "Cambodia, Southeast Asia, News"
+  },
+  {
     "url": "https://www.canberratimes.com.au/rss.xml",
     "title": "The Canberra Times - Local News",
     "site": "",
@@ -5104,6 +6166,12 @@
     "title": "The Citizen",
     "site": "",
     "topic": "South Africa"
+  },
+  {
+    "url": "https://www.thecitizen.co.tz/tanzania/rss.xml",
+    "title": "The Citizen Tanzania",
+    "site": "https://www.thecitizen.co.tz",
+    "topic": "East Africa, News, Tanzania"
   },
   {
     "url": "https://blog.cloudflare.com/rss",
@@ -5122,6 +6190,12 @@
     "title": "The Cynical Developer",
     "site": "",
     "topic": "Programming"
+  },
+  {
+    "url": "https://www.dailynk.com/english/feed/",
+    "title": "The Daily NK",
+    "site": "https://www.dailynk.com/english/",
+    "topic": "South Korea, 한국, News, North Korea, English"
   },
   {
     "url": "https://www.thedailystar.net/frontpage/rss.xml",
@@ -5148,6 +6222,12 @@
     "topic": "Interior Design"
   },
   {
+    "url": "https://thedriven.io/feed/",
+    "title": "The Driven",
+    "site": "https://thedriven.io",
+    "topic": "Energy, Environment, Australia, Electric vehicles"
+  },
+  {
     "url": "https://www.escapistmagazine.com/v2/feed/",
     "title": "The Escapist",
     "site": "",
@@ -5158,6 +6238,24 @@
     "title": "The Express Tribune",
     "site": "",
     "topic": "Pakistan"
+  },
+  {
+    "url": "https://www.thefader.com/feed.rss",
+    "title": "The FADER",
+    "site": "https://www.thefader.com",
+    "topic": "Music, United States, Culture"
+  },
+  {
+    "url": "https://thefirstmess.com/feed/",
+    "title": "The First Mess",
+    "site": "https://thefirstmess.com",
+    "topic": "Food, Recipes, Canada, Vegan"
+  },
+  {
+    "url": "https://thegardenhistory.blog/feed/",
+    "title": "The Garden History Blog",
+    "site": "https://thegardenhistory.blog",
+    "topic": "Gardening, History"
   },
   {
     "url": "https://github.blog/feed/",
@@ -5178,6 +6276,12 @@
     "topic": "Business & Economy"
   },
   {
+    "url": "https://www.theguardian.com/au/rss",
+    "title": "The Guardian Australia",
+    "site": "https://www.theguardian.com/au",
+    "topic": "Australia, News"
+  },
+  {
     "url": "http://thehackernews.com/feeds/posts/default",
     "title": "The Hacker News",
     "site": "",
@@ -5196,10 +6300,22 @@
     "topic": "History"
   },
   {
+    "url": "https://theindependent.sg/feed.xml",
+    "title": "The Independent Singapore",
+    "site": "https://theindependent.sg",
+    "topic": "Singapore, News"
+  },
+  {
     "url": "https://podcasts.files.bbci.co.uk/b00snr0w.rss",
     "title": "The Infinite Monkey Cage",
     "site": "",
     "topic": "Science"
+  },
+  {
+    "url": "https://inrng.com/feed/",
+    "title": "The Inner Ring",
+    "site": "https://inrng.com",
+    "topic": "Sport, Cycling, Road cycling"
   },
   {
     "url": "https://theinspiredroom.net/feed/",
@@ -5212,6 +6328,18 @@
     "title": "The Intercom Blog",
     "site": "https://www.intercom.com/blog/",
     "topic": "Startups, Engineering & Technology"
+  },
+  {
+    "url": "https://www.irrawaddy.com/feed",
+    "title": "The Irrawaddy",
+    "site": "https://www.irrawaddy.com",
+    "topic": "Southeast Asia, Myanmar, News"
+  },
+  {
+    "url": "https://island.lk/feed/",
+    "title": "The Island Sri Lanka",
+    "site": "https://island.lk",
+    "topic": "Sri Lanka, News"
   },
   {
     "url": "https://blog.jetbrains.com/feed",
@@ -5232,10 +6360,34 @@
     "topic": "Tech"
   },
   {
+    "url": "https://feed.koreatimes.co.kr/k/allnews.xml",
+    "title": "The Korea Times",
+    "site": "https://www.koreatimes.co.kr/",
+    "topic": "South Korea, 한국, News"
+  },
+  {
+    "url": "https://kyivindependent.com/news-archive/rss/",
+    "title": "The Kyiv Independent",
+    "site": "https://kyivindependent.com",
+    "topic": "Europe, News, Ukraine"
+  },
+  {
     "url": "https://research.google/blog/rss/",
     "title": "The latest research from Google",
     "site": "https://research.google/blog/",
     "topic": "Artificial Intelligence"
+  },
+  {
+    "url": "https://theleader.info/feed/",
+    "title": "The Leader Spain",
+    "site": "https://theleader.info",
+    "topic": "Spain, Costa Blanca, News, English"
+  },
+  {
+    "url": "https://www.thelineofbestfit.com/feed/",
+    "title": "The Line of Best Fit",
+    "site": "https://www.thelineofbestfit.com",
+    "topic": "Music, United Kingdom, Indie music"
   },
   {
     "url": "https://literaryconsultancy.co.uk/feed/",
@@ -5280,16 +6432,40 @@
     "topic": "History"
   },
   {
+    "url": "https://www.themiddlesizedgarden.co.uk/feed/",
+    "title": "The Middle-Sized Garden",
+    "site": "https://www.themiddlesizedgarden.co.uk",
+    "topic": "Gardening, United Kingdom"
+  },
+  {
     "url": "https://www.themoscowtimes.com/rss/news",
     "title": "The Moscow Times - Independent News From Russia",
     "site": "",
     "topic": "Russia"
   },
   {
+    "url": "https://www.munster-express.ie/feed/",
+    "title": "The Munster Express",
+    "site": "https://www.munster-express.ie",
+    "topic": "Ireland, News, Waterford, Local news"
+  },
+  {
     "url": "https://nation.com.pk/rss/top-stories",
     "title": "The Nation - Top Stories",
     "site": "",
     "topic": "Pakistan"
+  },
+  {
+    "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
+    "title": "The National",
+    "site": "https://www.thenationalnews.com",
+    "topic": "United Arab Emirates, Middle East, News"
+  },
+  {
+    "url": "https://www.newindianexpress.com/stories.rss",
+    "title": "The New Indian Express",
+    "site": "https://www.newindianexpress.com",
+    "topic": "India, News"
   },
   {
     "url": "https://thenewstack.io/feed/",
@@ -5326,6 +6502,12 @@
     "title": "The Oatmeal - Comics by Matthew Inman",
     "site": "",
     "topic": "Funny"
+  },
+  {
+    "url": "https://www.theolivepress.es/feed/",
+    "title": "The Olive Press",
+    "site": "https://www.theolivepress.es",
+    "topic": "Spain, News, English"
   },
   {
     "url": "https://www.fabisevi.ch/feed.xml",
@@ -5382,6 +6564,12 @@
     "topic": "Books, Literature, Arts, History"
   },
   {
+    "url": "https://therecipecritic.com/feed/",
+    "title": "The Recipe Critic",
+    "site": "https://therecipecritic.com",
+    "topic": "Food, Recipes"
+  },
+  {
     "url": "https://riotimesonline.com/feed/",
     "title": "The Rio Times",
     "site": "",
@@ -5400,6 +6588,12 @@
     "topic": "Programming"
   },
   {
+    "url": "https://tendergardener.com/feed/",
+    "title": "The Tender Gardener",
+    "site": "https://tendergardener.com",
+    "topic": "Singapore, Gardening, Environment"
+  },
+  {
     "url": "https://rss.art19.com/tim-ferriss-show",
     "title": "The Tim Ferriss Show",
     "site": "",
@@ -5410,6 +6604,12 @@
     "title": "the TV addict",
     "site": "",
     "topic": "Television"
+  },
+  {
+    "url": "https://theunconventionalgardener.com/feed/",
+    "title": "The Unconventional Gardener",
+    "site": "https://theunconventionalgardener.com",
+    "topic": "Gardening, United Kingdom"
   },
   {
     "url": "https://www.theverge.com/rss/index.xml",
@@ -5442,6 +6642,12 @@
     "topic": "Programming"
   },
   {
+    "url": "https://theyucatantimes.com/feed/",
+    "title": "The Yucatan Times",
+    "site": "https://www.theyucatantimes.com",
+    "topic": "Mexico, Yucatán, News, English"
+  },
+  {
     "url": "https://www.the42.ie/feed/",
     "title": "The42",
     "site": "",
@@ -5472,6 +6678,12 @@
     "topic": "Cars"
   },
   {
+    "url": "https://www.thinkgeoenergy.com/feed/",
+    "title": "Think GeoEnergy",
+    "site": "https://www.thinkgeoenergy.com",
+    "topic": "Energy, Environment, Geothermal energy"
+  },
+  {
     "url": "https://this-week-in-rust.org/atom.xml",
     "title": "This Week in Rust",
     "site": "https://this-week-in-rust.org/",
@@ -5488,6 +6700,12 @@
     "title": "This Week in Tech (Audio)",
     "site": "",
     "topic": "Tech"
+  },
+  {
+    "url": "https://blog.thompson-morgan.com/feed/",
+    "title": "Thompson & Morgan Blog",
+    "site": "https://blog.thompson-morgan.com",
+    "topic": "Gardening, United Kingdom"
   },
   {
     "url": "http://threatpost.com/feed",
@@ -5580,6 +6798,12 @@
     "topic": "Travel"
   },
   {
+    "url": "https://trellis.net/feed/",
+    "title": "Trellis",
+    "site": "https://trellis.net",
+    "topic": "Environment, Climate, Business, Sustainability"
+  },
+  {
     "url": "https://www.trendir.com/feed/",
     "title": "Trendir",
     "site": "",
@@ -5590,6 +6814,12 @@
     "title": "Tribune Online",
     "site": "",
     "topic": "Nigeria"
+  },
+  {
+    "url": "https://www.trinitynews.ie/feed/",
+    "title": "Trinity News",
+    "site": "https://trinitynews.ie",
+    "topic": "Ireland, News, Dublin, Education"
   },
   {
     "url": "https://tripper.press/atom.xml",
@@ -5626,6 +6856,30 @@
     "title": "Tw93 Blog",
     "site": "https://tw93.fun",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://c20society.org.uk/feed",
+    "title": "Twentieth Century Society",
+    "site": "https://c20society.org.uk",
+    "topic": "Design, Architecture, United Kingdom, Heritage"
+  },
+  {
+    "url": "https://twothirstygardeners.co.uk/feed/",
+    "title": "Two Thirsty Gardeners",
+    "site": "https://twothirstygardeners.co.uk",
+    "topic": "Gardening, United Kingdom"
+  },
+  {
+    "url": "https://www.udiscovermusic.com/feed/",
+    "title": "uDiscover Music",
+    "site": "https://www.udiscovermusic.com",
+    "topic": "Music, Music history"
+  },
+  {
+    "url": "https://www.ukrinform.net/rss/block-lastnews",
+    "title": "Ukrinform English",
+    "site": "https://www.ukrinform.net",
+    "topic": "Europe, News, Ukraine"
   },
   {
     "url": "https://www.unbox.ph/feed/",
@@ -5692,6 +6946,12 @@
     "title": "Usubeni Fantasy",
     "site": "https://ssshooter.com/",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://www.utilitydive.com/feeds/news/",
+    "title": "Utility Dive",
+    "site": "https://www.utilitydive.com",
+    "topic": "Energy, Environment, United States, Electricity"
   },
   {
     "url": "https://uwillno.com/rss.xml",
@@ -5778,10 +7038,34 @@
     "topic": "Environment"
   },
   {
+    "url": "https://vulcanpost.com/feed/",
+    "title": "Vulcan Post",
+    "site": "https://vulcanpost.com",
+    "topic": "Singapore, Technology, Business, Southeast Asia"
+  },
+  {
     "url": "https://www.walesonline.co.uk/news/?service=rss",
     "title": "WalesOnline",
     "site": "https://www.walesonline.co.uk/news/",
     "topic": "Local news, Wales, United Kingdom"
+  },
+  {
+    "url": "https://www.watoday.com.au/rss/feed.xml",
+    "title": "WAtoday",
+    "site": "https://www.watoday.com.au",
+    "topic": "Australia, News, Western Australia, Local news"
+  },
+  {
+    "url": "https://www.welovecycling.com/wide/feed/",
+    "title": "We Love Cycling",
+    "site": "https://www.welovecycling.com/wide/",
+    "topic": "Sport, Cycling, Czechia"
+  },
+  {
+    "url": "https://webaim.org/blog/feed/",
+    "title": "WebAIM Blog",
+    "site": "https://webaim.org/blog/",
+    "topic": "Technology, Accessibility, United States"
   },
   {
     "url": "https://weishu.me/atom.xml",
@@ -5952,6 +7236,12 @@
     "topic": "Funny"
   },
   {
+    "url": "https://e360.yale.edu/feed.xml",
+    "title": "Yale Environment 360",
+    "site": "https://e360.yale.edu",
+    "topic": "Environment, Climate, United States"
+  },
+  {
     "url": "https://yangxuan.ai/feed/",
     "title": "YangXuan's Blog",
     "site": "https://yangxuan.ai",
@@ -5992,6 +7282,12 @@
     "title": "YOLO Blog",
     "site": "https://www.yolo.blue/blog",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://en.yna.co.kr/RSS/news.xml",
+    "title": "Yonhap News Agency",
+    "site": "https://en.yna.co.kr",
+    "topic": "South Korea, 한국, News"
   },
   {
     "url": "https://feeds.megaphone.fm/YMRT7068253588",
@@ -6040,6 +7336,24 @@
     "title": "zhecydn的博客站",
     "site": "https://blog.zhecydn.asia",
     "topic": "Engineering & Technology"
+  },
+  {
+    "url": "https://dailynews.co.zw/feed/",
+    "title": "Zimbabwe DailyNews",
+    "site": "https://dailynews.co.zw",
+    "topic": "Zimbabwe, Southern Africa, News"
+  },
+  {
+    "url": "https://zimbuzz.co.zw/feed/",
+    "title": "Zimbuzz",
+    "site": "https://zimbuzz.co.zw",
+    "topic": "Zimbabwe, Southern Africa, News, Culture"
+  },
+  {
+    "url": "https://www.zimeye.net/feed/",
+    "title": "ZimEye",
+    "site": "https://www.zimeye.net",
+    "topic": "Zimbabwe, Southern Africa, News"
   },
   {
     "url": "https://zsmb.co/index.xml",
