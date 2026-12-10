@@ -330,13 +330,16 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             unread.setText(if (unreadOnly) R.string.signals_unread_only else R.string.signals_all_articles)
             unread.isVisible = !browse
             older.isVisible = subscription?.next?.isNotEmpty() == true && term.isEmpty() && !saved
-            val groups = mutableListOf<MutableList<SignalArticle>>()
-            for (article in articles) {
-                val match = if (selectedFeed == null && !saved) groups.firstOrNull {
-                    kotlin.math.abs(it.first().date - article.date) < 3 * SignalStore.DAY &&
-                        SignalStore.sameStory(it.first(), article)
-                } else null
-                if (match == null) groups += mutableListOf(article) else match += article
+            val groups = withContext(Dispatchers.Default) {
+                val grouped = mutableListOf<MutableList<SignalArticle>>()
+                for (article in articles) {
+                    val match = if (feed == null && !saved) grouped.firstOrNull {
+                        kotlin.math.abs(it.first().date - article.date) < 3 * SignalStore.DAY &&
+                            SignalStore.sameStory(it.first(), article)
+                    } else null
+                    if (match == null) grouped += mutableListOf(article) else match += article
+                }
+                grouped
             }
             val rows = groups.map { group ->
                 val item = group.first()

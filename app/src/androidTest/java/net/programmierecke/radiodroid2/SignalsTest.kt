@@ -64,6 +64,9 @@ class SignalsTest {
         val ui = UiDevice.getInstance(runner)
         val feed = "https://example.org/signals-fixture.xml"
         val published = AtomicInteger(0)
+        val emulator = ui.executeShellCommand("getprop ro.kernel.qemu").trim() == "1"
+        val wasAirplaneMode = emulator && ui.executeShellCommand("settings get global airplane_mode_on").trim() == "1"
+        val hadWifi = emulator && ui.executeShellCommand("settings get global wifi_on").trim() != "0"
         var offline = false
         fun item(id: String, title: String, content: String) =
             "<item><guid>$id</guid><title>$title</title><link>https://example.org/signals/$id</link>" +
@@ -129,9 +132,11 @@ class SignalsTest {
             control("media_navigation").click()
             requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.signals_feeds))), 10000)).click()
             assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 12000))
-            ui.executeShellCommand("cmd connectivity airplane-mode enable")
-            ui.executeShellCommand("svc wifi disable")
-            offline = true
+            if (emulator) {
+                offline = true
+                ui.executeShellCommand("cmd connectivity airplane-mode enable")
+                ui.executeShellCommand("svc wifi disable")
+            }
             requireNotNull(alert).notification.contentIntent.send()
             assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 12000))
             assertTrue(ui.wait(Until.hasObject(By.res(app.packageName, "signalArticleBody")), 12000))
@@ -140,8 +145,8 @@ class SignalsTest {
             assertEquals(0, notifications.unreadCount)
         } finally {
             if (offline) {
-                ui.executeShellCommand("cmd connectivity airplane-mode disable")
-                ui.executeShellCommand("svc wifi enable")
+                if (!wasAirplaneMode) ui.executeShellCommand("cmd connectivity airplane-mode disable")
+                if (hadWifi) ui.executeShellCommand("svc wifi enable")
             }
             runner.setCustomRequestDispatcher(null)
             model.unsubscribe(feed)
