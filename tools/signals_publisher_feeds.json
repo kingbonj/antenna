@@ -1,5 +1,11 @@
 [
   {
+    "url": "https://9to5linux.com/feed",
+    "title": "9to5Linux",
+    "site": "https://9to5linux.com",
+    "topic": "Linux, Open source, News, Desktop Linux, Releases"
+  },
+  {
     "url": "https://alittleblogofbooks.com/feed/",
     "title": "A Little Blog of Books",
     "site": "https://alittleblogofbooks.com/",
@@ -22,6 +28,12 @@
     "title": "Adafruit Industries",
     "site": "https://blog.adafruit.com",
     "topic": "Technology, Electronics, United States, Makers"
+  },
+  {
+    "url": "https://pointieststick.com/feed/",
+    "title": "Adventures in Linux and KDE",
+    "site": "https://pointieststick.com",
+    "topic": "Linux, Open source, KDE, Plasma, Desktop Linux"
   },
   {
     "url": "https://africaeconews.co.ke/feed/",
@@ -54,6 +66,24 @@
     "topic": "Music, United States, Alternative music"
   },
   {
+    "url": "https://amigaalive.blogspot.com/feeds/posts/default",
+    "title": "AMIGA alive",
+    "site": "https://amigaalive.blogspot.com",
+    "topic": "Retro gaming, Amiga, Vintage computing, Retro games"
+  },
+  {
+    "url": "https://blog.amigaguru.com/feed/",
+    "title": "Amiga Guru",
+    "site": "https://blog.amigaguru.com",
+    "topic": "Retro gaming, Amiga, Reviews, Retro games"
+  },
+  {
+    "url": "https://amigang.com/feed/",
+    "title": "AmigaNG",
+    "site": "https://amigang.com",
+    "topic": "Retro gaming, Amiga, Classic games, Retro games"
+  },
+  {
     "url": "https://www.anphoblacht.com/feed/",
     "title": "An Phoblacht",
     "site": "https://www.anphoblacht.com",
@@ -70,6 +100,12 @@
     "title": "Arcade Attack",
     "site": "https://www.arcadeattack.co.uk/",
     "topic": "Gaming, Retro gaming"
+  },
+  {
+    "url": "https://archlinux.org/feeds/news/",
+    "title": "Arch Linux News",
+    "site": "https://archlinux.org/news/",
+    "topic": "Linux, Open source, Arch Linux, Releases"
   },
   {
     "url": "https://www.architecturalrecord.com/rss/articles",
@@ -90,6 +126,12 @@
     "topic": "Pakistan, News"
   },
   {
+    "url": "https://ataribits.weebly.com/blog/feed",
+    "title": "AtariBits",
+    "site": "https://ataribits.weebly.com/blog",
+    "topic": "Retro gaming, Atari, Retro games"
+  },
+  {
     "url": "https://www.audubon.org/rss.xml",
     "title": "Audubon",
     "site": "https://www.audubon.org",
@@ -108,6 +150,12 @@
     "topic": "Japan, 日本, News, Economics, Banking"
   },
   {
+    "url": "https://bewarethespaceman.com/feed/",
+    "title": "Beware the Spaceman",
+    "site": "https://bewarethespaceman.com",
+    "topic": "Retro gaming, Classic games, Retro games"
+  },
+  {
     "url": "https://www.bicycling.com/rss/all.xml",
     "title": "Bicycling",
     "site": "https://www.bicycling.com",
@@ -124,6 +172,12 @@
     "title": "BLiTZ",
     "site": "https://weeklyblitz.net",
     "topic": "Bangladesh, News"
+  },
+  {
+    "url": "https://boilingsteam.com/feed/rss-feed.xml",
+    "title": "Boiling Steam",
+    "site": "https://boilingsteam.com",
+    "topic": "Linux, Open source, Gaming, Linux gaming, Steam Deck"
   },
   {
     "url": "https://boxing-social.com/feed/",
@@ -198,6 +252,12 @@
     "topic": "Technology, Electronics, Makers"
   },
   {
+    "url": "https://classic-games.net/feed/",
+    "title": "Classic-Games.net",
+    "site": "https://www.classic-games.net",
+    "topic": "Retro gaming, Classic games, Reviews, Retro games"
+  },
+  {
     "url": "https://clean-coalition.org/feed/",
     "title": "Clean Coalition",
     "site": "https://clean-coalition.org",
@@ -220,6 +280,12 @@
     "title": "CNX Software",
     "site": "https://www.cnx-software.com",
     "topic": "Technology, Electronics, Embedded Linux, Thailand"
+  },
+  {
+    "url": "https://www.cfretro.net/rss/",
+    "title": "Coffee Fueled Retro",
+    "site": "https://www.cfretro.net",
+    "topic": "Retro gaming, Classic games, Retro games"
   },
   {
     "url": "https://colombiareports.com/feed/",
@@ -318,6 +384,18 @@
     "topic": "Pakistan, News"
   },
   {
+    "url": "https://bits.debian.org/feeds/atom.xml",
+    "title": "Debian Bits",
+    "site": "https://bits.debian.org",
+    "topic": "Linux, Open source, Debian, Community"
+  },
+  {
+    "url": "https://www.debugpoint.com/feed/",
+    "title": "DebugPoint",
+    "site": "https://www.debugpoint.com",
+    "topic": "Linux, Open source, Ubuntu, Desktop Linux"
+  },
+  {
     "url": "https://www.deccanherald.com/stories.rss",
     "title": "Deccan Herald",
     "site": "https://www.deccanherald.com",
@@ -352,6 +430,12 @@
     "title": "Dhaka Tribune",
     "site": "https://www.dhakatribune.com",
     "topic": "Bangladesh, News"
+  },
+  {
+    "url": "https://distantarcade.co.uk/feed/",
+    "title": "Distant Arcade",
+    "site": "https://distantarcade.co.uk",
+    "topic": "Retro gaming, Arcade, Classic games, Retro games"
   },
   {
     "url": "https://www.donegaldaily.com/feed",
@@ -432,6 +516,12 @@
     "topic": "Technology, Electronics, Makers, Greece"
   },
   {
+    "url": "https://blog.elementary.io/feed.xml",
+    "title": "elementary Blog",
+    "site": "https://blog.elementary.io",
+    "topic": "Linux, Open source, Elementary OS, Desktop Linux"
+  },
+  {
     "url": "https://www.energetica-india.net/rss.xml",
     "title": "Energetica India",
     "site": "https://www.energetica-india.net",
@@ -504,10 +594,46 @@
     "topic": "Music, United Kingdom, Electronic music"
   },
   {
+    "url": "https://famicomblog.blogspot.com/feeds/posts/default",
+    "title": "Famicomblog",
+    "site": "https://famicomblog.blogspot.com",
+    "topic": "Retro gaming, Famicom, NES, Nintendo, Retro games"
+  },
+  {
     "url": "https://www.federalbaseball.com/rss/index.xml",
     "title": "Federal Baseball",
     "site": "https://www.federalbaseball.com",
     "topic": "Sport, United States, Baseball"
+  },
+  {
+    "url": "https://communityblog.fedoraproject.org/feed/",
+    "title": "Fedora Community Blog",
+    "site": "https://communityblog.fedoraproject.org",
+    "topic": "Linux, Open source, Fedora"
+  },
+  {
+    "url": "https://fedoramagazine.org/feed/",
+    "title": "Fedora Magazine",
+    "site": "https://fedoramagazine.org",
+    "topic": "Linux, Open source, Fedora, Desktop Linux"
+  },
+  {
+    "url": "https://frgcb.blogspot.com/feeds/posts/default",
+    "title": "Finnish Retro Game Comparison Blog",
+    "site": "https://frgcb.blogspot.com",
+    "topic": "Retro gaming, Classic games, Vintage computing, Retro games"
+  },
+  {
+    "url": "https://www.fosslinux.com/feed",
+    "title": "FOSS Linux",
+    "site": "https://www.fosslinux.com",
+    "topic": "Linux, Open source, Tutorials, Desktop Linux"
+  },
+  {
+    "url": "https://fosspost.org/feed/",
+    "title": "FOSS Post",
+    "site": "https://fosspost.org",
+    "topic": "Linux, Open source, Desktop Linux"
   },
   {
     "url": "https://cms.freemalaysiatoday.com/category/nation/feed",
@@ -550,6 +676,18 @@
     "title": "GCN Ireland",
     "site": "https://gcn.ie",
     "topic": "Ireland, News, LGBTQ+, Culture"
+  },
+  {
+    "url": "https://www.gentoo.org/feeds/news.xml",
+    "title": "Gentoo Linux News",
+    "site": "https://www.gentoo.org/news/",
+    "topic": "Linux, Open source, Gentoo, Releases"
+  },
+  {
+    "url": "https://blog.grahambates.com/index.xml",
+    "title": "Gigabates",
+    "site": "https://blog.grahambates.com",
+    "topic": "Retro gaming, Amiga, Homebrew, Retro games"
   },
   {
     "url": "https://www.gimmesomeoven.com/feed/",
@@ -624,10 +762,22 @@
     "topic": "East Africa, News, Tanzania, Community"
   },
   {
+    "url": "https://www.howtoretro.com/feed/",
+    "title": "How To Retro",
+    "site": "https://www.howtoretro.com",
+    "topic": "Retro gaming, Classic games, Hardware, Retro games"
+  },
+  {
     "url": "https://www.howwemadeitinafrica.com/feed",
     "title": "How we made it in Africa",
     "site": "https://www.howwemadeitinafrica.com",
     "topic": "Africa, News, Business"
+  },
+  {
+    "url": "https://huguesjohnson.com/rss/rss.xml",
+    "title": "Hugues Johnson",
+    "site": "https://huguesjohnson.com",
+    "topic": "Retro gaming, Classic games, History, Retro games"
   },
   {
     "url": "https://www.hydrogenfuelnews.com/feed/",
@@ -640,6 +790,18 @@
     "title": "Ice Hockey UK",
     "site": "https://www.icehockeyuk.co.uk",
     "topic": "Sport, United Kingdom, Ice hockey"
+  },
+  {
+    "url": "https://indiegamerchick.com/feed/",
+    "title": "Indie Gamer Chick",
+    "site": "https://indiegamerchick.com",
+    "topic": "Retro gaming, Classic games, Reviews, Arcade, Retro games"
+  },
+  {
+    "url": "https://www.indieretronews.com/feeds/posts/default",
+    "title": "Indie Retro News",
+    "site": "https://www.indieretronews.com",
+    "topic": "Retro gaming, Homebrew, Amiga, Commodore 64, ZX Spectrum, Retro games, C64"
   },
   {
     "url": "https://invictalinux.co.uk/feed/",
@@ -672,6 +834,12 @@
     "topic": "Ireland, News, Technology"
   },
   {
+    "url": "https://feed.itsfoss.com/",
+    "title": "It's FOSS",
+    "site": "https://itsfoss.com",
+    "topic": "Linux, Open source, Tutorials, Desktop Linux"
+  },
+  {
     "url": "https://japan-forward.com/feed/",
     "title": "JAPAN Forward",
     "site": "https://japan-forward.com",
@@ -684,6 +852,12 @@
     "topic": "Kenya, News"
   },
   {
+    "url": "https://www.kali.org/rss.xml",
+    "title": "Kali Linux Blog",
+    "site": "https://www.kali.org/blog/",
+    "topic": "Linux, Open source, Kali Linux, Releases"
+  },
+  {
     "url": "https://kalynskitchen.com/feed/",
     "title": "Kalyn's Kitchen",
     "site": "https://kalynskitchen.com",
@@ -694,6 +868,18 @@
     "title": "Kawaling Pinoy",
     "site": "https://www.kawalingpinoy.com",
     "topic": "Philippines, News, Food, Recipes"
+  },
+  {
+    "url": "https://kde.org/index.xml",
+    "title": "KDE News",
+    "site": "https://kde.org/announcements/",
+    "topic": "Linux, Open source, KDE, Plasma, Desktop Linux"
+  },
+  {
+    "url": "https://kdenlive.org/index.xml",
+    "title": "Kdenlive",
+    "site": "https://kdenlive.org",
+    "topic": "Linux, Open source, KDE, Video editing"
   },
   {
     "url": "https://kelownacapnews.com/feed/",
@@ -726,16 +912,76 @@
     "topic": "Local news, Leeds, United Kingdom"
   },
   {
+    "url": "https://8bitlegends.com/feed/",
+    "title": "Legends of the 8-bit Scene",
+    "site": "https://8bitlegends.com",
+    "topic": "Retro gaming, Commodore 64, Atari, Amiga, Retro games, C64"
+  },
+  {
+    "url": "https://www.linuxfoundation.org/blog/rss.xml",
+    "title": "Linux Foundation Blog",
+    "site": "https://www.linuxfoundation.org/blog",
+    "topic": "Linux, Open source, News"
+  },
+  {
+    "url": "https://linuxhint.com/feed/",
+    "title": "Linux Hint",
+    "site": "https://linuxhint.com",
+    "topic": "Linux, Open source, Tutorials"
+  },
+  {
+    "url": "https://www.linuxjournal.com/node/feed",
+    "title": "Linux Journal",
+    "site": "https://www.linuxjournal.com",
+    "topic": "Linux, Open source, News"
+  },
+  {
     "url": "https://www.kernel.org/feeds/kdist.xml",
     "title": "Linux kernel releases",
     "site": "https://www.kernel.org/",
     "topic": "Linux"
   },
   {
+    "url": "https://www.linux-magazine.com/rss/feed/lmi_news",
+    "title": "Linux Magazine",
+    "site": "https://www.linux-magazine.com",
+    "topic": "Linux, Open source, News"
+  },
+  {
     "url": "https://blog.linuxmint.com/?feed=rss2",
     "title": "Linux Mint blog",
     "site": "https://blog.linuxmint.com/",
     "topic": "Linux"
+  },
+  {
+    "url": "https://www.linuxtoday.com/feed/",
+    "title": "Linux Today",
+    "site": "https://www.linuxtoday.com",
+    "topic": "Linux, Open source, News, Tutorials"
+  },
+  {
+    "url": "https://www.linux.com/feed/",
+    "title": "Linux.com",
+    "site": "https://www.linux.com",
+    "topic": "Linux, Open source, News"
+  },
+  {
+    "url": "https://linuxblog.io/feed/",
+    "title": "LinuxBlog.io",
+    "site": "https://linuxblog.io",
+    "topic": "Linux, Open source, Tutorials, System administration"
+  },
+  {
+    "url": "https://www.linuxinsider.com/rss-feed",
+    "title": "LinuxInsider",
+    "site": "https://www.linuxinsider.com",
+    "topic": "Linux, Open source, News"
+  },
+  {
+    "url": "https://linuxjedi.co.uk/feed/",
+    "title": "LinuxJedi’s Retro Blog",
+    "site": "https://linuxjedi.co.uk",
+    "topic": "Retro gaming, Amiga, Vintage computing, Linux, Retro games"
   },
   {
     "url": "https://www.livelaw.in/google_feeds.xml",
@@ -786,10 +1032,22 @@
     "topic": "Local news, Greater Manchester, United Kingdom"
   },
   {
+    "url": "https://www.megavisions.net/feed/",
+    "title": "Mega Visions",
+    "site": "https://www.megavisions.net",
+    "topic": "Retro gaming, Sega, Classic games, Retro games"
+  },
+  {
     "url": "https://mekongreview.com/feed/",
     "title": "Mekong Review",
     "site": "https://mekongreview.com",
     "topic": "Southeast Asia, Books, Culture"
+  },
+  {
+    "url": "https://memorycard.dev/feed/",
+    "title": "Memory Card",
+    "site": "https://memorycard.dev",
+    "topic": "Retro gaming, Classic games, Reviews, Retro games"
   },
   {
     "url": "https://en.mercopress.com/rss",
@@ -876,10 +1134,28 @@
     "topic": "Music, Ireland, Indie music"
   },
   {
+    "url": "https://nicole.express/feed.xml",
+    "title": "Nicole Express",
+    "site": "https://nicole.express",
+    "topic": "Retro gaming, Classic games, Vintage computing, Retro games"
+  },
+  {
     "url": "https://nigeriahealthwatch.com/articles/feed/",
     "title": "Nigeria Health Watch",
     "site": "https://articles.nigeriahealthwatch.com",
     "topic": "Nigeria, News, Public health"
+  },
+  {
+    "url": "https://www.nintendolife.com/feeds/latest/tags/retro",
+    "title": "Nintendo Life Retro",
+    "site": "https://www.nintendolife.com/retro",
+    "topic": "Retro gaming, Classic games, Nintendo, Retro games"
+  },
+  {
+    "url": "https://nixos.org/blog/feed.xml",
+    "title": "NixOS News",
+    "site": "https://nixos.org/blog/",
+    "topic": "Linux, Open source, NixOS, Nix, Releases"
   },
   {
     "url": "https://www.nme.com/feed",
@@ -900,6 +1176,12 @@
     "topic": "Food, Recipes, Fermentation"
   },
   {
+    "url": "https://www.oldschoolgamermagazine.com/feed/",
+    "title": "Old School Gamer Magazine",
+    "site": "https://www.oldschoolgamermagazine.com",
+    "topic": "Retro gaming, Arcade, Console gaming, Retro games"
+  },
+  {
     "url": "https://www.omgubuntu.co.uk/feed",
     "title": "OMG! Ubuntu!",
     "site": "https://www.omgubuntu.co.uk/",
@@ -916,6 +1198,18 @@
     "title": "OnLanka",
     "site": "https://www.onlanka.com",
     "topic": "Sri Lanka, News"
+  },
+  {
+    "url": "https://news.opensuse.org/feed.xml",
+    "title": "openSUSE News",
+    "site": "https://news.opensuse.org",
+    "topic": "Linux, Open source, openSUSE, Tumbleweed, Leap, Releases"
+  },
+  {
+    "url": "https://ostechnix.com/feed/",
+    "title": "OSTechNix",
+    "site": "https://ostechnix.com",
+    "topic": "Linux, Open source, Tutorials, System administration"
   },
   {
     "url": "https://www.odt.co.nz/sitemaps/odt/rss",
@@ -978,6 +1272,18 @@
     "topic": "Linux"
   },
   {
+    "url": "https://planet.gnome.org/rss20.xml",
+    "title": "Planet GNOME",
+    "site": "https://planet.gnome.org/",
+    "topic": "Linux, GNOME, Desktop Linux"
+  },
+  {
+    "url": "https://planet.kde.org/atom.xml",
+    "title": "Planet KDE",
+    "site": "https://planet.kde.org/",
+    "topic": "Linux, KDE, Plasma, Desktop Linux"
+  },
+  {
     "url": "https://www.powermag.com/feed/",
     "title": "POWER Magazine",
     "site": "https://www.powermag.com",
@@ -1020,6 +1326,12 @@
     "topic": "Philippines, News"
   },
   {
+    "url": "https://www.raspberrypi.com/news/feed/",
+    "title": "Raspberry Pi News",
+    "site": "https://www.raspberrypi.com/news/",
+    "topic": "Linux, Open source, Raspberry Pi, Hardware, Makers"
+  },
+  {
     "url": "https://www.recipetineats.com/feed/",
     "title": "RecipeTin Eats",
     "site": "https://www.recipetineats.com",
@@ -1032,6 +1344,12 @@
     "topic": "Australia, News, Canberra, Local news"
   },
   {
+    "url": "https://relativenostalgia.com/posts_feed",
+    "title": "Relative Nostalgia",
+    "site": "https://relativenostalgia.com",
+    "topic": "Retro gaming, Classic games, Hardware, Retro games"
+  },
+  {
     "url": "https://remembersingapore.org/feed/",
     "title": "Remember Singapore",
     "site": "https://remembersingapore.org",
@@ -1042,6 +1360,84 @@
     "title": "RenewEconomy",
     "site": "https://reneweconomy.com.au",
     "topic": "Energy, Environment, Australia, Renewable energy"
+  },
+  {
+    "url": "https://retroarcadia.blog/feed/",
+    "title": "Retro Arcadia",
+    "site": "https://retroarcadia.blog",
+    "topic": "Retro gaming, Classic games, Reviews, Retro games"
+  },
+  {
+    "url": "https://retrododo.com/rss/",
+    "title": "Retro Dodo",
+    "site": "https://retrododo.com",
+    "topic": "Retro gaming, Handhelds, Emulation, Hardware, Retro games"
+  },
+  {
+    "url": "https://retrogamecoders.com/feed/",
+    "title": "Retro Game Coders",
+    "site": "https://retrogamecoders.com",
+    "topic": "Retro gaming, Homebrew, Classic games, Retro games"
+  },
+  {
+    "url": "https://retrogamesuperhyper.com/feed/atom/",
+    "title": "Retro Game SuperHyper",
+    "site": "https://retrogamesuperhyper.com",
+    "topic": "Retro gaming, Arcade, Classic games, Retro games"
+  },
+  {
+    "url": "https://www.retrogamerrandomness.com/feeds/posts/default",
+    "title": "Retro Gamer Randomness",
+    "site": "https://www.retrogamerrandomness.com",
+    "topic": "Retro gaming, Classic games, Collecting, Retro games"
+  },
+  {
+    "url": "https://retrogamingofdenver.com/blogs/news.atom",
+    "title": "Retro Gaming of Denver",
+    "site": "https://retrogamingofdenver.com/blogs/news",
+    "topic": "Retro gaming, Hardware, Collecting, Retro games"
+  },
+  {
+    "url": "https://retro-haven.neocities.org/feed.xml",
+    "title": "Retro Haven",
+    "site": "https://retro-haven.neocities.org",
+    "topic": "Retro gaming, Classic games, Collecting, Retro games"
+  },
+  {
+    "url": "https://retromegabit.com/feed/",
+    "title": "Retro Megabit",
+    "site": "https://retromegabit.com",
+    "topic": "Retro gaming, Collecting, Classic games, Retro games"
+  },
+  {
+    "url": "https://www.retro32.com/blogs/articles.atom",
+    "title": "Retro32",
+    "site": "https://www.retro32.com",
+    "topic": "Retro gaming, Amiga, Vintage computing, Retro games"
+  },
+  {
+    "url": "https://retro365.blog/feed/",
+    "title": "Retro365",
+    "site": "https://retro365.blog",
+    "topic": "Retro gaming, Classic games, History, Retro games"
+  },
+  {
+    "url": "https://retromash.com/feed/",
+    "title": "Retromash",
+    "site": "https://retromash.com",
+    "topic": "Retro gaming, Collecting, Classic games, Retro games"
+  },
+  {
+    "url": "https://www.retronator.com/rss",
+    "title": "Retronator",
+    "site": "https://www.retronator.com",
+    "topic": "Retro gaming, Pixel art, Culture, Retro games"
+  },
+  {
+    "url": "https://retrostuff.org/feed/",
+    "title": "retrostuff",
+    "site": "https://retrostuff.org",
+    "topic": "Retro gaming, Hardware, Restoration, Retro games"
   },
   {
     "url": "https://rioonwatch.org/?feed=rss2",
@@ -1108,6 +1504,12 @@
     "title": "SBS News",
     "site": "https://www.sbs.com.au/news",
     "topic": "Australia, News"
+  },
+  {
+    "url": "https://scanlineartifacts.co.uk/feed/",
+    "title": "Scanline Artifacts",
+    "site": "https://scanlineartifacts.co.uk",
+    "topic": "Retro gaming, Classic games, Video, Retro games"
   },
   {
     "url": "https://blog.sciencemuseum.org.uk/feed/",
@@ -1188,10 +1590,28 @@
     "topic": "Design, Architecture, Web design"
   },
   {
+    "url": "https://steamdeckhq.com/feed/",
+    "title": "Steam Deck HQ",
+    "site": "https://steamdeckhq.com",
+    "topic": "Linux, Open source, Linux gaming, Gaming, Steam Deck"
+  },
+  {
+    "url": "https://store.steampowered.com/feeds/news/app/1675200/",
+    "title": "Steam Deck News",
+    "site": "https://store.steampowered.com/news/app/1675200",
+    "topic": "Linux, Open source, Linux gaming, Gaming, Steam Deck"
+  },
+  {
     "url": "https://www.sunnysouthnews.com/feed/",
     "title": "Sunny South News",
     "site": "https://sunnysouthnews.com",
     "topic": "Canada, News, Alberta, Local news"
+  },
+  {
+    "url": "https://superchartisland.com/feed/atom/",
+    "title": "Super Chart Island",
+    "site": "https://superchartisland.com",
+    "topic": "Retro gaming, Classic games, History, Retro games"
   },
   {
     "url": "https://hub.suttons.co.uk/feed",
@@ -1218,6 +1638,12 @@
     "topic": "Australia, News, Tasmania, Local news"
   },
   {
+    "url": "https://tecadmin.net/feed/",
+    "title": "TecAdmin",
+    "site": "https://tecadmin.net",
+    "topic": "Linux, Open source, Ubuntu, Tutorials, System administration"
+  },
+  {
     "url": "https://www.techadvisor.com/feed",
     "title": "Tech Advisor",
     "site": "https://www.techadvisor.com/",
@@ -1228,6 +1654,12 @@
     "title": "Techmandu",
     "site": "https://techmandu.com",
     "topic": "Nepal, News, Technology"
+  },
+  {
+    "url": "https://www.tecmint.com/feed/",
+    "title": "Tecmint",
+    "site": "https://www.tecmint.com",
+    "topic": "Linux, Open source, Tutorials, System administration"
   },
   {
     "url": "https://telanganatoday.com/feed",
@@ -1252,6 +1684,12 @@
     "title": "The Almond Eater",
     "site": "https://thealmondeater.com",
     "topic": "Food, Recipes"
+  },
+  {
+    "url": "https://arcadeblogger.com/feed/",
+    "title": "The Arcade Blogger",
+    "site": "https://arcadeblogger.com",
+    "topic": "Retro gaming, Arcade, Hardware, Restoration, Retro games"
   },
   {
     "url": "https://www.theargus.co.uk/news/rss/",
@@ -1288,6 +1726,12 @@
     "title": "The Daily NK",
     "site": "https://www.dailynk.com/english/",
     "topic": "South Korea, 한국, News, North Korea, English"
+  },
+  {
+    "url": "https://www.thedreamcastjunkyard.co.uk/feeds/posts/default",
+    "title": "The Dreamcast Junkyard",
+    "site": "https://www.thedreamcastjunkyard.co.uk",
+    "topic": "Retro gaming, Dreamcast, Sega, Retro games"
   },
   {
     "url": "https://thedriven.io/feed/",
@@ -1482,6 +1926,12 @@
     "topic": "Linux, Open source"
   },
   {
+    "url": "https://www.timeextension.com/feeds/latest",
+    "title": "Time Extension",
+    "site": "https://www.timeextension.com",
+    "topic": "Retro gaming, Classic games, Hardware, History, Retro games"
+  },
+  {
     "url": "https://tinctureofmuseum.wordpress.com/feed/",
     "title": "Tincture of Museum",
     "site": "https://tinctureofmuseum.wordpress.com/",
@@ -1512,6 +1962,36 @@
     "topic": "Gardening, United Kingdom"
   },
   {
+    "url": "https://ubports.com/blog/ubports-news-1/feed",
+    "title": "UBports Blog",
+    "site": "https://ubports.com/blog",
+    "topic": "Linux, Open source, Ubuntu Touch, Mobile"
+  },
+  {
+    "url": "https://ubuntu.com/blog/feed",
+    "title": "Ubuntu Blog",
+    "site": "https://ubuntu.com/blog",
+    "topic": "Linux, Open source, Ubuntu, Canonical"
+  },
+  {
+    "url": "https://ubuntu-mate.org/rss.xml",
+    "title": "Ubuntu MATE",
+    "site": "https://ubuntu-mate.org/blog/",
+    "topic": "Linux, Open source, Ubuntu, Desktop Linux"
+  },
+  {
+    "url": "https://ubuntustudio.org/feed/",
+    "title": "Ubuntu Studio",
+    "site": "https://ubuntustudio.org",
+    "topic": "Linux, Open source, Ubuntu, Audio, Multimedia"
+  },
+  {
+    "url": "https://ubuntuhandbook.org/index.php/feed/",
+    "title": "UbuntuHandbook",
+    "site": "https://ubuntuhandbook.org",
+    "topic": "Linux, Open source, Ubuntu, Tutorials, Desktop Linux"
+  },
+  {
     "url": "https://www.udiscovermusic.com/feed/",
     "title": "uDiscover Music",
     "site": "https://www.udiscovermusic.com",
@@ -1522,6 +2002,12 @@
     "title": "Ukrinform English",
     "site": "https://www.ukrinform.net",
     "topic": "Europe, News, Ukraine"
+  },
+  {
+    "url": "https://www.unixtutorial.org/index.xml",
+    "title": "Unix Tutorial",
+    "site": "https://www.unixtutorial.org",
+    "topic": "Linux, Open source, Tutorials, System administration"
   },
   {
     "url": "https://www.utilitydive.com/feeds/news/",
@@ -1536,10 +2022,22 @@
     "topic": "Museums, Arts, Design, London"
   },
   {
+    "url": "https://www.vintagecomputing.com/index.php/feed",
+    "title": "Vintage Computing and Gaming",
+    "site": "https://www.vintagecomputing.com",
+    "topic": "Retro gaming, Vintage computing, Retro games"
+  },
+  {
     "url": "https://vulcanpost.com/feed/",
     "title": "Vulcan Post",
     "site": "https://vulcanpost.com",
     "topic": "Singapore, Technology, Business, Southeast Asia"
+  },
+  {
+    "url": "https://wackoid.com/feed/",
+    "title": "Wackoid",
+    "site": "https://wackoid.com",
+    "topic": "Retro gaming, Classic games, Retro games"
   },
   {
     "url": "https://www.walesonline.co.uk/news/?service=rss",
