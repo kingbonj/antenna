@@ -4,4 +4,6 @@
     <color name="widget_ink">@color/textColorPrimaryDark</color>
     <color name="widget_secondary">@color/textColorSecondaryDark</color>
     <color name="widget_accent">@color/colorAccentDark</color>
+    <color name="widget_art_matte">#45403D</color>
+    <color name="widget_button_ink">#282828</color>
 </resources>

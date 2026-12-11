@@ -162,6 +162,17 @@ object StationArtwork {
             .into(target)
     }
 
+    internal fun loadWidget(context: Context, station: DataRadioStation, size: Int, target: Target) {
+        val choice = choice(context, station)
+        val drawable = fallback(context, station, choice)
+        val uri = artworkUri(context, station, choice)
+        if (uri == null) {
+            target.onBitmapLoaded(drawable.toBitmap(size, size), Picasso.LoadedFrom.MEMORY)
+            return
+        }
+        Picasso.get().load(uri).resize(size, size).centerInside().onlyScaleDown().error(drawable).into(target)
+    }
+
     internal fun saveSymbol(context: Context, station: DataRadioStation, symbol: ArtworkSymbol, color: Int) =
         save(context, station, "${symbol.name}|${formatColor(color)}")
 

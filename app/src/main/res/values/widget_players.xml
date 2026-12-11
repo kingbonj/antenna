@@ -27,5 +27,22 @@
     <color name="widget_surface">@color/gruvboxSurfaceLight</color>
     <color name="widget_ink">@color/textColorPrimary</color>
     <color name="widget_secondary">@color/textColorSecondary</color>
+    <color name="widget_art_secondary">#EBDBB2</color>
     <color name="widget_accent">@color/colorAccent</color>
+    <color name="widget_art_matte">#EBDBB2</color>
+    <color name="widget_button_ink">#FBF1C7</color>
+
+    <style name="AntennaWidgetControl">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/widget_ink</item>
+    </style>
+
+    <style name="AntennaWidgetControl.Toggle">
+        <item name="android:background">@drawable/widget_play_button</item>
+        <item name="android:padding">11dp</item>
+        <item name="android:tint">@color/widget_button_ink</item>
+    </style>
 </resources>

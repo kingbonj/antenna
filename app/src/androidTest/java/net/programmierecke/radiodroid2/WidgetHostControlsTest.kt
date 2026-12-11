@@ -3,15 +3,18 @@ package net.programmierecke.radiodroid2
 import android.appwidget.*
 import android.content.ComponentName
 import android.content.Intent
+import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
 import android.util.SizeF
 import android.view.View
+import android.widget.ImageView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.ActivityTestRule
 import androidx.test.uiautomator.*
 import net.programmierecke.radiodroid2.widgets.*
+import net.programmierecke.radiodroid2.podcast.PodcastShow
 import net.programmierecke.radiodroid2.tests.utils.TestUtils
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil
 import net.programmierecke.radiodroid2.players.PlayState
@@ -35,7 +38,8 @@ class WidgetHostControlsTest {
         val stations = listOf(71, 72).map { index -> TestUtils.generateFakeRadioStation(index).apply {
             StreamUrl = "http://example.invalid/$index/audio.mp3"
         } }
-        instrumentation.runOnMainSync { app.favouriteManager.addMultiple(stations) }
+        val playbackSource = WidgetSource.Series(PodcastShow("Widget test series", "https://example.invalid/feed"),
+            stations.map(::WidgetEntry))
         val manager = AppWidgetManager.getInstance(app)
         val host = AppWidgetHost(app, 7321)
         val providers = listOf(CompactWidgetProvider::class.java, MediumWidgetProvider::class.java, LargeWidgetProvider::class.java)
@@ -71,9 +75,12 @@ class WidgetHostControlsTest {
                 assertEquals(WidgetSource.Favorites, WidgetSources.read(app, id))
                 lateinit var view: AppWidgetHostView
                 instrumentation.runOnMainSync {
+                    WidgetSources.write(app, id, playbackSource)
+                    WidgetPlayers.update(app, id)
                     view = host.createView(activity.activity, id, info)
                     activity.activity.findViewById<android.view.ViewGroup>(android.R.id.content).addView(view)
-                    for (size in listOf(SizeF(160f, 52f), SizeF(210f, 130f), SizeF(345f, 265f))) {
+                    for (size in listOf(SizeF(160f, 52f), SizeF(322f, 54f), SizeF(224f, 120f),
+                        SizeF(270f, 152f), SizeF(360f, 228f), SizeF(360f, 324f))) {
                         if (android.os.Build.VERSION.SDK_INT >= 31) {
                             view.updateAppWidgetSize(Bundle(), listOf(size))
                         } else {
@@ -86,8 +93,22 @@ class WidgetHostControlsTest {
                         view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                             View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
                         view.layout(0, 0, width, height)
-                        assertNotNull(view.findViewById<View>(R.id.widget_toggle))
-                        assertTrue(view.findViewById<View>(R.id.widget_artwork).isClickable)
+                        val artwork = requireNotNull(view.findViewById<ImageView>(R.id.widget_artwork))
+                        assertTrue(artwork.isClickable)
+                        assertEquals(ImageView.ScaleType.FIT_CENTER, artwork.scaleType)
+                        assertTrue(artwork.width > 0)
+                        assertEquals(artwork.width, artwork.height)
+                        val backdrop = requireNotNull(view.findViewById<ImageView>(R.id.widget_backdrop))
+                        val card = requireNotNull(view.findViewById<View>(android.R.id.background))
+                        assertEquals(ImageView.ScaleType.CENTER_CROP, backdrop.scaleType)
+                        assertEquals(card.width, backdrop.width)
+                        assertEquals(card.height, backdrop.height)
+                        assertTrue((artwork.drawable as BitmapDrawable).bitmap.sameAs((backdrop.drawable as BitmapDrawable).bitmap))
+                        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.widget_art_shade).visibility)
+                        val toggle = requireNotNull(view.findViewById<View>(R.id.widget_toggle))
+                        assertTrue(toggle.isClickable)
+                        assertTrue(toggle.width >= (48 * density).toInt())
+                        assertTrue(toggle.height >= (48 * density).toInt())
                     }
                 }
                 if (provider == MediumWidgetProvider::class.java) {

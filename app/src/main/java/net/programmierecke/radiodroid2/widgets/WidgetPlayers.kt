@@ -13,6 +13,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.SizeF
 import android.util.SparseArray
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.graphics.drawable.toBitmap
@@ -25,6 +26,7 @@ import net.programmierecke.radiodroid2.StationSaveManager
 import net.programmierecke.radiodroid2.players.PlayState
 import net.programmierecke.radiodroid2.station.DataRadioStation
 import net.programmierecke.radiodroid2.station.StationArtwork
+import kotlin.math.roundToInt
 
 /** Playback state is shared. Every widget keeps its own configured source. */
 object WidgetPlayers {
@@ -37,6 +39,14 @@ object WidgetPlayers {
     private var collection: Pair<Int, StationSaveManager>? = null
     private val artwork = SparseArray<Cover>()
     private val main = Handler(Looper.getMainLooper())
+    private val compact = SizeF(146f, 48f)
+    private val wideCompact = SizeF(302f, 48f)
+    private val medium = SizeF(208f, 108f)
+    private val wideMedium = SizeF(302f, 108f)
+    private val large = SizeF(250f, 148f)
+    private val wide = SizeF(302f, 148f)
+    private val tall = SizeF(342f, 186f)
+    private val portrait = SizeF(302f, 308f)
 
     private data class Playback(
         val station: WidgetEntry?,
@@ -153,26 +163,31 @@ object WidgetPlayers {
         val defaultLayout = providers.entries.firstOrNull { ComponentName(context, it.key) == provider }?.value ?: return
         val source = WidgetSources.read(context, id)
         val display = display(context, id, source)
-        val cover = artwork[id]?.takeIf { it.entry == display.entry }?.bitmap
-        val medium = SizeF(172f, 116f)
-        val large = if (defaultLayout == R.layout.widget_large) SizeF(228f, 144f) else SizeF(320f, 245f)
+        val cover = artwork[id]?.takeIf { it.entry == display.entry }
         val views = if (Build.VERSION.SDK_INT >= 31) {
-            RemoteViews(mapOf(
-                SizeF(146f, 48f) to render(context, id, R.layout.widget_compact, display, cover),
-                medium to render(context, id, R.layout.widget_medium, display, cover),
-                large to render(context, id, R.layout.widget_large, display, cover)
-            ))
+            RemoteViews(buildMap {
+                put(compact, render(context, id, R.layout.widget_compact, display, cover))
+                put(wideCompact, render(context, id, R.layout.widget_compact, display, cover, transport = true))
+                put(medium, render(context, id, R.layout.widget_medium, display, cover))
+                put(wideMedium, render(context, id, R.layout.widget_medium, display, cover))
+                for ((size, artSize) in listOf(large to 72f, wide to 124f, tall to 160f)) {
+                    put(size, render(context, id, R.layout.widget_large, display, cover, artSize))
+                }
+                put(portrait, render(context, id, R.layout.widget_large_portrait, display, cover))
+            })
         } else {
             val options = manager.getAppWidgetOptions(id)
             val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
             val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
             val layout = when {
                 width == 0 || height == 0 -> defaultLayout
+                width >= portrait.width && height >= portrait.height -> R.layout.widget_large_portrait
                 width >= large.width && height >= large.height -> R.layout.widget_large
                 width >= medium.width && height >= medium.height -> R.layout.widget_medium
                 else -> R.layout.widget_compact
             }
-            render(context, id, layout, display, cover)
+            render(context, id, layout, display, cover,
+                transport = layout != R.layout.widget_compact || width >= wideCompact.width)
         }
         manager.updateAppWidget(id, views)
         if (artwork[id]?.entry == display.entry) return
@@ -204,16 +219,46 @@ object WidgetPlayers {
         return Display(title, subtitle, entry, playing, source !is WidgetSource.Item && items.size > 1, seek, configured)
     }
 
-    private fun render(context: Context, id: Int, layout: Int, state: Display, cover: Bitmap?): RemoteViews =
+    private fun render(context: Context, id: Int, layout: Int, state: Display, cover: Cover?, artSize: Float = 0f,
+                       transport: Boolean = layout != R.layout.widget_compact): RemoteViews =
         RemoteViews(context.packageName, layout).apply {
             val open = PendingIntent.getActivity(context, id, Intent(context, ActivityMain::class.java)
                 .setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_IMMUTABLE)
             setTextViewText(R.id.widget_title, state.title)
             setTextViewText(R.id.widget_subtitle, state.subtitle)
-            setViewVisibility(R.id.widget_subtitle, if (state.subtitle.isEmpty()) View.GONE else View.VISIBLE)
+            val showSubtitle = state.subtitle.isNotEmpty() &&
+                (layout != R.layout.widget_compact || context.resources.configuration.fontScale < 1.5f)
+            setViewVisibility(R.id.widget_subtitle, when {
+                showSubtitle -> View.VISIBLE
+                layout == R.layout.widget_large -> View.INVISIBLE
+                else -> View.GONE
+            })
             setOnClickPendingIntent(R.id.widget_artwork, open)
-            if (cover != null) setImageViewBitmap(R.id.widget_artwork, cover)
+            val art = cover?.bitmap
+            if (art != null) setImageViewBitmap(R.id.widget_artwork, art)
+            else setImageViewResource(R.id.widget_artwork, R.mipmap.ic_launcher)
+            // Share the artwork across layouts and both image views in the RemoteViews bitmap cache.
+            setImageViewBitmap(R.id.widget_backdrop, art)
+            setOnClickPendingIntent(R.id.widget_backdrop, if (art != null) open else null)
+            setViewVisibility(R.id.widget_art_shade, if (art != null) View.VISIBLE else View.GONE)
+            val titleInk = if (art != null) R.color.textColorPrimaryDark else R.color.widget_ink
+            val subtitleInk = if (art != null) R.color.widget_art_secondary else R.color.widget_secondary
+            if (Build.VERSION.SDK_INT >= 31) {
+                setColor(R.id.widget_title, "setTextColor", titleInk)
+                setColor(R.id.widget_subtitle, "setTextColor", subtitleInk)
+                setColorStateList(R.id.widget_previous, "setImageTintList", titleInk)
+                setColorStateList(R.id.widget_next, "setImageTintList", titleInk)
+            } else {
+                setTextColor(R.id.widget_title, context.getColor(titleInk))
+                setTextColor(R.id.widget_subtitle, context.getColor(subtitleInk))
+                setInt(R.id.widget_previous, "setColorFilter", context.getColor(titleInk))
+                setInt(R.id.widget_next, "setColorFilter", context.getColor(titleInk))
+            }
+            if (Build.VERSION.SDK_INT >= 31 && artSize > 0f) {
+                setViewLayoutWidth(R.id.widget_artwork, artSize, TypedValue.COMPLEX_UNIT_DIP)
+                setViewLayoutHeight(R.id.widget_artwork, artSize, TypedValue.COMPLEX_UNIT_DIP)
+            }
             setImageViewResource(R.id.widget_toggle, if (state.playing) R.drawable.widget_pause else R.drawable.widget_play)
             setContentDescription(R.id.widget_toggle, context.getString(if (state.playing) R.string.detail_pause else R.string.detail_play))
             setOnClickPendingIntent(R.id.widget_toggle, when {
@@ -221,11 +266,11 @@ object WidgetPlayers {
                 state.entry == null -> open
                 else -> WidgetActions.pending(context, id, WidgetActions.TOGGLE)
             })
-            if (layout != R.layout.widget_compact) {
-                setOnClickPendingIntent(R.id.widget_logo, open)
-                val visibility = if (state.skip || state.seek) View.VISIBLE else View.GONE
-                setViewVisibility(R.id.widget_previous, visibility)
-                setViewVisibility(R.id.widget_next, visibility)
+            if (layout != R.layout.widget_compact) setOnClickPendingIntent(R.id.widget_logo, open)
+            val navigation = transport && (state.skip || state.seek)
+            setViewVisibility(R.id.widget_previous, if (navigation) View.VISIBLE else View.GONE)
+            setViewVisibility(R.id.widget_next, if (navigation) View.VISIBLE else View.GONE)
+            if (navigation) {
                 setImageViewResource(R.id.widget_previous, if (state.seek) R.drawable.widget_rewind else R.drawable.widget_previous)
                 setImageViewResource(R.id.widget_next, if (state.seek) R.drawable.widget_forward else R.drawable.widget_next)
                 setContentDescription(R.id.widget_previous, context.getString(if (state.seek) R.string.widget_rewind else R.string.widget_previous))
@@ -241,10 +286,11 @@ object WidgetPlayers {
             .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id), PendingIntent.FLAG_IMMUTABLE)
 
     private fun loadCover(context: Context, id: Int, entry: WidgetEntry) {
+        val edge = (180 * context.resources.displayMetrics.density).roundToInt().coerceIn(180, 384)
         val target = object : Target {
             override fun onPrepareLoad(placeHolderDrawable: Drawable?) = Unit
             override fun onBitmapFailed(error: Exception, drawable: Drawable?) {
-                drawable?.let { publish(it.toBitmap(128, 128)) }
+                drawable?.let { publish(it.toBitmap(edge, edge)) }
             }
             override fun onBitmapLoaded(bitmap: Bitmap, from: Picasso.LoadedFrom) = publish(bitmap)
 
@@ -255,6 +301,6 @@ object WidgetPlayers {
             }
         }
         artwork.put(id, Cover(entry, target))
-        StationArtwork.loadShortcut(context, entry.station(), target)
+        StationArtwork.loadWidget(context, entry.station(), edge, target)
     }
 }
