@@ -57,10 +57,18 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         ARTICLES(R.string.signals_articles), FEEDS(R.string.signals_feeds), PODCASTS(R.string.podcasts)
     }
 
+    private data class ArticleGroup(val item: SignalArticle, val count: Int = 1)
+
+    private data class Timeline(
+        val feed: String?, val unread: Boolean, val includeUnfollowedSaved: Boolean, val offset: Int,
+        val groups: List<ArticleGroup>, val next: SignalArticleCursor
+    )
+
     private val model get() = Signals.get(requireContext())
     private val host get() = requireActivity() as ActivityMain
     private val notifications get() = SubscriptionNotifications.get(requireContext())
     private lateinit var adapter: SignalRows
+    private lateinit var list: RecyclerView
     private lateinit var status: TextView
     private lateinit var choose: TextView
     private lateinit var unread: TextView
@@ -75,8 +83,10 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     private var onlineResults = emptyList<SignalSource>()
     private var query = ""
     private var selectedFeed: String? = null
-    private var unreadOnly = false
+    private var unreadOnly = true
     private var renderJob: Job? = null
+    private var nextPageJob: Job? = null
+    private var timeline: Timeline? = null
     private var operation: Job? = null
     private var directoryBrowse = false
     private var searchFocused = false
@@ -108,7 +118,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         query = savedInstanceState?.getString(QUERY).orEmpty()
         onlineResults = emptyList()
         selectedFeed = savedInstanceState?.getString(FEED)
-        unreadOnly = savedInstanceState?.getBoolean(UNREAD) ?: false
+        unreadOnly = savedInstanceState?.getBoolean(UNREAD, true) ?: unreadOnly
         directoryBrowse = savedInstanceState?.getBoolean(BROWSE) ?: false
         searchPage = SearchPage.entries.getOrNull(savedInstanceState?.getInt(SEARCH_PAGE) ?: 0) ?: SearchPage.ARTICLES
         status = view.findViewById(R.id.signalsStatus)
@@ -144,9 +154,15 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         searchOnlineButton = view.findViewById(R.id.signalsSearchOnline)
         searchOnlineButton.setOnClickListener { searchOnline() }
         adapter = SignalRows(viewLifecycleOwner.lifecycleScope, model::saved)
-        val list = view.findViewById<RecyclerView>(R.id.signalsList).apply {
+        list = view.findViewById<RecyclerView>(R.id.signalsList).apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = this@SignalsFragment.adapter
+            addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    val last = (layoutManager as LinearLayoutManager).findLastVisibleItemPosition()
+                    if (dy > 0 && last >= this@SignalsFragment.adapter.itemCount - 8) loadMoreArticles()
+                }
+            })
         }
         swipe.refreshAtTopOf(list, ::refreshPage)
         choose.isVisible = !savedSelected
@@ -157,6 +173,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         }
         unread.setOnClickListener {
             unreadOnly = !unreadOnly
+            list.scrollToPosition(0)
             render()
         }
         older.setOnClickListener {
@@ -183,6 +200,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     }
 
     override fun onDestroyView() {
+        timeline = null
         view?.findViewById<RecyclerView>(R.id.signalsList)?.adapter = null
         super.onDestroyView()
     }
@@ -374,7 +392,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             SearchPage.FEEDS -> refreshDirectory()
             SearchPage.PODCASTS -> render()
             SearchPage.ARTICLES -> refreshArticles(
-                includePodcasts = allSelected && selectedFeed == null && query.isBlank() && !searchFocused && !unreadOnly
+                includePodcasts = allSelected && selectedFeed == null && query.isBlank() && !searchFocused
             )
         }
     }
@@ -514,6 +532,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             .setSingleChoiceItems(labels, selection) { dialog, index ->
                 selectedFeed = sources.getOrNull(index - 1)?.url
                 directoryBrowse = false
+                list.scrollToPosition(0)
                 host.invalidateOptionsMenu()
                 render()
                 dialog.dismiss()
@@ -522,6 +541,19 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     }
 
     fun hasFeedSelected() = selectedFeed != null
+
+    fun canMarkAllRead() = !savedSelected && !managementSelected && !topicMode &&
+        displayedPage() == SearchPage.ARTICLES && query.isBlank() && !searchFocused
+
+    fun markAllRead() {
+        if (!canMarkAllRead()) return
+        val feed = selectedFeed
+        work {
+            val count = model.markAllRead(feed, notifications.inbox)
+            notifications.refreshDeviceNotifications()
+            toast(resources.getQuantityString(R.plurals.signals_marked_read, count, count))
+        }
+    }
 
     private fun preview(url: String) = work {
         val found = model.discover(url)
@@ -604,6 +636,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
 
     private fun render(debounce: Boolean = false): Job {
         renderJob?.cancel()
+        nextPageJob?.cancel()
+        timeline = null
         val term = query.trim()
         val feed = selectedFeed
         val searching = searchFocused || term.isNotEmpty()
@@ -611,13 +645,16 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         val manager = managementSelected
         searchTabs.isVisible = searching && !savedSelected && !manager && !topicMode
         feedControls.isVisible = !manager && !topicMode && page == SearchPage.ARTICLES
+        unread.isVisible = !savedSelected
+        unread.setText(if (unreadOnly) R.string.signals_unread_only else R.string.signals_all_articles)
+        host.updateSignalReadAction(this)
         saveTopicButton.isVisible = topicsSelected || (!topicMode && !manager && !savedSelected &&
             page == SearchPage.ARTICLES && SignalStore.searchWords(term).isNotEmpty())
         searchOnlineButton.isVisible = !topicMode && !manager && !savedSelected &&
             page == SearchPage.FEEDS && SignalStore.searchWords(term).isNotEmpty()
         older.isVisible = false
         val saved = savedSelected
-        val filter = unreadOnly
+        val filter = unreadOnly && !saved
         val all = allSelected
         val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
         val signals = model
@@ -691,17 +728,22 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                 showRows(shows.map(::podcastRow), if (failed) R.string.podcast_search_error else R.string.podcast_no_results)
                 return@launch
             }
-            val (subscription, articles, podcastRows) = withContext(Dispatchers.IO) {
+            val paged = !saved && term.isEmpty()
+            val includeUnfollowedSaved = all && !filter
+            val (subscription, articlePage, podcastRows) = withContext(Dispatchers.IO) {
                 val selected = feed?.let(signals.store::subscription)
-                val exact = signals.store.articles(feed, saved, term, filter, includeUnfollowedSaved = all)
-                val related = if (term.isNotEmpty() && relatedSearch) {
-                    signals.store.relatedSearch(term, signals.store.articles(feed, saved, "", filter,
-                        includeUnfollowedSaved = all))
-                } else emptyList()
-                val pod = if (all && !searching && feed == null && !filter) {
+                val result = if (paged) signals.store.timeline(feed, filter, includeUnfollowedSaved) else {
+                    val exact = signals.store.articles(feed, saved, term, filter, includeUnfollowedSaved)
+                    val related = if (term.isNotEmpty() && relatedSearch) {
+                        signals.store.relatedSearch(term, signals.store.articles(feed, saved, "", filter,
+                            includeUnfollowedSaved))
+                    } else emptyList()
+                    SignalArticlePage((exact + related).distinctBy { it.id }, null)
+                }
+                val pod = if (all && !searching && feed == null) {
                     podcasts.subscriptions() to podcasts.downloads().isNotEmpty()
                 } else emptyList<PodcastShow>() to false
-                Triple(selected, (exact + related).distinctBy { it.id }, pod)
+                Triple(selected, result, pod)
             }
             if (feed != null && subscription == null) {
                 selectedFeed = null
@@ -710,9 +752,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                 return@launch
             }
             choose.text = subscription?.source?.title ?: getString(R.string.signals_all_feeds)
-            unread.setText(if (filter) R.string.signals_unread_only else R.string.signals_all_articles)
             older.isVisible = subscription?.next?.isNotEmpty() == true && term.isEmpty() && !saved
-            val rows = articleRows(articles, canGroup = feed == null && !saved)
+            val groups = groupArticles(articlePage.articles, canGroup = feed == null && !saved)
             val (shows, downloads) = podcastRows
             val combined = buildList {
                 if (shows.isNotEmpty() || downloads) {
@@ -721,18 +762,20 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                     if (downloads) add(SignalRow(getString(R.string.signals_podcast_downloads), "", false,
                         { host.openPage(PodcastFragment.forDownloads()) }))
                 }
-                if (isNotEmpty() && rows.isNotEmpty()) {
+                if (isNotEmpty() && groups.isNotEmpty()) {
                     add(SignalRow(getString(R.string.signals_articles), "", false, heading = true))
                 }
-                addAll(rows)
             }
+            timeline = articlePage.next?.let { Timeline(feed, filter, includeUnfollowedSaved, combined.size, groups, it) }
             val failed = subscription?.failures?.let { it > 0 } == true
-            showRows(combined, when {
+            val articleRows = groups.map(::articleRow) + listOfNotNull(timeline?.let { moreArticlesRow() })
+            showRows(combined + articleRows, when {
                 failed -> R.string.signals_refresh_partial
                 term.isNotEmpty() -> R.string.signals_no_matching_articles
                 saved -> R.string.signals_saved_empty
+                filter -> R.string.signals_no_unread
                 else -> R.string.signals_empty
-            }, failed)
+            }, failed || filter && articleRows.isEmpty() && combined.isNotEmpty())
         }
         renderJob = job
         return job
@@ -744,9 +787,36 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         status.setText(message)
     }
 
+    private fun moreArticlesRow() = SignalRow(getString(R.string.signals_load_more), "", false, ::loadMoreArticles)
+
+    private fun loadMoreArticles() {
+        val current = timeline ?: return
+        if (nextPageJob?.isActive == true) return
+        val store = model.store
+        nextPageJob = viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val page = withContext(Dispatchers.IO) {
+                    store.timeline(current.feed, current.unread, current.includeUnfollowedSaved, current.next)
+                }
+                val groups = groupArticles(page.articles, current.feed == null, current.groups)
+                for (index in current.groups.indices) {
+                    if (groups[index] != current.groups[index]) adapter.update(current.offset + index, articleRow(groups[index]))
+                }
+                timeline = page.next?.let { current.copy(groups = groups, next = it) }
+                val added = groups.drop(current.groups.size).map(::articleRow)
+                adapter.replaceFooter(added + listOfNotNull(timeline?.let { moreArticlesRow() }))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                toast(getString(R.string.signals_load_more_failed))
+            }
+        }
+    }
+
     private fun openFeed(url: String) {
         selectedFeed = url
         directoryBrowse = false
+        list.scrollToPosition(0)
         query = ""
         onlineResults = emptyList()
         host.finishSearchInput()
@@ -778,45 +848,53 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             false, { configureFeed(source.url) }, remove = { confirmUnsubscribe(source) })
     }
 
-    private suspend fun articleRows(articles: List<SignalArticle>, canGroup: Boolean): List<SignalRow> {
-        val groups = withContext(Dispatchers.Default) {
-            val grouped = mutableListOf<MutableList<SignalArticle>>()
+    private suspend fun articleRows(articles: List<SignalArticle>, canGroup: Boolean): List<SignalRow> =
+        groupArticles(articles, canGroup).map(::articleRow)
+
+    private suspend fun groupArticles(articles: List<SignalArticle>, canGroup: Boolean,
+                                      existing: List<ArticleGroup> = emptyList()): List<ArticleGroup> =
+        withContext(Dispatchers.Default) {
+            val grouped = existing.toMutableList()
+            val firstCandidate = if (articles.isEmpty()) 0 else grouped.indexOfFirst {
+                it.item.date - articles.first().date < 3 * SignalStore.DAY
+            }.let { if (it < 0) grouped.size else it }
             for (article in articles) {
-                val match = if (canGroup) grouped.firstOrNull {
-                    kotlin.math.abs(it.first().date - article.date) < 3 * SignalStore.DAY &&
-                        SignalStore.sameStory(it.first(), article)
+                val match = if (canGroup) (firstCandidate until grouped.size).firstOrNull { index ->
+                    val item = grouped[index].item
+                    kotlin.math.abs(item.date - article.date) < 3 * SignalStore.DAY && SignalStore.sameStory(item, article)
                 } else null
-                if (match == null) grouped += mutableListOf(article) else match += article
+                if (match == null) grouped += ArticleGroup(article)
+                else grouped[match] = grouped[match].let { it.copy(count = it.count + 1) }
             }
             grouped
         }
-        return groups.map { group ->
-                val item = group.first()
-                val age = DateUtils.getRelativeTimeSpanString(item.date, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
-                val publishers = if (group.size > 1) getString(R.string.signals_related_count, group.size) else item.publisher
-                val summary = listOf(publishers, age, if (item.updatedAt > 0) getString(R.string.signals_updated) else "",
-                    if (item.offlineBytes > 0) getString(R.string.signals_offline_ready) else "")
-                    .filter { it.isNotEmpty() }.joinToString(" · ")
-                SignalRow(item.title, summary, !item.read, { host.openPage(SignalArticleFragment.forId(item.id)) },
-                    listOf(
-                        (if (item.read) R.string.signals_mark_unread else R.string.signals_mark_read) to {
-                            work {
-                                withContext(Dispatchers.IO) { model.store.markRead(item.id, !item.read) }
-                                if (!item.read) {
-                                    notifications.inbox.markRead(item.id)
-                                    notifications.refreshDeviceNotifications()
-                                }
-                                model.changed()
-                            }
-                        },
-                        (if (item.offlineBytes > 0) R.string.signals_remove_download else R.string.signals_save_offline) to {
-                            work {
-                                if (item.offlineBytes > 0) model.removeOffline(item.id)
-                                else if (!model.save(item.id, true)) toast(getString(R.string.signals_save_failed))
-                            }
+
+    private fun articleRow(group: ArticleGroup): SignalRow {
+        val (item, count) = group
+        val age = DateUtils.getRelativeTimeSpanString(item.date, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+        val publishers = if (count > 1) getString(R.string.signals_related_count, count) else item.publisher
+        val summary = listOf(publishers, age, if (item.updatedAt > 0) getString(R.string.signals_updated) else "",
+            if (item.offlineBytes > 0) getString(R.string.signals_offline_ready) else "")
+            .filter { it.isNotEmpty() }.joinToString(" · ")
+        return SignalRow(item.title, summary, !item.read, { host.openPage(SignalArticleFragment.forId(item.id)) },
+            listOf(
+                (if (item.read) R.string.signals_mark_unread else R.string.signals_mark_read) to {
+                    work {
+                        withContext(Dispatchers.IO) { model.store.markRead(item.id, !item.read) }
+                        if (!item.read) {
+                            notifications.inbox.markRead(item.id)
+                            notifications.refreshDeviceNotifications()
                         }
-                    ), artwork = item.image, offlineId = item.id.takeIf { item.offlineBytes > 0 })
-        }
+                        model.changed()
+                    }
+                },
+                (if (item.offlineBytes > 0) R.string.signals_remove_download else R.string.signals_save_offline) to {
+                    work {
+                        if (item.offlineBytes > 0) model.removeOffline(item.id)
+                        else if (!model.save(item.id, true)) toast(getString(R.string.signals_save_failed))
+                    }
+                }
+            ), artwork = item.image, offlineId = item.id.takeIf { item.offlineBytes > 0 })
     }
 
     private fun work(action: suspend () -> Unit): Job {
@@ -893,7 +971,7 @@ private class SignalRows(
     private val viewScope: CoroutineScope,
     private val savedArticle: suspend (String) -> OfflineArticle?
 ) : RecyclerView.Adapter<SignalRows.Holder>() {
-    private var rows = emptyList<SignalRow>()
+    private val rows = mutableListOf<SignalRow>()
     override fun getItemCount() = rows.size
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
@@ -971,8 +1049,22 @@ private class SignalRows(
     }
 
     fun replace(items: List<SignalRow>) {
-        rows = items
+        rows.clear()
+        rows.addAll(items)
         notifyDataSetChanged()
+    }
+
+    fun update(index: Int, item: SignalRow) {
+        rows[index] = item
+        notifyItemChanged(index)
+    }
+
+    fun replaceFooter(items: List<SignalRow>) {
+        val end = rows.lastIndex
+        rows.removeAt(end)
+        notifyItemRemoved(end)
+        rows.addAll(items)
+        if (items.isNotEmpty()) notifyItemRangeInserted(end, items.size)
     }
 
     class Holder(view: View) : RecyclerView.ViewHolder(view) {

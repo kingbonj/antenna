@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 | Release | Changes |
 | --- | --- |
+| [1.0.23](https://github.com/kingbonj/antenna/releases/tag/v1.0.23) | Signals opens in Unread only, loads feed timelines in batches of 40, and adds a toolbar action to mark all articles in the selected feed or across all followed feeds as read. |
 | [1.0.22](https://github.com/kingbonj/antenna/releases/tag/v1.0.22) | Added optional online search across Feedrule’s public index of English-language feeds and expanded the offline Signals directory to 1,521 feeds. |
 | [1.0.21](https://github.com/kingbonj/antenna/releases/tag/v1.0.21) | Added a blank line between paragraphs in Signals articles and offline text downloads. The bundled directory now includes 1,438 feeds. |
 | [1.0.20](https://github.com/kingbonj/antenna/releases/tag/v1.0.20) | Fixed publisher thumbnails in Signals lists and images in the article reader, with broader support for RSS, Atom and JSON Feed artwork. |

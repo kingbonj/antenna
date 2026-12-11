@@ -22,7 +22,7 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/signalsUnread" style="@style/AntennaTextButton"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/signals_all_articles" />
+            android:text="@string/signals_unread_only" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/signalsManageFeeds" style="@style/AntennaTextButton"
             android:layout_width="wrap_content" android:layout_height="wrap_content"

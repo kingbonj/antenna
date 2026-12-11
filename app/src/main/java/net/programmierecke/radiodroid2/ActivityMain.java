@@ -805,6 +805,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menu.findItem(R.id.page_signal_feeds).setVisible(podcasts || signals);
         menu.findItem(R.id.page_signal_saved).setVisible(podcasts || signals);
         menu.findItem(R.id.page_signal_topics).setVisible(podcasts || signals);
+        menu.findItem(R.id.signalMarkAllRead).setVisible(current instanceof SignalsFragment timeline && timeline.canMarkAllRead());
         menu.findItem(R.id.signalShare).setVisible(article != null && article.hasLink());
         menu.findItem(R.id.signalBrowser).setVisible(article != null && article.hasLink());
         menu.findItem(R.id.action_mpd).setVisible(article == null);
@@ -936,6 +937,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             return true;
         }
         if (current instanceof SignalsFragment feeds) {
+            if (itemId == R.id.signalMarkAllRead) { feeds.markAllRead(); return true; }
             if (itemId == R.id.signalAddFeed) { feeds.addFeed(); return true; }
             if (itemId == R.id.signalWatchPage) { feeds.watchPage(); return true; }
             if (itemId == R.id.signalCheckNow) { feeds.refresh(); return true; }
@@ -1091,6 +1093,13 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         if (!(mFragmentManager.findFragmentById(R.id.containerView) instanceof SubscriptionInboxFragment)) {
             openPage(new SubscriptionInboxFragment());
         }
+    }
+
+    public void updateSignalReadAction(SignalsFragment timeline) {
+        if (mFragmentManager.findFragmentById(R.id.containerView) != timeline) return;
+        Toolbar toolbar = findViewById(R.id.my_awesome_toolbar);
+        MenuItem item = toolbar.getMenu().findItem(R.id.signalMarkAllRead);
+        if (item != null) item.setVisible(timeline.canMarkAllRead());
     }
 
     public void openPage(Fragment page) {

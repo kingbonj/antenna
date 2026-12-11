@@ -44,6 +44,9 @@
     <string name="signals_all_feeds">All feeds</string>
     <string name="signals_all_articles">All articles</string>
     <string name="signals_unread_only">Unread only</string>
+    <string name="signals_no_unread">No unread articles. Switch to All articles to see what you’ve read.</string>
+    <string name="signals_load_more">Load more articles</string>
+    <string name="signals_load_more_failed">Couldn’t load more articles. Try again.</string>
     <string name="signals_empty">Follow a feed to see its articles here. Use search to find feeds or paste a website address.</string>
     <string name="signals_saved_empty">Articles saved for offline reading will appear here.</string>
     <string name="signals_no_results">No matching feeds or articles.</string>
@@ -70,6 +73,11 @@
     <string name="signals_older">Load older articles</string>
     <string name="signals_updated">Updated</string>
     <string name="signals_mark_read">Mark as read</string>
+    <string name="signals_mark_all_read">Mark all as read</string>
+    <plurals name="signals_marked_read">
+        <item quantity="one">Marked %d article as read</item>
+        <item quantity="other">Marked %d articles as read</item>
+    </plurals>
     <string name="signals_mark_unread">Mark as unread</string>
     <string name="signals_offline_ready">Saved offline</string>
     <string name="signals_save_offline">Save offline</string>

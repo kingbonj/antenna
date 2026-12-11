@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.preference.PreferenceManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -23,7 +24,12 @@ import kotlinx.coroutines.runBlocking
 import net.programmierecke.radiodroid2.podcast.PodcastLibrary
 import net.programmierecke.radiodroid2.podcast.PodcastShow
 import net.programmierecke.radiodroid2.signals.SignalArticleText
+import net.programmierecke.radiodroid2.signals.SignalArticleCursor
+import net.programmierecke.radiodroid2.signals.SignalEntry
+import net.programmierecke.radiodroid2.signals.SignalFeed
 import net.programmierecke.radiodroid2.signals.SignalFeedClient
+import net.programmierecke.radiodroid2.signals.SignalSource
+import net.programmierecke.radiodroid2.signals.SignalStore
 import net.programmierecke.radiodroid2.signals.Signals
 import net.programmierecke.radiodroid2.tests.CustomTestRunner
 import okhttp3.mockwebserver.MockResponse
@@ -42,6 +48,98 @@ import java.util.concurrent.atomic.AtomicInteger
 @RunWith(AndroidJUnit4::class)
 class SignalsTest {
     @get:Rule val activity = ActivityTestRule(ActivityMain::class.java, false, false)
+
+    @Test
+    fun pagesLargeUnreadTimelineAndMarksUnloadedArticlesInScope(): Unit = runBlocking {
+        val app = ApplicationProvider.getApplicationContext<RadioDroidApp>()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+        val oldSection = prefs.getString("signals_section", null)
+        val oldInterval = prefs.getString(Signals.INTERVAL, null)
+        val runner = InstrumentationRegistry.getInstrumentation()
+        val ui = UiDevice.getInstance(runner)
+        val model = Signals.get(app)
+        val store = model.store
+        val inbox = SubscriptionNotifications.get(app).inbox
+        val sources = (1..10).map { SignalSource("https://example.org/paging-$it.xml", "Paging feed $it") }
+        val podcastId = "paging-test-podcast-alert"
+        val total = 1200
+        val date = System.currentTimeMillis()
+        fun control(id: String) = requireNotNull(ui.wait(Until.findObject(By.res(app.packageName, id)), 10000))
+        prefs.edit().putString("signals_section", "feeds").putString(Signals.INTERVAL, "0").commit()
+        try {
+            for ((feed, source) in sources.withIndex()) {
+                assertTrue(model.subscribe(SignalFeed(source, List(total / sources.size) { index ->
+                    val number = feed * (total / sources.size) + index
+                    SignalEntry("$number", "Batch $number", "https://example.org/item/$number", date, "", "Article $number")
+                })))
+            }
+            val seen = mutableListOf<String>()
+            var next: SignalArticleCursor? = null
+            do {
+                val page = store.timeline(null, unread = true, includeUnfollowedSaved = false, after = next)
+                assertTrue(page.articles.size <= SignalStore.PAGE_SIZE)
+                seen.addAll(page.articles.map { it.id })
+                next = page.next
+            } while (next != null)
+            assertEquals(total, seen.size)
+            assertEquals(seen.sortedDescending(), seen)
+            assertEquals(total, seen.toSet().size)
+            val saved = requireNotNull(store.article(seen.last()))
+            assertTrue(store.storeOffline(saved.id, 0L, pin = true))
+            val remaining = store.timeline(sources.last().url, true, false).articles.first()
+            val firstFeedArticle = store.timeline(sources.first().url, true, false).articles.first()
+            inbox.add(listOf(firstFeedArticle, remaining).map {
+                SubscriptionUpdate(it.id, UpdateKind.ARTICLE, it.title, it.publisher, it.url)
+            } + SubscriptionUpdate(podcastId, UpdateKind.PODCAST, "Show", "Test", "https://example.org/podcast"))
+
+            activity.launchActivity(null)
+            control("nav_item_podcasts").click()
+            assertEquals(app.getString(R.string.signals_unread_only).uppercase(), control("signalsUnread").text.uppercase())
+            val host = activity.activity
+            val list = host.findViewById<RecyclerView>(R.id.signalsList)
+            fun waitForCount(expected: Int) {
+                val deadline = SystemClock.elapsedRealtime() + 8000
+                var actual = 0
+                do {
+                    runner.runOnMainSync { actual = list.adapter?.itemCount ?: 0 }
+                    if (actual == expected) return
+                    SystemClock.sleep(50)
+                } while (SystemClock.elapsedRealtime() < deadline)
+                assertEquals(expected, actual)
+            }
+            waitForCount(SignalStore.PAGE_SIZE + 1)
+            runner.runOnMainSync { list.smoothScrollToPosition(SignalStore.PAGE_SIZE - 2) }
+            waitForCount(SignalStore.PAGE_SIZE * 2 + 1)
+
+            control("signalsChooseFeed").click()
+            requireNotNull(ui.wait(Until.findObject(By.text(sources.first().title)), 8000)).click()
+            waitForCount(SignalStore.PAGE_SIZE + 1)
+            control("signalMarkAllRead").click()
+            assertTrue(ui.wait(Until.hasObject(By.text(app.getString(R.string.signals_no_unread))), 8000))
+            assertTrue(store.timeline(sources.first().url, true, false).articles.isEmpty())
+            assertTrue(inbox.current().first { it.id == firstFeedArticle.id }.read)
+            assertFalse(requireNotNull(store.article(remaining.id)).read)
+            assertFalse(inbox.current().first { it.id == remaining.id }.read)
+
+            control("signalsChooseFeed").click()
+            requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.signals_all_feeds))), 8000)).click()
+            waitForCount(SignalStore.PAGE_SIZE + 1)
+            control("signalMarkAllRead").click()
+            waitForCount(0)
+            assertTrue(store.timeline(null, true, false).articles.isEmpty())
+            assertTrue(requireNotNull(store.article(saved.id)).let { it.pinned && it.read })
+            assertFalse(inbox.current().first { it.id == podcastId }.read)
+            control("signalsUnread").click()
+            waitForCount(SignalStore.PAGE_SIZE + 1)
+            store.storeOffline(saved.id, 0L, pin = false)
+        } finally {
+            val saved = store.articles(null, true, "").filter { item -> sources.any { it.url == item.feed } }
+            for (article in saved) store.storeOffline(article.id, 0L, pin = false)
+            model.unsubscribe(sources.map { it.url })
+            inbox.remove(setOf(podcastId))
+            prefs.edit().putString("signals_section", oldSection).putString(Signals.INTERVAL, oldInterval).commit()
+        }
+    }
 
     @Test
     fun signalsMarkAccentsItsArcsOnlyWhenTheTabIsSelected() {
@@ -310,6 +408,7 @@ class SignalsTest {
                 ui.executeShellCommand("svc wifi disable")
             }
             ui.pressBack()
+            control("signalsUnread").click()
             assertDisplayed(R.id.signalRowArtwork, Color.RED)
             requireNotNull(ui.wait(Until.findObject(By.text(article.title)), 12000)).click()
             assertDisplayed(R.id.signalArticleLead, Color.RED)

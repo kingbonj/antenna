@@ -38,7 +38,10 @@ internal data class SignalTopic(
 
 internal data class CheckedArticles(val added: List<String>, val topicSaves: Set<String>)
 
-internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signals.db", null, 4) {
+internal data class SignalArticleCursor(val date: Long, val id: String)
+internal data class SignalArticlePage(val articles: List<SignalArticle>, val next: SignalArticleCursor?)
+
+internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signals.db", null, 5) {
     override fun onConfigure(db: SQLiteDatabase) = db.setForeignKeyConstraintsEnabled(true)
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -58,6 +61,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         )""")
         db.execSQL("CREATE INDEX signal_feed_date ON articles(feed,date DESC)")
         db.execSQL("CREATE INDEX signal_article_link ON articles(feed,canonical)")
+        createTimelineIndexes(db)
         db.execSQL("CREATE VIRTUAL TABLE article_search USING fts4(id, title, body, notindexed=id, tokenize=unicode61)")
         db.execSQL("CREATE TRIGGER signal_delete AFTER DELETE ON articles BEGIN DELETE FROM article_search WHERE id = old.id; END")
         createTopicAndWatchTables(db)
@@ -70,6 +74,12 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
             // Reparse followed feeds once so the new artwork fields populate existing articles.
             db.execSQL("UPDATE feeds SET etag='', modified='' WHERE followed=1 AND url NOT LIKE 'page-watch:%'")
         }
+        if (oldVersion < 5) createTimelineIndexes(db)
+    }
+
+    private fun createTimelineIndexes(db: SQLiteDatabase) {
+        db.execSQL("CREATE INDEX signal_timeline_date ON articles(date DESC,id DESC)")
+        db.execSQL("CREATE INDEX signal_unread_date ON articles(date DESC,id DESC) WHERE read=0")
     }
 
     private fun createTopicAndWatchTables(db: SQLiteDatabase) {
@@ -275,6 +285,27 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
 
     fun articles(feed: String?, saved: Boolean, query: String, unread: Boolean = false,
                  includeUnfollowedSaved: Boolean = false, topic: SignalTopic? = null): List<SignalArticle> {
+        val (where, args) = articleFilter(feed, saved, query, unread, includeUnfollowedSaved, topic)
+        return articles(where.joinToString(" AND ") { "($it)" }, args, 240)
+    }
+
+    fun timeline(feed: String?, unread: Boolean, includeUnfollowedSaved: Boolean,
+                 after: SignalArticleCursor? = null): SignalArticlePage {
+        val (where, args) = articleFilter(feed, false, "", unread, includeUnfollowedSaved, null)
+        if (after != null) {
+            where += "a.date<=? AND (a.date<? OR (a.date=? AND a.id<?))"
+            val date = after.date.toString()
+            args.addAll(listOf(date, date, date, after.id))
+        }
+        val fetched = articles(where.joinToString(" AND ") { "($it)" }, args, PAGE_SIZE + 1, includePreview = false)
+        val items = fetched.take(PAGE_SIZE)
+        val next = if (fetched.size > PAGE_SIZE) items.last().let { SignalArticleCursor(it.date, it.id) } else null
+        return SignalArticlePage(items, next)
+    }
+
+    private fun articleFilter(feed: String?, saved: Boolean, query: String, unread: Boolean,
+                              includeUnfollowedSaved: Boolean, topic: SignalTopic?):
+        Pair<MutableList<String>, MutableList<String>> {
         val where = mutableListOf<String>()
         val args = mutableListOf<String>()
         if (feed != null) {
@@ -293,7 +324,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
             where += "a.id IN (SELECT id FROM article_search WHERE article_search MATCH ?)"
             args += words.joinToString(" ") { "\"$it*\"" }
         }
-        return articles(where.joinToString(" AND ") { "($it)" }, args, 240)
+        return where to args
     }
 
     private fun filterTopic(topic: SignalTopic, where: MutableList<String>, args: MutableList<String>) {
@@ -337,8 +368,26 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
     }
 
     fun markRead(id: String, read: Boolean) {
-        writableDatabase.update("articles", ContentValues().apply { put("read", if (read) 1 else 0) },
-            "id=?", arrayOf(id))
+        writableDatabase.update("articles", ContentValues().apply {
+            put("read", if (read) 1 else 0)
+            if (read) put("pending", 0)
+        }, "id=?", arrayOf(id))
+    }
+
+    fun markAllRead(feed: String?, alertIds: List<String>): Pair<Int, Set<String>> = write { db ->
+        val scope = if (feed == null) "feed IN (SELECT url FROM feeds WHERE followed=1)"
+            else "feed IN (SELECT url FROM feeds WHERE followed=1 AND url=?)"
+        val args = listOfNotNull(feed)
+        val count = db.update("articles", ContentValues().apply {
+            put("read", 1)
+            put("pending", 0)
+        }, "$scope AND read=0", args.toTypedArray())
+        db.update("articles", ContentValues().apply { put("pending", 0) }, "$scope AND pending!=0", args.toTypedArray())
+        val alerts = if (alertIds.isEmpty()) emptySet() else db.query(
+            "articles", arrayOf("id"), "$scope AND id IN (${alertIds.joinToString(",") { "?" }})",
+            (args + alertIds).toTypedArray(), null, null, null
+        ).use { rows -> generateSequence { if (rows.moveToNext()) rows.getString(0) else null }.toSet() }
+        count to alerts
     }
 
     fun storeOffline(id: String, bytes: Long, pin: Boolean?, now: Long = System.currentTimeMillis()): Boolean =
@@ -369,14 +418,19 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
             (SELECT id FROM articles ORDER BY date DESC LIMIT 2400)""")
     }
 
-    private fun articles(where: String, args: List<String>, limit: Int): List<SignalArticle> =
-        readableDatabase.rawQuery("""SELECT a.id,a.feed,f.title AS publisher,a.title,a.url,a.date,
-            ${if (limit == 1) "a.html,a.text,a.previous" else "'' AS html,substr(a.text,1,220) AS text,'' AS previous"},a.image,
+    private fun articles(where: String, args: List<String>, limit: Int, includePreview: Boolean = true): List<SignalArticle> {
+        val content = when {
+            limit == 1 -> "a.html,a.text,a.previous"
+            includePreview -> "'' AS html,substr(a.text,1,220) AS text,'' AS previous"
+            else -> "'' AS html,'' AS text,'' AS previous"
+        }
+        return readableDatabase.rawQuery("""SELECT a.id,a.feed,f.title AS publisher,a.title,a.url,a.date,$content,a.image,
             a.read,a.pinned,a.offlineBytes,a.updatedAt FROM articles a
             JOIN feeds f ON a.feed=f.url ${if (where.isEmpty()) "" else "WHERE $where"}
-            ORDER BY a.date DESC LIMIT $limit""", args.toTypedArray()).use { rows ->
+            ORDER BY a.date DESC,a.id DESC LIMIT $limit""", args.toTypedArray()).use { rows ->
             generateSequence { if (rows.moveToNext()) rows.article() else null }.toList()
         }
+    }
 
     private fun insertEntries(db: SQLiteDatabase, feed: String, entries: List<SignalEntry>, update: Boolean,
                               digest: Boolean, matches: Set<String> = emptySet()): List<String> {
@@ -448,6 +502,7 @@ internal class SignalStore(context: Context) : SQLiteOpenHelper(context, "signal
         string("source"), long("alerts") != 0L, long("autoSave") != 0L, long("groupStories") != 0L)
 
     companion object {
+        internal const val PAGE_SIZE = 40
         val DAY = TimeUnit.DAYS.toMillis(1)
         private val WORD = Regex("[\\p{L}\\p{N}]+")
 

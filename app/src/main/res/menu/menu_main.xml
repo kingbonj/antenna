@@ -48,6 +48,8 @@
         </menu>
     </item>
 
+    <item android:id="@+id/signalMarkAllRead" android:title="@string/signals_mark_all_read"
+        android:icon="@drawable/ic_signal_mark_all_read" android:visible="false" app:showAsAction="always" />
     <item android:id="@+id/signalShare" android:title="@string/playback_share"
         android:icon="@drawable/ic_share_24dp" android:visible="false" app:showAsAction="always" />
     <item android:id="@+id/signalBrowser" android:title="@string/signals_open_browser"

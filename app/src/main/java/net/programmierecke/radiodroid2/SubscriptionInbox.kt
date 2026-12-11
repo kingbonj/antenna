@@ -65,8 +65,13 @@ internal class SubscriptionInbox(context: Context) {
     }
 
     @Synchronized
-    fun markRead(id: String? = null) {
-        val next = items.map { if (id == null || it.id == id) it.copy(read = true) else it }
+    fun markRead(id: String? = null) = markReadMatching { id == null || it.id == id }
+
+    @Synchronized
+    fun markRead(ids: Set<String>) = markReadMatching { it.id in ids }
+
+    private inline fun markReadMatching(matches: (SubscriptionUpdate) -> Boolean) {
+        val next = items.map { if (!it.read && matches(it)) it.copy(read = true) else it }
         if (next == items) return
         prefs.edit().putString("inbox", gson.toJson(next)).apply()
         publish(next)

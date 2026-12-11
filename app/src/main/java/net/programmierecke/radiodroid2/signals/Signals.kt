@@ -44,6 +44,7 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
     private val onlineDirectory by lazy { SignalOnlineDirectory(app.httpClient) }
     private val prefs = PreferenceManager.getDefaultSharedPreferences(app)
     private val refreshLock = Mutex()
+    private val articleAlertsLock = Mutex()
     private val archiveLock = Mutex()
     private val directoryLock = Mutex()
     private val gson = Gson()
@@ -87,6 +88,16 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
         }
     }
 
+    suspend fun markAllRead(feed: String?, inbox: SubscriptionInbox): Int = withContext(Dispatchers.IO) {
+        articleAlertsLock.withLock {
+            val unreadAlerts = inbox.current().filter { it.kind == UpdateKind.ARTICLE && !it.read }.map { it.id }
+            val (count, alertIds) = store.markAllRead(feed, unreadAlerts)
+            inbox.markRead(alertIds)
+            changed()
+            count
+        }
+    }
+
     suspend fun check(inbox: SubscriptionInbox, automatic: Boolean, only: String?, alerts: Boolean): SignalCheck =
         withContext(Dispatchers.IO) {
             refreshLock.withLock {
@@ -123,17 +134,18 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
                         }
                     }
                 }
-                val pending = if (alerts) store.pending(now) else emptyList()
-                val active = mutableListOf<SignalArticle>()
-                val unread = inbox.current().asSequence().filter { it.kind == UpdateKind.ARTICLE && !it.read }
-                    .take(50).mapNotNull { store.article(it.id) }.toList()
-                for (story in pending) {
-                    if ((active + unread).none { SignalStore.sameStory(it, story) }) active += story
+                val notified = articleAlertsLock.withLock {
+                    val pending = if (alerts) store.pending(now) else emptyList()
+                    val active = mutableListOf<SignalArticle>()
+                    val unread = inbox.current().asSequence().filter { it.kind == UpdateKind.ARTICLE && !it.read }
+                        .take(50).mapNotNull { store.article(it.id) }.toList()
+                    for (story in pending) {
+                        if ((active + unread).none { SignalStore.sameStory(it, story) }) active += story
+                    }
+                    inbox.add(active.map {
+                        SubscriptionUpdate(it.id, UpdateKind.ARTICLE, it.title, it.publisher, it.url)
+                    }).also { if (pending.isNotEmpty()) store.delivered(pending, now) }
                 }
-                val notified = inbox.add(active.map {
-                    SubscriptionUpdate(it.id, UpdateKind.ARTICLE, it.title, it.publisher, it.url)
-                })
-                if (pending.isNotEmpty()) store.delivered(pending, now)
                 if (due.isNotEmpty()) {
                     store.prune()
                     changed()
