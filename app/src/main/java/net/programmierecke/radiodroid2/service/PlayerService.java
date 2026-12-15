@@ -38,6 +38,7 @@ import androidx.media3.session.DefaultMediaNotificationProvider;
 import androidx.media3.session.MediaLibraryService;
 import androidx.media3.session.MediaSession;
 
+import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -69,6 +70,8 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.players.selector.AudioOutputs;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.StationArtwork;
+import net.programmierecke.radiodroid2.station.SuggestedStations;
+import net.programmierecke.radiodroid2.station.live.RainwaveMetadata;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.widgets.WidgetPlayers;
@@ -117,6 +120,7 @@ public class PlayerService extends MediaLibraryService
     private DataRadioStation currentStation;
 
     private RadioPlayer radioPlayer;
+    private RainwaveMetadata rainwaveMetadata;
     private CastHandler castHandler;
     private DlnaPlayback dlna;
     private Object phoneHandoff;
@@ -530,6 +534,11 @@ public class PlayerService extends MediaLibraryService
         }
 
         RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
+        rainwaveMetadata = new RainwaveMetadata(radioDroidApp.getHttpClient(), handler, (channel, info) -> {
+            if (getSessionPlayState() == PlayState.Playing && channel.equals(currentRainwaveChannel())) {
+                updateLiveInfo(info);
+            }
+        });
         castHandler = radioDroidApp.getCastHandler();
         dlna = new DlnaPlayback(radioDroidApp, handler, new DlnaPlayback.Listener() {
             @Override
@@ -616,6 +625,7 @@ public class PlayerService extends MediaLibraryService
     @Override
     public void onDestroy() {
         destroyed = true;
+        rainwaveMetadata.watch(null);
         SubscriptionNotifications.get(this).playbackChanged(false);
         localBinder.player = null;
         handler.removeCallbacks(retirePausedSession);
@@ -660,6 +670,7 @@ public class PlayerService extends MediaLibraryService
 
     public void setStation(DataRadioStation station) {
         clearQueueSkip();
+        rainwaveMetadata.watch(null);
         this.currentStation = station;
     }
 
@@ -1459,6 +1470,7 @@ public class PlayerService extends MediaLibraryService
     private void updateSession() {
         if (!destroyed) {
             PlayState state = getSessionPlayState();
+            rainwaveMetadata.watch(state == PlayState.Playing && !isRemoteOutput() ? currentRainwaveChannel() : null);
             sessionPlayer.refresh();
             if (state != previousSessionState) {
                 previousSessionState = state;
@@ -1703,7 +1715,16 @@ public class PlayerService extends MediaLibraryService
 
     @Override
     public void foundLiveStreamInfo(final StreamLiveInfo liveInfo) {
-        handler.post(() -> updateLiveInfo(liveInfo));
+        handler.post(() -> {
+            if (currentRainwaveChannel() == null || !TextUtils.isEmpty(liveInfo.getTitle())) {
+                updateLiveInfo(liveInfo);
+            }
+        });
+    }
+
+    @Nullable
+    private Integer currentRainwaveChannel() {
+        return currentStation == null ? null : SuggestedStations.rainwaveChannel(currentStation.StationUuid);
     }
 
     private void updateLiveInfo(StreamLiveInfo liveInfo) {
@@ -1741,7 +1762,7 @@ public class PlayerService extends MediaLibraryService
                     newTrackHistoryEntry.artist = liveInfo.getArtist();
                     newTrackHistoryEntry.title = liveInfo.getTitle();
                     newTrackHistoryEntry.track = liveInfo.getTrack();
-                    newTrackHistoryEntry.stationIconUrl = station.IconUrl;
+                    newTrackHistoryEntry.stationIconUrl = station.IconUrl == null ? "" : station.IconUrl;
                     newTrackHistoryEntry.startTime = currentTime;
                     newTrackHistoryEntry.endTime = new Date(0);
 

@@ -37,6 +37,7 @@ public class FragmentStations extends FragmentBase implements IFragmentSearchabl
     private static final String TAG = "FragmentStations";
 
     public static final String KEY_SEARCH_ENABLED = "SEARCH_ENABLED";
+    public static final String KEY_SUGGESTED = "SUGGESTED";
 
     private RecyclerView rvStations;
     private ViewGroup layoutError;
@@ -182,6 +183,10 @@ public class FragmentStations extends FragmentBase implements IFragmentSearchabl
         rvStations.addItemDecoration(dividerItemDecoration);
 
         swipeRefreshLayout = (SwipeRefreshLayout) view.findViewById(R.id.swiperefresh);
+        if (bundle != null && bundle.getBoolean(KEY_SUGGESTED)) {
+            swipeRefreshLayout.setEnabled(false);
+            adapter.updateList(null, SuggestedStations.list());
+        }
         swipeRefreshLayout.setOnChildScrollUpCallback((layout, child) -> rvStations.canScrollVertically(-1));
         swipeRefreshLayout.setOnRefreshListener(
                 () -> {

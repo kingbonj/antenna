@@ -74,6 +74,7 @@ object StationArtwork {
     fun hasCustomArtwork(context: Context, station: DataRadioStation): Boolean = choice(context, station) != null
 
     private fun automaticCover(context: Context, station: DataRadioStation): Int {
+        SuggestedStations.cover(station.StationUuid)?.let { return it }
         StationArtworkGenre.fromTags(station.TagsAll)?.let { return it.cover }
         val key = identity(station)
         val streamGenre = streamGenres(context).getString(key, null)

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="station_shelf_recent">Recently played</string>
+    <string name="station_shelf_suggested">Suggested stations</string>
     <string name="station_shelf_listeners">Recently tuned in</string>
     <string name="station_shelf_see_all">See all</string>
     <string name="station_shelf_see_all_named">See all %1$s</string>

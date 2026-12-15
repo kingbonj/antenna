@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.StationArtwork;
+import net.programmierecke.radiodroid2.station.SuggestedStations;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -118,7 +119,7 @@ public final class StationShelfFragment extends FragmentBase {
     public void onStart() {
         super.onStart();
         app.getFavouriteManager().addObserver(stationsChanged);
-        if (!hasUrl()) app.getHistoryManager().addObserver(stationsChanged);
+        if (section() == FragmentTabs.Section.RECENT) app.getHistoryManager().addObserver(stationsChanged);
         LocalBroadcastManager.getInstance(requireContext()).registerReceiver(artworkChanged,
                 new IntentFilter(StationArtwork.ACTION_CHANGED));
         refreshCards();
@@ -183,8 +184,11 @@ public final class StationShelfFragment extends FragmentBase {
     private void refreshCards() {
         if (cards == null || !isAdded()) return;
         boolean recent = section() == FragmentTabs.Section.RECENT;
-        List<DataRadioStation> stations = recent ? app.getHistoryManager().getList()
-                : DataRadioStation.DecodeJson(getUrlResult());
+        List<DataRadioStation> stations = switch (section()) {
+            case RECENT -> app.getHistoryManager().getList();
+            case SUGGESTED -> SuggestedStations.list();
+            default -> DataRadioStation.DecodeJson(getUrlResult());
+        };
         boolean showBroken = PreferenceManager.getDefaultSharedPreferences(requireContext())
                 .getBoolean("show_broken", false);
         List<DataRadioStation> visible = new ArrayList<>();

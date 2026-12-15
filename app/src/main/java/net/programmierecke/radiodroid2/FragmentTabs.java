@@ -37,6 +37,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, Tool
         RECENT(R.id.stationShelfRecent, R.string.station_shelf_recent, null),
         POPULAR(R.id.stationShelfPopular, R.string.discovery_popular, "json/stations/topclick/100"),
         LOCAL(R.id.stationShelfLocal, R.string.action_local, null),
+        SUGGESTED(R.id.stationShelfSuggested, R.string.station_shelf_suggested, null),
         TOP_RATED(R.id.stationShelfTopRated, R.string.discovery_top_rated, "json/stations/topvote/100"),
         CHANGED(R.id.stationShelfChanged, R.string.discovery_recent_changes, "json/stations/lastchange/100"),
         LISTENERS(R.id.stationShelfListeners, R.string.station_shelf_listeners, "json/stations/lastclick/100");
@@ -380,6 +381,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, Tool
             tag = expandedSection.name();
             desired = new FragmentStations();
             args.putString("url", expandedSection == Section.LOCAL ? localUrl : expandedSection.url);
+            args.putBoolean(FragmentStations.KEY_SUGGESTED, expandedSection == Section.SUGGESTED);
             selection.setText(expandedSection.title);
         } else {
             tag = "station_search";
@@ -447,7 +449,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, Tool
     private void refreshShelves() {
         pending.clear();
         for (Section section : Section.values()) {
-            if (section == Section.RECENT) continue;
+            if (section == Section.RECENT || section == Section.SUGGESTED) continue;
             Fragment row = getChildFragmentManager().findFragmentById(section.container);
             if (row instanceof StationShelfFragment) {
                 StationShelfFragment shelf = (StationShelfFragment) row;
