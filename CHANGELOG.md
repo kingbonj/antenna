@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 | Release | Changes |
 | --- | --- |
+| [1.0.25](https://github.com/kingbonj/antenna/releases/tag/v1.0.25) | Added a Suggested stations row with all official Rainwave and Nightride FM channels, Liquid DOS, and Liquid Doom. Each station has its own artwork, and Rainwave track titles come from the official schedule when the stream leaves them blank. |
 | [1.0.24](https://github.com/kingbonj/antenna/releases/tag/v1.0.24) | Redesigned the Android home-screen players with edge-to-edge cover art, an uncropped cover, clearer controls, and layouts that adapt as the widget resizes. |
 | [1.0.23](https://github.com/kingbonj/antenna/releases/tag/v1.0.23) | Signals opens in Unread only, loads feed timelines in batches of 40, and adds a toolbar action to mark all articles in the selected feed or across all followed feeds as read. |
 | [1.0.22](https://github.com/kingbonj/antenna/releases/tag/v1.0.22) | Added optional online search across Feedrule’s public index of English-language feeds and expanded the offline Signals directory to 1,521 feeds. |
