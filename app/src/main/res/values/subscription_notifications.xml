@@ -9,7 +9,7 @@
     <string name="notify_youtube_summary">Uploads from your linked account’s subscriptions</string>
     <string name="notify_music_summary">Music uploads from those same subscribed channels</string>
     <string name="notify_interval">Check frequency</string>
-    <string name="notify_interval_summary">Checks run while Antenna is open or playing</string>
+    <string name="notify_interval_summary">Check in the background when the device has a connection and enough battery</string>
     <string name="notify_android_settings">Android notification settings</string>
     <string name="notify_android_summary">Manage Android alerts, sound and app icon badges</string>
     <string name="notify_android_enable">Enable Android notifications</string>

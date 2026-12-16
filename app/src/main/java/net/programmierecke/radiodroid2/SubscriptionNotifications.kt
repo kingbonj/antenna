@@ -17,13 +17,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import net.programmierecke.radiodroid2.podcast.PodcastLibrary
 import net.programmierecke.radiodroid2.signals.SignalCheck
 import net.programmierecke.radiodroid2.signals.Signals
 import java.util.concurrent.TimeUnit
@@ -35,19 +32,16 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
     private val settings = PreferenceManager.getDefaultSharedPreferences(app)
     private val manager = app.getSystemService(NotificationManager::class.java)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private var polling: Job? = null
-    private var signalPolling: Job? = null
-    private var visibleActivities = 0
-    private var playing = false
+    private var planning: Job? = null
+    private var checkingInBackground = false
     private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == Signals.STORAGE) scope.launch { Signals.get(app).trim() }
-        if (key == MASTER || key == Signals.INTERVAL || key == UpdateKind.ARTICLE.preference) {
-            if (!enabled(UpdateKind.ARTICLE)) manager.cancel(notificationId(UpdateKind.ARTICLE))
-            signalsChanged()
-        }
-        if (key == MASTER || key == INTERVAL || UpdateKind.entries.any { it != UpdateKind.ARTICLE && it.preference == key }) {
+        if (key == MASTER || key == INTERVAL || key == Signals.INTERVAL || UpdateKind.entries.any { it.preference == key }) {
             for (kind in UpdateKind.entries) if (!enabled(kind)) manager.cancel(notificationId(kind))
-            restartChecking(checkSoon = key != INTERVAL)
+            if (key == MASTER || key == UpdateKind.VIDEO.preference || key == UpdateKind.MUSIC.preference) {
+                settings.edit().remove(LAST_CHECK).apply()
+            }
+            subscriptionsChanged()
         }
     }
 
@@ -61,104 +55,75 @@ class SubscriptionNotifications private constructor(private val app: RadioDroidA
         settings.registerOnSharedPreferenceChangeListener(preferenceListener)
     }
 
-    fun activityStarted() {
-        visibleActivities++
-        updatePolling()
-        updateSignalPolling()
-    }
-
-    fun activityStopped() {
-        visibleActivities = (visibleActivities - 1).coerceAtLeast(0)
-        updatePolling()
-        updateSignalPolling()
-    }
-
-    fun playbackChanged(active: Boolean) {
-        if (playing == active) return
-        playing = active
-        updatePolling()
-        updateSignalPolling()
-    }
-
     fun accountChanged() {
         scanner.syncAccount()
         refreshDeviceNotifications()
-        restartChecking(checkSoon = true)
+        settings.edit().remove(LAST_CHECK).apply()
+        subscriptionsChanged()
     }
 
-    private fun restartChecking(checkSoon: Boolean) {
-        polling?.cancel()
-        polling = null
-        if (checkSoon) settings.edit().remove(LAST_CHECK).apply()
-        updatePolling()
-    }
-
-    private fun updatePolling() {
-        if ((!playing && visibleActivities == 0) || UpdateKind.entries.none { it != UpdateKind.ARTICLE && enabled(it) }) {
-            polling?.cancel()
-            polling = null
+    fun subscriptionsChanged() {
+        planning?.cancel()
+        if (!settings.getBoolean(MASTER, true)) {
+            SubscriptionUpdateJob.schedule(app, Long.MAX_VALUE)
             return
         }
-        if (polling?.isActive == true) return
-        polling = scope.launch {
-            while (isActive) {
-                val interval = settings.getString(INTERVAL, "60")?.toLongOrNull()?.coerceIn(15, 720) ?: 60
-                val intervalMs = TimeUnit.MINUTES.toMillis(interval)
-                val elapsed = System.currentTimeMillis() - settings.getLong(LAST_CHECK, 0)
-                if (elapsed in 0 until intervalMs) delay(intervalMs - elapsed)
+        if (checkingInBackground) return
+        planning = scope.launch {
+            val dueAt = withContext(Dispatchers.IO) {
+                minOf(nextSubscriptionCheck(), Signals.get(app).nextAutomaticCheck())
+            }
+            if (!checkingInBackground) SubscriptionUpdateJob.schedule(app, dueAt)
+        }
+    }
+
+    internal suspend fun checkInBackground() {
+        if (!settings.getBoolean(MASTER, true)) return
+        planning?.cancel()
+        checkingInBackground = true
+        try {
+            if (withContext(Dispatchers.IO) { nextSubscriptionCheck() } <= System.currentTimeMillis()) {
                 checkSubscriptions()
                 settings.edit().putLong(LAST_CHECK, System.currentTimeMillis()).apply()
-                delay(intervalMs)
             }
+            if (settings.getBoolean(MASTER, true)) checkSignals(automatic = true)
+        } finally {
+            checkingInBackground = false
         }
     }
 
-    fun signalsChanged() {
-        signalPolling?.cancel()
-        signalPolling = null
-        updateSignalPolling()
+    private fun nextSubscriptionCheck(): Long {
+        if (!scanner.hasSources(checkYouTube())) return Long.MAX_VALUE
+        val interval = settings.getString(INTERVAL, "60")?.toLongOrNull()?.coerceIn(15, 720) ?: 60
+        val last = settings.getLong(LAST_CHECK, 0)
+        return if (last > System.currentTimeMillis()) 0 else last + TimeUnit.MINUTES.toMillis(interval)
     }
 
-    private fun updateSignalPolling() {
-        if (!playing && visibleActivities == 0) {
-            signalPolling?.cancel()
-            signalPolling = null
-            return
-        }
-        if (signalPolling?.isActive == true) return
-        signalPolling = scope.launch {
-            while (isActive) {
-                val result = checkSignals(automatic = true)
-                val wait = result.nextAt - System.currentTimeMillis()
-                delay(if (result.nextAt == Long.MAX_VALUE) Long.MAX_VALUE
-                    else wait.coerceIn(5_000, TimeUnit.MINUTES.toMillis(15)))
-            }
-        }
-    }
+    private fun checkYouTube() = enabled(UpdateKind.VIDEO) || enabled(UpdateKind.MUSIC)
 
     internal suspend fun checkSignals(automatic: Boolean = false, only: String? = null): SignalCheck {
         val result = Signals.get(app).check(inbox, automatic, only, enabled(UpdateKind.ARTICLE))
         if (result.expiredFeeds) refreshDeviceNotifications()
         if (result.notified) post(UpdateKind.ARTICLE, quiet = false)
+        if (!automatic) subscriptionsChanged()
         return result
     }
 
     internal suspend fun refreshPodcasts(): Int {
         val alerts = enabled(UpdateKind.PODCAST)
-        val result = withContext(Dispatchers.IO) { scanner.checkPodcasts(alerts) }
-        PodcastLibrary(app).updateSubscriptions(result.shows)
+        val result = withContext(Dispatchers.IO) { scanner.checkPodcasts(alerts, automatic = false) }
         if (result.notified) post(UpdateKind.PODCAST, quiet = false)
         return result.failures
     }
 
     internal suspend fun refreshInbox(): Boolean {
         val signalsOk = !enabled(UpdateKind.ARTICLE) || checkSignals().failures == 0
-        if (UpdateKind.entries.any { it != UpdateKind.ARTICLE && enabled(it) }) checkSubscriptions()
+        checkSubscriptions()
         return signalsOk
     }
 
     private suspend fun checkSubscriptions() = subscriptionCheck.withLock {
-        val changed = withContext(Dispatchers.IO) { scanner.scan() }
+        val changed = withContext(Dispatchers.IO) { scanner.scan(enabled(UpdateKind.PODCAST), checkYouTube()) }
         for (kind in changed) post(kind, quiet = false)
     }
 

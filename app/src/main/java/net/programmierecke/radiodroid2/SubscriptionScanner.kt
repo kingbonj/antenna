@@ -13,12 +13,17 @@ import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
 internal class SubscriptionScanner(private val app: RadioDroidApp, private val inbox: SubscriptionInbox) {
-    data class PodcastCheck(val shows: List<PodcastShow>, val failures: Int, val notified: Boolean)
+    data class PodcastCheck(val failures: Int, val notified: Boolean)
 
     private val settings = PreferenceManager.getDefaultSharedPreferences(app)
     private val tokens by lazy { YouTubeAccountTokens(app) }
     private val youtube = YouTubeLibrary()
     private val podcastLock = Mutex()
+    private val podcasts = PodcastLibrary(app)
+    private val validators = app.getSharedPreferences("podcast_feed_validators", android.content.Context.MODE_PRIVATE)
+
+    fun hasSources(checkYouTube: Boolean) =
+        podcasts.subscriptions().isNotEmpty() || (checkYouTube && tokens.linkedAccount() != null)
 
     fun syncAccount() {
         val account = tokens.linkedAccount()
@@ -29,40 +34,48 @@ internal class SubscriptionScanner(private val app: RadioDroidApp, private val i
         inbox.setYouTubeAccount(key)
     }
 
-    suspend fun scan(): Set<UpdateKind> {
+    suspend fun scan(podcastAlerts: Boolean, checkYouTube: Boolean): Set<UpdateKind> {
         val changed = mutableSetOf<UpdateKind>()
-        if (enabled(UpdateKind.PODCAST) && checkPodcasts(alerts = true).notified) changed += UpdateKind.PODCAST
+        if (checkPodcasts(podcastAlerts).notified) changed += UpdateKind.PODCAST
 
-        if (enabled(UpdateKind.VIDEO) || enabled(UpdateKind.MUSIC)) {
+        if (checkYouTube) {
             attempt { scanYouTube(changed) }
         }
         return changed
     }
 
-    suspend fun checkPodcasts(alerts: Boolean): PodcastCheck = podcastLock.withLock {
+    suspend fun checkPodcasts(alerts: Boolean, automatic: Boolean = true): PodcastCheck = podcastLock.withLock {
         val catalog = PodcastCatalog(app.httpClient.newBuilder().callTimeout(25, TimeUnit.SECONDS).build())
         val shows = mutableListOf<PodcastShow>()
         var failures = 0
         var notified = false
-        for (show in PodcastLibrary(app).subscriptions()) {
+        for (show in podcasts.subscriptions()) {
             currentCoroutineContext().ensureActive()
-            val feed = attempt { catalog.load(show) }
-            if (feed == null) {
+            val etagKey = "etag:" + show.feedUrl
+            val modifiedKey = "modified:" + show.feedUrl
+            val response = try {
+                catalog.refresh(show, validators.getString(etagKey, null).takeIf { automatic },
+                    validators.getString(modifiedKey, null).takeIf { automatic })
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
                 failures++
                 continue
-            }
+            } ?: continue
             currentCoroutineContext().ensureActive()
+            if (!podcasts.isSubscribed(show)) continue
+            val feed = response.feed
             shows += feed.show
-            if (alerts) {
-                val episodes = feed.episodes.map {
-                    SubscriptionUpdate(it.id, UpdateKind.PODCAST, it.title, it.show.title, it.show.feedUrl)
-                }
-                if (inbox.record("podcast:" + show.feedUrl, episodes.map { it.id }, episodes).isNotEmpty()) {
-                    notified = true
-                }
+            val episodes = feed.episodes.map {
+                SubscriptionUpdate(it.id, UpdateKind.PODCAST, it.title, it.show.title, it.show.feedUrl, silent = !alerts)
             }
+            if (inbox.record("podcast:" + show.feedUrl, episodes.map { it.id }, episodes).isNotEmpty()) {
+                notified = true
+            }
+            validators.edit().putString(etagKey, response.etag).putString(modifiedKey, response.modified).apply()
         }
-        PodcastCheck(shows, failures, notified)
+        podcasts.updateSubscriptions(shows)
+        PodcastCheck(failures, notified)
     }
 
     private suspend fun scanYouTube(changed: MutableSet<UpdateKind>) {

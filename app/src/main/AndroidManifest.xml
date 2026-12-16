@@ -117,6 +117,8 @@
             android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <service android:name=".adblock.AdListUpdateJob"
             android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name=".SubscriptionUpdateJob"
+            android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <service
             android:name="net.programmierecke.radiodroid2.service.PlayerService"
             android:exported="true"

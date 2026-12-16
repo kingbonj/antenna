@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit
 
 internal data class OfflineArticle(val html: String, val text: String, val images: Map<String, String>, val full: Boolean)
 
-internal data class SignalCheck(val notified: Boolean, val failures: Int, val nextAt: Long, val expiredFeeds: Boolean)
+internal data class SignalCheck(val notified: Boolean, val failures: Int, val expiredFeeds: Boolean)
 
 internal class Signals private constructor(private val app: RadioDroidApp) {
     val store = SignalStore(app)
@@ -134,8 +134,9 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
                         }
                     }
                 }
-                val notified = articleAlertsLock.withLock {
+                val notified = articleAlertsLock.withLock checkAlerts@{
                     val pending = if (alerts) store.pending(now) else emptyList()
+                    if (pending.isEmpty()) return@checkAlerts false
                     val active = mutableListOf<SignalArticle>()
                     val unread = inbox.current().asSequence().filter { it.kind == UpdateKind.ARTICLE && !it.read }
                         .take(50).mapNotNull { store.article(it.id) }.toList()
@@ -144,16 +145,13 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
                     }
                     inbox.add(active.map {
                         SubscriptionUpdate(it.id, UpdateKind.ARTICLE, it.title, it.publisher, it.url)
-                    }).also { if (pending.isNotEmpty()) store.delivered(pending, now) }
+                    }).also { store.delivered(pending, now) }
                 }
                 if (due.isNotEmpty()) {
                     store.prune()
                     changed()
                 }
-                val next = store.subscriptions().minOfOrNull { source ->
-                    minOf(nextCheck(source, interval), source.expiresAt.takeIf { it > 0 } ?: Long.MAX_VALUE)
-                } ?: Long.MAX_VALUE
-                SignalCheck(notified, failures, next, expired != null)
+                SignalCheck(notified, failures, expired != null)
             }
         }
 
@@ -161,6 +159,13 @@ internal class Signals private constructor(private val app: RadioDroidApp) {
         if (interval <= 0 || feed.interval == 0) return Long.MAX_VALUE
         val minutes = if (feed.interval > 0) feed.interval else interval
         return maxOf(feed.retryAt, feed.lastSuccess + TimeUnit.MINUTES.toMillis(minutes.toLong()))
+    }
+
+    fun nextAutomaticCheck(): Long {
+        val interval = prefs.getString(INTERVAL, "60")?.toIntOrNull() ?: 60
+        return store.subscriptions().minOfOrNull { feed ->
+            minOf(nextCheck(feed, interval), feed.expiresAt.takeIf { it > 0 } ?: Long.MAX_VALUE)
+        } ?: Long.MAX_VALUE
     }
 
     private data class RefreshResult(val feed: SignalFeed?, val snapshot: String? = null)

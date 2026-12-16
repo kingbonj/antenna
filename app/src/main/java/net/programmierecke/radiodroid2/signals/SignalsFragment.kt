@@ -17,6 +17,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
+import androidx.core.view.ViewCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -43,6 +44,7 @@ import net.programmierecke.radiodroid2.ActivityMain
 import net.programmierecke.radiodroid2.RadioDroidApp
 import net.programmierecke.radiodroid2.R
 import net.programmierecke.radiodroid2.SubscriptionNotifications
+import net.programmierecke.radiodroid2.SubscriptionUpdate
 import net.programmierecke.radiodroid2.ToolbarSearch
 import net.programmierecke.radiodroid2.podcast.PodcastCatalog
 import net.programmierecke.radiodroid2.podcast.PodcastFragment
@@ -63,6 +65,10 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         val feed: String?, val unread: Boolean, val includeUnfollowedSaved: Boolean, val offset: Int,
         val groups: List<ArticleGroup>, val next: SignalArticleCursor
     )
+
+    private data class Sections(val articles: List<SignalRow>, val podcasts: List<SignalRow>)
+    private data class PodcastSection(val episodes: List<Pair<SubscriptionUpdate, PodcastShow>>,
+                                      val subscribed: Boolean, val downloads: Boolean)
 
     private val model get() = Signals.get(requireContext())
     private val host get() = requireActivity() as ActivityMain
@@ -87,6 +93,9 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     private var renderJob: Job? = null
     private var nextPageJob: Job? = null
     private var timeline: Timeline? = null
+    private var sections: Sections? = null
+    private var articlesExpanded = true
+    private var podcastsExpanded = true
     private var operation: Job? = null
     private var directoryBrowse = false
     private var searchFocused = false
@@ -103,7 +112,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
     private val importFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) work {
             val imported = model.importOpml(uri)
-            notifications.signalsChanged()
+            notifications.subscriptionsChanged()
             toast(getString(R.string.signals_imported, imported))
         }
     }
@@ -119,6 +128,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         onlineResults = emptyList()
         selectedFeed = savedInstanceState?.getString(FEED)
         unreadOnly = savedInstanceState?.getBoolean(UNREAD, true) ?: unreadOnly
+        articlesExpanded = savedInstanceState?.getBoolean(ARTICLES_EXPANDED, true) ?: articlesExpanded
+        podcastsExpanded = savedInstanceState?.getBoolean(PODCASTS_EXPANDED, true) ?: podcastsExpanded
         directoryBrowse = savedInstanceState?.getBoolean(BROWSE) ?: false
         searchPage = SearchPage.entries.getOrNull(savedInstanceState?.getInt(SEARCH_PAGE) ?: 0) ?: SearchPage.ARTICLES
         status = view.findViewById(R.id.signalsStatus)
@@ -160,7 +171,11 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                     val last = (layoutManager as LinearLayoutManager).findLastVisibleItemPosition()
-                    if (dy > 0 && last >= this@SignalsFragment.adapter.itemCount - 8) loadMoreArticles()
+                    val page = timeline ?: return
+                    val footer = page.offset + page.groups.size
+                    if (dy > 0 && (sections == null || articlesExpanded) && last in (footer - 8)..footer) {
+                        loadMoreArticles()
+                    }
                 }
             })
         }
@@ -184,6 +199,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                 model.changes.collect { render() }
             }
         }
+        if (allSelected) notifications.inbox.podcastUpdates.observe(viewLifecycleOwner) { render() }
         if (!savedSelected && !managementSelected && !topicMode) viewLifecycleOwner.lifecycleScope.launch {
             model.refreshDirectory(force = false)
         }
@@ -194,6 +210,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         outState.putString(QUERY, query)
         outState.putString(FEED, selectedFeed)
         outState.putBoolean(UNREAD, unreadOnly)
+        outState.putBoolean(ARTICLES_EXPANDED, articlesExpanded)
+        outState.putBoolean(PODCASTS_EXPANDED, podcastsExpanded)
         outState.putBoolean(BROWSE, directoryBrowse)
         outState.putInt(SEARCH_PAGE, searchPage.ordinal)
         super.onSaveInstanceState(outState)
@@ -201,6 +219,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
 
     override fun onDestroyView() {
         timeline = null
+        sections = null
         view?.findViewById<RecyclerView>(R.id.signalsList)?.adapter = null
         super.onDestroyView()
     }
@@ -298,7 +317,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             .setPositiveButton(R.string.signals_watch_follow) { _, _ ->
                 work {
                     val source = model.subscribePage(page, choice, page.title)
-                    notifications.signalsChanged()
+                    notifications.subscriptionsChanged()
                     if (managementSelected) render() else openFeed(source)
                 }
             }.show()
@@ -391,13 +410,13 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         return when (displayedPage()) {
             SearchPage.FEEDS -> refreshDirectory()
             SearchPage.PODCASTS -> render()
-            SearchPage.ARTICLES -> refreshArticles(
-                includePodcasts = allSelected && selectedFeed == null && query.isBlank() && !searchFocused
-            )
+            SearchPage.ARTICLES -> refresh()
         }
     }
 
-    fun refresh() = refreshArticles(includePodcasts = false)
+    fun refresh() = refreshArticles(includePodcasts = isCombinedTimeline())
+
+    private fun isCombinedTimeline() = allSelected && selectedFeed == null && query.isBlank() && !searchFocused
 
     private fun refreshArticles(includePodcasts: Boolean) = work {
         val feed = selectedFeed ?: withContext(Dispatchers.IO) {
@@ -511,7 +530,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                                 modeValues[mode], words.text.toString().take(800),
                                 if (days == remainingDays) null else Signals.expiresAfter(days))
                         }
-                        notifications.signalsChanged()
+                        notifications.subscriptionsChanged()
                         model.changed()
                     }
                 }
@@ -549,9 +568,14 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         if (!canMarkAllRead()) return
         val feed = selectedFeed
         work {
-            val count = model.markAllRead(feed, notifications.inbox)
+            val articleCount = model.markAllRead(feed, notifications.inbox)
+            val count = if (isCombinedTimeline()) articleCount + withContext(Dispatchers.IO) {
+                val subscriptions = PodcastLibrary(requireContext()).subscriptions().mapTo(hashSetOf()) { it.feedUrl }
+                notifications.inbox.markPodcastsRead(subscriptions)
+            } else articleCount
             notifications.refreshDeviceNotifications()
-            toast(resources.getQuantityString(R.plurals.signals_marked_read, count, count))
+            val message = if (isCombinedTimeline()) R.plurals.signals_items_marked_read else R.plurals.signals_marked_read
+            toast(resources.getQuantityString(message, count, count))
         }
     }
 
@@ -578,7 +602,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             .setPositiveButton(R.string.podcast_subscribe) { _, _ ->
                 work {
                     model.subscribe(feed)
-                    notifications.signalsChanged()
+                    notifications.subscriptionsChanged()
                     if (managementSelected) render() else openFeed(feed.source.url)
                 }
             }.show()
@@ -593,7 +617,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                     model.unsubscribe(source.url)
                     if (selectedFeed == source.url) selectedFeed = null
                     host.invalidateOptionsMenu()
-                    notifications.signalsChanged()
+                    notifications.subscriptionsChanged()
                     render()
                 }
             }.show()
@@ -617,7 +641,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                     .setPositiveButton(R.string.signals_remove_feeds) { _, _ ->
                         work {
                             model.unsubscribe(selected)
-                            notifications.signalsChanged()
+                            notifications.subscriptionsChanged()
                         }
                     }.show()
             }.create()
@@ -638,6 +662,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         renderJob?.cancel()
         nextPageJob?.cancel()
         timeline = null
+        sections = null
         val term = query.trim()
         val feed = selectedFeed
         val searching = searchFocused || term.isNotEmpty()
@@ -646,7 +671,11 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         searchTabs.isVisible = searching && !savedSelected && !manager && !topicMode
         feedControls.isVisible = !manager && !topicMode && page == SearchPage.ARTICLES
         unread.isVisible = !savedSelected
-        unread.setText(if (unreadOnly) R.string.signals_unread_only else R.string.signals_all_articles)
+        unread.setText(when {
+            unreadOnly -> R.string.signals_unread_only
+            isCombinedTimeline() -> R.string.signals_all_items
+            else -> R.string.signals_all_articles
+        })
         host.updateSignalReadAction(this)
         saveTopicButton.isVisible = topicsSelected || (!topicMode && !manager && !savedSelected &&
             page == SearchPage.ARTICLES && SignalStore.searchWords(term).isNotEmpty())
@@ -730,6 +759,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             }
             val paged = !saved && term.isEmpty()
             val includeUnfollowedSaved = all && !filter
+            val combined = all && !searching && term.isEmpty() && feed == null && !saved
+            val inbox = notifications.inbox
             val (subscription, articlePage, podcastRows) = withContext(Dispatchers.IO) {
                 val selected = feed?.let(signals.store::subscription)
                 val result = if (paged) signals.store.timeline(feed, filter, includeUnfollowedSaved) else {
@@ -740,9 +771,12 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                     } else emptyList()
                     SignalArticlePage((exact + related).distinctBy { it.id }, null)
                 }
-                val pod = if (all && !searching && feed == null) {
-                    podcasts.subscriptions() to podcasts.downloads().isNotEmpty()
-                } else emptyList<PodcastShow>() to false
+                val pod = if (combined) {
+                    val subscribed = podcasts.subscriptions().associateBy { it.feedUrl }
+                    val episodes = inbox.podcastEpisodes().filter { it.url in subscribed && (!filter || !it.read) }
+                        .map { it to subscribed.getValue(it.url) }
+                    PodcastSection(episodes, subscribed.isNotEmpty(), podcasts.downloads().isNotEmpty())
+                } else null
                 Triple(selected, result, pod)
             }
             if (feed != null && subscription == null) {
@@ -754,28 +788,31 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
             choose.text = subscription?.source?.title ?: getString(R.string.signals_all_feeds)
             older.isVisible = subscription?.next?.isNotEmpty() == true && term.isEmpty() && !saved
             val groups = groupArticles(articlePage.articles, canGroup = feed == null && !saved)
-            val (shows, downloads) = podcastRows
-            val combined = buildList {
-                if (shows.isNotEmpty() || downloads) {
-                    add(SignalRow(getString(R.string.podcasts), "", false, heading = true))
-                    addAll(shows.map(::podcastRow))
-                    if (downloads) add(SignalRow(getString(R.string.signals_podcast_downloads), "", false,
-                        { host.openPage(PodcastFragment.forDownloads()) }))
-                }
-                if (isNotEmpty() && groups.isNotEmpty()) {
-                    add(SignalRow(getString(R.string.signals_articles), "", false, heading = true))
-                }
-            }
-            timeline = articlePage.next?.let { Timeline(feed, filter, includeUnfollowedSaved, combined.size, groups, it) }
+            timeline = articlePage.next?.let { Timeline(feed, filter, includeUnfollowedSaved, if (combined) 1 else 0, groups, it) }
             val failed = subscription?.failures?.let { it > 0 } == true
             val articleRows = groups.map(::articleRow) + listOfNotNull(timeline?.let { moreArticlesRow() })
-            showRows(combined + articleRows, when {
+            val articleMessage = when {
                 failed -> R.string.signals_refresh_partial
                 term.isNotEmpty() -> R.string.signals_no_matching_articles
                 saved -> R.string.signals_saved_empty
+                filter && combined -> R.string.signals_no_unread_articles
                 filter -> R.string.signals_no_unread
                 else -> R.string.signals_empty
-            }, failed || filter && articleRows.isEmpty() && combined.isNotEmpty())
+            }
+            if (combined) {
+                val podcastSection = buildList {
+                    if (podcastRows != null) {
+                        addAll(podcastRows.episodes.map { (episode, show) -> episodeRow(episode, show) })
+                        if (isEmpty() && podcastRows.subscribed) {
+                            add(messageRow(if (filter) R.string.signals_no_unseen_episodes else R.string.signals_no_recent_episodes))
+                        }
+                        if (podcastRows.downloads) add(SignalRow(getString(R.string.signals_podcast_downloads), "", false,
+                            { host.openPage(PodcastFragment.forDownloads()) }))
+                    }
+                }
+                sections = Sections(articleRows.ifEmpty { listOf(messageRow(articleMessage)) }, podcastSection)
+                showSections()
+            } else showRows(articleRows, articleMessage, failed)
         }
         renderJob = job
         return job
@@ -787,11 +824,36 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         status.setText(message)
     }
 
+    private fun showSections() {
+        val shown = sections ?: return
+        status.isVisible = false
+        adapter.replace(buildList {
+            add(sectionHeader(R.string.signals_articles, articlesExpanded) {
+                articlesExpanded = !articlesExpanded
+                nextPageJob?.cancel()
+                showSections()
+            })
+            if (articlesExpanded) addAll(shown.articles)
+            if (shown.podcasts.isNotEmpty()) {
+                add(sectionHeader(R.string.podcasts, podcastsExpanded) {
+                    podcastsExpanded = !podcastsExpanded
+                    showSections()
+                })
+                if (podcastsExpanded) addAll(shown.podcasts)
+            }
+        })
+    }
+
+    private fun sectionHeader(label: Int, expanded: Boolean, toggle: () -> Unit) =
+        SignalRow(getString(label), "", false, toggle, heading = true, expanded = expanded)
+
+    private fun messageRow(label: Int) = SignalRow(getString(label), "", false)
+
     private fun moreArticlesRow() = SignalRow(getString(R.string.signals_load_more), "", false, ::loadMoreArticles)
 
     private fun loadMoreArticles() {
         val current = timeline ?: return
-        if (nextPageJob?.isActive == true) return
+        if (nextPageJob?.isActive == true || sections != null && !articlesExpanded) return
         val store = model.store
         nextPageJob = viewLifecycleOwner.lifecycleScope.launch {
             try {
@@ -799,12 +861,18 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
                     store.timeline(current.feed, current.unread, current.includeUnfollowedSaved, current.next)
                 }
                 val groups = groupArticles(page.articles, current.feed == null, current.groups)
+                val articleRows = sections?.articles?.take(current.groups.size)?.toMutableList()
                 for (index in current.groups.indices) {
-                    if (groups[index] != current.groups[index]) adapter.update(current.offset + index, articleRow(groups[index]))
+                    if (groups[index] != current.groups[index]) {
+                        val row = articleRow(groups[index])
+                        adapter.update(current.offset + index, row)
+                        articleRows?.set(index, row)
+                    }
                 }
                 timeline = page.next?.let { current.copy(groups = groups, next = it) }
-                val added = groups.drop(current.groups.size).map(::articleRow)
-                adapter.replaceFooter(added + listOfNotNull(timeline?.let { moreArticlesRow() }))
+                val added = groups.drop(current.groups.size).map(::articleRow) + listOfNotNull(timeline?.let { moreArticlesRow() })
+                adapter.replacePageControl(current.offset + current.groups.size, added)
+                if (articleRows != null) sections = sections?.copy(articles = articleRows + added)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -828,6 +896,20 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         { host.openPage(PodcastFragment.forShow(show)) },
         listOf(R.string.podcast_share_feed to { PlaybackShare.show(requireContext(), show.title, show.feedUrl) }),
         artwork = SignalFeedClient.url(show.imageUrl))
+
+    private fun episodeRow(episode: SubscriptionUpdate, show: PodcastShow): SignalRow {
+        fun setRead(read: Boolean) {
+            if (read) notifications.inbox.markRead(episode.id) else notifications.inbox.markUnread(episode.id)
+            notifications.refreshDeviceNotifications()
+        }
+        val age = DateUtils.getRelativeTimeSpanString(episode.received, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+        return SignalRow(episode.title, getString(R.string.notify_entry_source, show.title, age), !episode.read, {
+            setRead(true)
+            host.openPage(PodcastFragment.forShow(show, episodeId = episode.id))
+        }, listOf((if (episode.read) R.string.signals_mark_unread else R.string.signals_mark_read) to {
+            setRead(!episode.read)
+        }), artwork = SignalFeedClient.url(show.imageUrl))
+    }
 
     private fun feedRow(source: SignalSource, subscribed: Boolean): SignalRow {
         val address = if (source.url.startsWith(PageWatch.PREFIX)) source.site else source.url
@@ -922,6 +1004,8 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
         private const val QUERY = "query"
         private const val FEED = "feed"
         private const val UNREAD = "unread"
+        private const val ARTICLES_EXPANDED = "articles_expanded"
+        private const val PODCASTS_EXPANDED = "podcasts_expanded"
         private const val BROWSE = "browse"
         private const val SEARCH_PAGE = "search_page"
         private const val ALL = "all"
@@ -965,7 +1049,7 @@ class SignalsFragment : Fragment(R.layout.fragment_signals), ToolbarSearch {
 private data class SignalRow(val title: String, val detail: String, val unread: Boolean,
                              val open: (() -> Unit)? = null, val actions: List<Pair<Int, () -> Unit>> = emptyList(),
                              val heading: Boolean = false, val remove: (() -> Unit)? = null,
-                             val artwork: String = "", val offlineId: String? = null)
+                             val artwork: String = "", val offlineId: String? = null, val expanded: Boolean? = null)
 
 private class SignalRows(
     private val viewScope: CoroutineScope,
@@ -983,7 +1067,13 @@ private class SignalRows(
         holder.title.text = row.title
         holder.title.setTypeface(null,
             if (row.unread || row.heading) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
-        androidx.core.view.ViewCompat.setAccessibilityHeading(holder.title, row.heading)
+        ViewCompat.setAccessibilityHeading(holder.title, row.heading)
+        holder.chevron.isVisible = row.expanded != null
+        ViewCompat.setStateDescription(holder.itemView, row.expanded?.let {
+            holder.itemView.context.getString(if (it) R.string.signals_expanded else R.string.signals_collapsed)
+        })
+        if (row.expanded != null) holder.chevron.setImageResource(
+            if (row.expanded) R.drawable.ic_expand_less_black_24dp else R.drawable.ic_expand_more_black_24dp)
         holder.detail.text = row.detail
         holder.detail.isVisible = row.detail.isNotEmpty()
         holder.itemView.setOnClickListener(row.open?.let { open -> View.OnClickListener { open() } })
@@ -1059,12 +1149,11 @@ private class SignalRows(
         notifyItemChanged(index)
     }
 
-    fun replaceFooter(items: List<SignalRow>) {
-        val end = rows.lastIndex
-        rows.removeAt(end)
-        notifyItemRemoved(end)
-        rows.addAll(items)
-        if (items.isNotEmpty()) notifyItemRangeInserted(end, items.size)
+    fun replacePageControl(index: Int, items: List<SignalRow>) {
+        rows.removeAt(index)
+        notifyItemRemoved(index)
+        rows.addAll(index, items)
+        if (items.isNotEmpty()) notifyItemRangeInserted(index, items.size)
     }
 
     class Holder(view: View) : RecyclerView.ViewHolder(view) {
@@ -1072,6 +1161,7 @@ private class SignalRows(
         val detail: TextView = view.findViewById(R.id.signalRowDetail)
         val more: ImageButton = view.findViewById(R.id.signalRowMenu)
         val artwork: ImageView = view.findViewById(R.id.signalRowArtwork)
+        val chevron: ImageView = view.findViewById(R.id.signalSectionChevron)
         var artworkJob: Job? = null
     }
 }

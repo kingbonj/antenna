@@ -36,7 +36,7 @@ class SubscriptionInboxFragment : Fragment(R.layout.fragment_subscription_inbox)
             notifications.refreshDeviceNotifications()
             val host = requireActivity() as ActivityMain
             if (item.kind == UpdateKind.PODCAST) {
-                host.openPage(PodcastFragment.forShow(PodcastShow(item.source, item.url)))
+                host.openPage(PodcastFragment.forShow(PodcastShow(item.source, item.url), episodeId = item.id))
             } else if (item.kind == UpdateKind.ARTICLE) {
                 host.openPage(SignalArticleFragment.forId(item.id))
             } else {

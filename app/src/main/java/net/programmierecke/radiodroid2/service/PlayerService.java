@@ -75,7 +75,6 @@ import net.programmierecke.radiodroid2.station.live.RainwaveMetadata;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.widgets.WidgetPlayers;
-import net.programmierecke.radiodroid2.SubscriptionNotifications;
 import net.programmierecke.radiodroid2.players.RadioPlayer;
 
 @UnstableApi
@@ -626,7 +625,6 @@ public class PlayerService extends MediaLibraryService
     public void onDestroy() {
         destroyed = true;
         rainwaveMetadata.watch(null);
-        SubscriptionNotifications.get(this).playbackChanged(false);
         localBinder.player = null;
         handler.removeCallbacks(retirePausedSession);
         PlayerServiceUtil.releasePlaybackBinding();
@@ -1474,8 +1472,6 @@ public class PlayerService extends MediaLibraryService
             sessionPlayer.refresh();
             if (state != previousSessionState) {
                 previousSessionState = state;
-                SubscriptionNotifications.get(this).playbackChanged(
-                        state == PlayState.Playing || state == PlayState.PrePlaying);
                 handler.removeCallbacks(retirePausedSession);
                 if (state == PlayState.Idle) {
                     PlayerServiceUtil.releasePlaybackBinding();

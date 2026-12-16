@@ -19,6 +19,9 @@
             android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceBody2"
             android:textColor="?android:attr/textColorSecondary" />
     </LinearLayout>
+    <ImageView android:id="@+id/signalSectionChevron" android:layout_width="48dp"
+        android:layout_height="48dp" android:padding="12dp" android:visibility="gone"
+        android:importantForAccessibility="no" app:tint="?android:attr/textColorSecondary" />
     <ImageButton android:id="@+id/signalRowMenu" android:layout_width="48dp" android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp"
         app:srcCompat="@drawable/ic_more_vert_black_24dp" app:tint="?android:attr/textColorSecondary" />

@@ -43,8 +43,18 @@
     <string name="signals_choose_feed">Choose a feed</string>
     <string name="signals_all_feeds">All feeds</string>
     <string name="signals_all_articles">All articles</string>
+    <string name="signals_all_items">All items</string>
+    <string name="signals_no_unseen_episodes">No unseen podcast episodes</string>
+    <string name="signals_no_recent_episodes">No new episodes have been found for your subscriptions yet</string>
+    <string name="signals_expanded">Expanded</string>
+    <string name="signals_collapsed">Collapsed</string>
+    <plurals name="signals_items_marked_read">
+        <item quantity="one">%d item marked as read</item>
+        <item quantity="other">%d items marked as read</item>
+    </plurals>
     <string name="signals_unread_only">Unread only</string>
     <string name="signals_no_unread">No unread articles. Switch to All articles to see what you’ve read.</string>
+    <string name="signals_no_unread_articles">No unread articles</string>
     <string name="signals_load_more">Load more articles</string>
     <string name="signals_load_more_failed">Couldn’t load more articles. Try again.</string>
     <string name="signals_empty">Follow a feed to see its articles here. Use search to find feeds or paste a website address.</string>

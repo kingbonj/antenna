@@ -203,6 +203,13 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         val episodes = items.mapNotNull { it.station }
         episodeQueue = if (episodes.isEmpty()) null else StationSaveManager.playbackSnapshot(requireContext(), episodes)
         rows.replace(items)
+        arguments?.getString(FOCUS_EPISODE)?.let { id ->
+            val position = items.indexOfFirst { it.station?.StationUuid == DataRadioStation.PODCAST_PREFIX + id }
+            if (position >= 0) {
+                list.scrollToPosition(position)
+                requireArguments().remove(FOCUS_EPISODE)
+            }
+        }
         status.setText(empty)
         status.isVisible = items.isEmpty() && !loading.isVisible
     }
@@ -357,8 +364,13 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
 
     private fun toggleSubscription() {
         val show = feed?.show ?: requestedShow ?: return
-        if (library.isSubscribed(show)) library.unsubscribe(show)
-        else feed?.let(::subscribe)
+        if (library.isSubscribed(show)) {
+            library.unsubscribe(show)
+            val notifications = SubscriptionNotifications.get(requireContext())
+            notifications.inbox.markPodcastsRead(setOf(show.feedUrl))
+            notifications.refreshDeviceNotifications()
+            notifications.subscriptionsChanged()
+        } else feed?.let(::subscribe)
         render()
     }
 
@@ -366,6 +378,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         SubscriptionNotifications.get(requireContext()).inbox.record("podcast:" + feed.show.feedUrl,
             feed.episodes.map { it.id }, emptyList())
         library.subscribe(feed.show)
+        SubscriptionNotifications.get(requireContext()).subscriptionsChanged()
     }
 
     private fun openShow(show: PodcastShow, add: Boolean = false) {
@@ -455,12 +468,13 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
             arguments = Bundle().apply { putBoolean(DOWNLOADS, true) }
         }
 
-        fun forShow(show: PodcastShow, add: Boolean = false) = PodcastFragment().apply {
+        fun forShow(show: PodcastShow, add: Boolean = false, episodeId: String? = null) = PodcastFragment().apply {
             arguments = Bundle().apply {
                 putString(FEED_URL, show.feedUrl)
                 putString(FEED_TITLE, show.title)
                 putString(FEED_PUBLISHER, show.publisher)
                 putBoolean(ADD_FEED, add)
+                putString(FOCUS_EPISODE, episodeId)
             }
         }
 
@@ -468,6 +482,7 @@ class PodcastFragment : Fragment(R.layout.fragment_podcasts), ToolbarSearch, net
         private const val FEED_TITLE = "feed_title"
         private const val FEED_PUBLISHER = "feed_publisher"
         private const val ADD_FEED = "add_feed"
+        private const val FOCUS_EPISODE = "focus_episode"
         private const val DOWNLOADS = "start_downloads"
     }
 }

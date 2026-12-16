@@ -33,6 +33,8 @@ data class PodcastEpisode(val id: String, val title: String, val show: PodcastSh
 data class PodcastFeed(val show: PodcastShow, val episodes: List<PodcastEpisode>)
 
 internal class PodcastCatalog(private val client: OkHttpClient) {
+    data class Refresh(val feed: PodcastFeed, val etag: String?, val modified: String?)
+
     fun search(query: String, language: Locale): List<PodcastShow> {
         val url = "https://itunes.apple.com/search".toHttpUrl().newBuilder()
             .addQueryParameter("term", query)
@@ -41,7 +43,7 @@ internal class PodcastCatalog(private val client: OkHttpClient) {
             .addQueryParameter("country", language.country.ifEmpty { "US" })
             .addQueryParameter("limit", "30")
             .build()
-        val results = JSONObject(String(fetch(url).bytes, Charsets.UTF_8)).getJSONArray("results")
+        val results = JSONObject(String(requireNotNull(fetch(url)).bytes, Charsets.UTF_8)).getJSONArray("results")
         return (0 until results.length()).mapNotNull { index ->
             val item = results.getJSONObject(index)
             val feed = item.optString("feedUrl").toHttpUrlOrNull() ?: return@mapNotNull null
@@ -50,9 +52,12 @@ internal class PodcastCatalog(private val client: OkHttpClient) {
         }.distinctBy(PodcastShow::feedUrl)
     }
 
-    fun load(show: PodcastShow): PodcastFeed {
+    fun load(show: PodcastShow): PodcastFeed =
+        refresh(show, null, null)?.feed ?: throw IOException("Podcast response had no content")
+
+    fun refresh(show: PodcastShow, etag: String?, modified: String?): Refresh? {
         val url = show.feedUrl.toHttpUrlOrNull() ?: throw IOException("Invalid feed URL")
-        val response = fetch(url)
+        val response = fetch(url, etag, modified) ?: return null
         val parser = Xml.newPullParser().apply {
             setFeature(XmlPullParser.FEATURE_PROCESS_DOCDECL, false)
             setInput(ByteArrayInputStream(response.bytes), null)
@@ -107,21 +112,26 @@ internal class PodcastCatalog(private val client: OkHttpClient) {
                 it.title.ifBlank { it.audio.toHttpUrlOrNull()?.pathSegments?.lastOrNull() ?: resolvedShow.title },
                 resolvedShow, it.audio, it.page, it.date)
         }.distinctBy(PodcastEpisode::id)
-        return PodcastFeed(resolvedShow, episodes)
+        return Refresh(PodcastFeed(resolvedShow, episodes), response.etag, response.modified)
     }
 
-    private fun fetch(url: HttpUrl): FeedResponse {
-        val request = Request.Builder().url(url).build()
+    private fun fetch(url: HttpUrl, etag: String? = null, modified: String? = null): FeedResponse? {
+        val request = Request.Builder().url(url).apply {
+            if (etag != null) header("If-None-Match", etag)
+            if (modified != null) header("If-Modified-Since", modified)
+        }.build()
         client.newCall(request).execute().use { response ->
+            if (response.code == 304) return null
             val body = response.body
             if (!response.isSuccessful || body == null) throw IOException("Podcast request failed")
             val source = body.source()
             if (source.request(12L * 1024 * 1024 + 1)) throw IOException("Podcast response is too large")
-            return FeedResponse(response.request.url, source.readByteArray())
+            return FeedResponse(response.request.url, source.readByteArray(), response.header("ETag"),
+                response.header("Last-Modified"))
         }
     }
 
-    private data class FeedResponse(val url: HttpUrl, val bytes: ByteArray)
+    private data class FeedResponse(val url: HttpUrl, val bytes: ByteArray, val etag: String?, val modified: String?)
 
     private class FeedEntry {
         var title = ""

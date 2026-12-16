@@ -545,12 +545,11 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     protected void onStart() {
         super.onStart();
         PlayerServiceUtil.activityStarted(this);
-        SubscriptionNotifications.get(this).activityStarted();
+        SubscriptionNotifications.get(this).subscriptionsChanged();
     }
 
     @Override
     protected void onStop() {
-        SubscriptionNotifications.get(this).activityStopped();
         PlayerServiceUtil.activityStopped();
         super.onStop();
     }

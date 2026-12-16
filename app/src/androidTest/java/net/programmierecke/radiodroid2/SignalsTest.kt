@@ -43,6 +43,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.ByteArrayOutputStream
+import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(AndroidJUnit4::class)
@@ -469,7 +470,8 @@ class SignalsTest {
         val notifications = SubscriptionNotifications.get(app)
         val manager = app.getSystemService(NotificationManager::class.java)
         val ui = UiDevice.getInstance(runner)
-        val feed = "https://example.org/signals-fixture.xml"
+        val feedPath = "/signals-fixture-${UUID.randomUUID()}.xml"
+        val feed = "https://example.org$feedPath"
         val podcasts = PodcastLibrary(app)
         val show = PodcastShow("Followed podcast", "https://example.org/signals-test-podcast.xml")
         val previousTheme = prefs.getString("theme_name", null)
@@ -478,14 +480,15 @@ class SignalsTest {
         val wasAirplaneMode = emulator && ui.executeShellCommand("settings get global airplane_mode_on").trim() == "1"
         val hadWifi = emulator && ui.executeShellCommand("settings get global wifi_on").trim() != "0"
         var offline = false
+        var savedId: String? = null
         fun item(id: String, title: String, content: String) =
             "<item><guid>$id</guid><title>$title</title><link>https://example.org/signals/$id</link>" +
                 "<description><![CDATA[$content]]></description></item>"
         runner.setCustomRequestDispatcher { path ->
             when (path) {
                 "/signals-fixture-site" -> MockResponse().setHeader("Content-Type", "text/html")
-                    .setBody("""<html><head><link rel="alternate" type="application/rss+xml" href="/signals-fixture.xml"></head></html>""")
-                "/signals-fixture.xml" -> MockResponse().setHeader("Content-Type", "application/rss+xml")
+                    .setBody("""<html><head><link rel="alternate" type="application/rss+xml" href="$feedPath"></head></html>""")
+                feedPath -> MockResponse().setHeader("Content-Type", "application/rss+xml")
                     .setBody("<rss version='2.0'><channel><title>Signals test journal</title>" +
                         (if (published.get() > 0) item("new", "A new report",
                             "<p>Antenna Linux bluetooth listening test.</p><img src='https://example.org/signals-fixture.png'>") else "") +
@@ -527,6 +530,7 @@ class SignalsTest {
             val alert = manager.activeNotifications.firstOrNull { it.notification.number == 1 }
             assertNotNull(alert)
             assertTrue(model.save(article.id, true))
+            savedId = article.id
             val saved = requireNotNull(model.saved(article.id))
             assertTrue(saved.html.contains("bluetooth listening"))
             assertTrue(saved.images.containsKey("https://example.org/signals-fixture.png"))
@@ -544,7 +548,8 @@ class SignalsTest {
             control("media_navigation").click()
             requireNotNull(ui.wait(Until.findObject(By.text(app.getString(R.string.signals_all))), 10000)).click()
             assertTrue(ui.wait(Until.hasObject(By.text("A new report")), 12000))
-            assertTrue(ui.hasObject(By.text("Followed podcast")))
+            assertTrue(ui.hasObject(By.res(app.packageName, "signalRowTitle").text(app.getString(R.string.podcasts))))
+            assertFalse(ui.hasObject(By.text("Followed podcast")))
             published.set(3)
             val timeline = control("swiperefresh").visibleBounds
             assertTrue(ui.swipe(timeline.centerX(), timeline.top + timeline.height() / 6,
@@ -593,6 +598,7 @@ class SignalsTest {
                 podcasts.unsubscribe(show)
                 prefs.edit().remove("signals_section").putString("theme_name", previousTheme).apply()
             }
+            savedId?.let { model.removeOffline(it) }
             model.unsubscribe(feed)
         }
     }

@@ -27,17 +27,17 @@ internal class PodcastLibrary(context: Context) {
 
     fun isSubscribed(show: PodcastShow) = read().subscriptions.containsKey(show.feedUrl)
 
-    fun subscribe(show: PodcastShow) {
+    fun subscribe(show: PodcastShow) = synchronized(libraryLock) {
         val library = read()
         write(library.copy(subscriptions = library.subscriptions + (show.feedUrl to show)))
     }
 
-    fun unsubscribe(show: PodcastShow) {
+    fun unsubscribe(show: PodcastShow) = synchronized(libraryLock) {
         val library = read()
         write(library.copy(subscriptions = library.subscriptions - show.feedUrl))
     }
 
-    fun updateSubscriptions(refreshed: List<PodcastShow>) {
+    fun updateSubscriptions(refreshed: List<PodcastShow>) = synchronized(libraryLock) {
         val library = read()
         val updates = refreshed.filter { it.feedUrl in library.subscriptions }.associateBy { it.feedUrl }
         val subscriptions = library.subscriptions + updates
@@ -46,11 +46,11 @@ internal class PodcastLibrary(context: Context) {
 
     fun downloads() = read().downloads.values.toList().asReversed()
 
-    fun download(episode: PodcastEpisode) {
+    fun download(episode: PodcastEpisode) = synchronized(libraryLock) {
         val library = read()
         val previous = library.downloads[episode.id]
         if (previous != null) {
-            if (state(previous) != DownloadState.FAILED) return
+            if (state(previous) != DownloadState.FAILED) return@synchronized
             manager.remove(previous.requestId)
         }
         val request = DownloadManager.Request(Uri.parse(episode.audioUrl))
@@ -62,7 +62,7 @@ internal class PodcastLibrary(context: Context) {
         write(library.copy(downloads = library.downloads + (episode.id to PodcastDownload(episode, id))))
     }
 
-    fun removeDownload(download: PodcastDownload) {
+    fun removeDownload(download: PodcastDownload) = synchronized(libraryLock) {
         manager.remove(download.requestId)
         val library = read()
         write(library.copy(downloads = library.downloads - download.episode.id))
@@ -112,5 +112,9 @@ internal class PodcastLibrary(context: Context) {
 
     private fun write(library: Library) {
         prefs.edit().putString("library", gson.toJson(library)).apply()
+    }
+
+    companion object {
+        private val libraryLock = Any()
     }
 }
